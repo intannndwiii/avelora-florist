@@ -1,0 +1,15 @@
+{
+  "pages": {
+    "/_app": []
+  },
+  "devFiles": [],
+  "polyfillFiles": [],
+  "lowPriorityFiles": [
+    "static/HFpi-HVVArQ-RRzyeTgG1/_buildManifest.js",
+    "static/HFpi-HVVArQ-RRzyeTgG1/_ssgManifest.js",
+    "static/HFpi-HVVArQ-RRzyeTgG1/_clientMiddlewareManifest.js"
+  ],
+  "rootMainFiles": [],
+  "rootMainFilesTree": {},
+  "pagesChunkGroupBootstrapParams": {}
+}
