@@ -81,7 +81,7 @@ export default function MinimarketReceiptModal({ isOpen, onClose, order, storeSe
 
   return (
     <div
-      className="fixed inset-0 z-[90] flex items-center justify-center overflow-y-auto bg-[#0F172A]/55 p-4 backdrop-blur-xs print:bg-white print:p-0"
+      className="fixed inset-0 z-[100] flex items-center justify-center overflow-y-auto bg-[#0F172A]/60 p-4 backdrop-blur-xs print:bg-white print:p-0"
       onClick={onClose}
     >
       <style>{`
@@ -101,192 +101,193 @@ export default function MinimarketReceiptModal({ isOpen, onClose, order, storeSe
       `}</style>
 
       <div
-        className="w-full max-w-md rounded-3xl border border-[#BAE6FD] bg-[#F8FAFC] p-4 shadow-2xl sm:p-5 print:max-w-none print:border-0 print:bg-white print:p-0 print:shadow-none"
+        className="my-auto w-full max-w-md rounded-3xl border border-[#1E3A8A]/15 bg-[#FFFDF9] p-4 shadow-2xl sm:p-5 print:max-w-none print:border-0 print:bg-white print:p-0 print:shadow-none"
         onClick={(e) => e.stopPropagation()}
       >
         {/* Top Modal Controls (hidden on print) */}
         <div className="mb-3 flex items-center justify-between print:hidden">
           <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#E0F2FE] text-[#0284C7]">
+            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#EFF6FF] text-[#1E3A8A]">
               <ReceiptText className="h-4 w-4" />
             </span>
             <div>
-              <h3 className="text-sm font-extrabold text-[#0F172A]">Struk Digital AVELORA</h3>
+              <h3 className="text-sm font-extrabold text-[#0F172A]">
+                Avelora Boutique E-Receipt
+              </h3>
               <p className="text-[11px] text-[#64748B]">{receiptNo}</p>
             </div>
           </div>
           <button
             type="button"
             onClick={onClose}
-            className="rounded-xl bg-white p-1.5 text-[#64748B] shadow-xs hover:bg-[#FCE7F3] hover:text-[#EC4899]"
+            className="rounded-xl bg-white p-1.5 text-[#64748B] shadow-xs hover:bg-[#EFF6FF] hover:text-[#1E3A8A]"
             aria-label="Tutup struk"
           >
             <X className="h-4 w-4" />
           </button>
         </div>
 
-        {/* Thermal Minimarket Paper */}
+        {/* Boutique E-Receipt Card */}
         <div
           id="avelora-thermal-receipt"
-          className="rounded-2xl border border-dashed border-[#CBD5E1] bg-white px-5 py-6 font-mono text-[11px] leading-relaxed text-[#0F172A] shadow-sm"
+          className="relative overflow-hidden rounded-2xl border border-[#E2E8F0] bg-white text-xs leading-relaxed text-[#0F172A] shadow-sm"
         >
-          {/* Header */}
-          <div className="text-center">
-            <p className="text-sm font-black tracking-wider text-[#0284C7]">
+          {/* Navy Header */}
+          <div className="bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#1E40AF] px-5 py-4 text-center text-white">
+            <p className="font-serif text-xs font-bold tracking-[0.22em] text-[#E2E8F0]">
               {storeName.toUpperCase()}
             </p>
-            <p className="mt-0.5 text-[10px] text-[#475569]">{address}</p>
-            <p className="text-[10px] text-[#475569]">
-              Telp: {phone} • IG: {storeSettings?.instagram || '@avelora.florist'}
-            </p>
-            <p className="mt-1 inline-block rounded bg-[#FDF2F8] px-2 py-0.5 text-[9px] font-bold text-[#EC4899]">
-              SEMUA BISA DIBUKETKAN
-            </p>
+            <p className="mt-0.5 text-[10px] text-[#CBD5E1]">{address}</p>
+            <span className="mt-2 inline-block rounded-full border border-white/25 bg-white/10 px-3 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#BFDBFE]">
+              {order.paymentStatus === 'Lunas'
+                ? `LUNAS • ${order.paymentMethod || 'QRIS INSTAN'}`
+                : 'MENUNGGU VERIFIKASI'}
+            </span>
           </div>
 
-          <div className="my-3 border-t border-dashed border-[#94A3B8]" />
+          <div className="p-5">
+            {/* Meta */}
+            <div className="space-y-1 text-[11px]">
+              <div className="flex justify-between">
+                <span className="text-[#64748B]">No. E-Receipt</span>
+                <span className="font-bold text-[#0F172A]">{receiptNo}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#64748B]">Kode Order</span>
+                <span className="font-bold text-[#1E3A8A]">{order.orderCode}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#64748B]">Tanggal</span>
+                <span>{order.createdAt}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#64748B]">Pelanggan</span>
+                <span className="font-bold">{order.customerName}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#64748B]">Pengiriman</span>
+                <span>{order.courier}</span>
+              </div>
+            </div>
 
-          {/* Meta */}
-          <div className="space-y-0.5 text-[10px]">
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">No. Struk</span>
-              <span className="font-bold">{receiptNo}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">Kode Order</span>
-              <span className="font-bold text-[#0284C7]">{order.orderCode}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">Tanggal</span>
-              <span>{order.createdAt}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">Pelanggan</span>
-              <span className="font-bold">{order.customerName}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">Pengiriman</span>
-              <span>{order.courier}</span>
-            </div>
-          </div>
+            <div className="my-3.5 border-t border-dashed border-[#CBD5E1]" />
 
-          <div className="my-3 border-t border-dashed border-[#94A3B8]" />
-
-          {/* Items */}
-          <div className="space-y-2">
-            {items.map((item, idx) => (
-              <div key={`${item.name}-${idx}`}>
-                <p className="font-bold text-[#0F172A]">{item.name}</p>
-                <div className="flex justify-between text-[10px] text-[#475569]">
-                  <span>
-                    {item.qty} x {formatIDR(item.price)}
-                  </span>
-                  <span className="font-bold text-[#0F172A]">
-                    {formatIDR((item.qty || 1) * (item.price || 0))}
-                  </span>
+            {/* Items */}
+            <div className="space-y-2">
+              {items.map((item, idx) => (
+                <div key={`${item.name}-${idx}`}>
+                  <p className="font-bold text-[#0F172A]">{item.name}</p>
+                  <div className="flex justify-between text-[11px] text-[#475569]">
+                    <span>
+                      {item.qty} x {formatIDR(item.price)}
+                    </span>
+                    <span className="font-bold text-[#0F172A]">
+                      {formatIDR((item.qty || 1) * (item.price || 0))}
+                    </span>
+                  </div>
                 </div>
-              </div>
-            ))}
-            {order.koreanWrap && (
-              <p className="text-[10px] text-[#64748B]">
-                • Korean Wrap: <strong className="text-[#0F172A]">{order.koreanWrap}</strong>
-              </p>
-            )}
-          </div>
-
-          <div className="my-3 border-t border-dashed border-[#94A3B8]" />
-
-          {/* Summary Breakdown */}
-          <div className="space-y-1 text-[11px]">
-            <div className="flex justify-between">
-              <span>Subtotal</span>
-              <span>{formatIDR(subtotal)}</span>
+              ))}
+              {order.koreanWrap && (
+                <p className="text-[11px] text-[#64748B]">
+                  • Korean Wrap: <strong className="text-[#0F172A]">{order.koreanWrap}</strong>
+                </p>
+              )}
             </div>
-            {discount > 0 && (
-              <div className="flex justify-between text-[#EC4899]">
-                <span>Diskon Voucher</span>
-                <span>-{formatIDR(discount)}</span>
+
+            {(order.greetingCardNote || order.greetingCard?.message) && (
+              <div className="mt-3 rounded-xl border border-[#1E3A8A]/15 bg-[#EFF6FF]/60 p-2.5 text-[11px] italic text-[#1E3A8A]">
+                Kartu Ucapan: “{order.greetingCardNote || order.greetingCard?.message}”
               </div>
             )}
-            <div className="flex justify-between">
-              <span>Ongkos Kirim</span>
-              <span>{shippingFee > 0 ? formatIDR(shippingFee) : 'Rp 0'}</span>
-            </div>
-            <div className="flex justify-between border-t border-dashed border-[#CBD5E1] pt-1.5 text-xs font-black text-[#0F172A]">
-              <span>TOTAL BAYAR</span>
-              <span className="text-[#0284C7]">{formatIDR(total)}</span>
-            </div>
-          </div>
 
-          <div className="my-3 border-t border-dashed border-[#94A3B8]" />
+            <div className="my-3.5 border-t border-dashed border-[#CBD5E1]" />
 
-          {/* Payment */}
-          <div className="space-y-0.5 text-[10px]">
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">Metode Bayar</span>
-              <span className="font-bold">{order.paymentMethod}</span>
+            {/* Summary Breakdown */}
+            <div className="space-y-1 text-[11px]">
+              <div className="flex justify-between">
+                <span className="text-[#64748B]">Subtotal Buket</span>
+                <span>{formatIDR(subtotal)}</span>
+              </div>
+              {discount > 0 && (
+                <div className="flex justify-between text-emerald-700">
+                  <span>Diskon Voucher</span>
+                  <span>-{formatIDR(discount)}</span>
+                </div>
+              )}
+              <div className="flex justify-between">
+                <span className="text-[#64748B]">Ongkos Kirim</span>
+                <span>{shippingFee > 0 ? formatIDR(shippingFee) : 'Gratis (Rp 0)'}</span>
+              </div>
+              <div className="flex justify-between">
+                <span className="text-[#64748B]">Metode Pembayaran</span>
+                <span className="font-semibold text-[#0F172A]">{order.paymentMethod}</span>
+              </div>
+              <div className="flex justify-between border-t border-[#E2E8F0] pt-2 text-sm font-extrabold text-[#0F172A]">
+                <span>Total Pembayaran</span>
+                <span className="text-[#1E3A8A]">{formatIDR(total)}</span>
+              </div>
             </div>
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">Status Bayar</span>
-              <span className="font-bold uppercase">{order.paymentStatus}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">Dibayar</span>
-              <span>{formatIDR(paid)}</span>
-            </div>
-            <div className="flex justify-between">
-              <span className="text-[#64748B]">Kembalian</span>
-              <span>{formatIDR(change)}</span>
-            </div>
-          </div>
 
-          <div className="my-3 border-t border-dashed border-[#94A3B8]" />
-
-          {/* Footer */}
-          <div className="text-center text-[10px] text-[#475569]">
-            <p className="font-bold text-[#0F172A]">TERIMA KASIH TELAH BERBELANJA!</p>
-            <p>Simpan struk ini untuk lacak pesanan, ulasan, atau pengajuan bantuan/retur.</p>
-            <p className="mt-1 font-bold text-[#EC4899]">*** AVELORA STUDIO ***</p>
+            {/* Verified Stamp & Small QR */}
+            <div className="mt-4 flex items-center justify-between rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] p-2.5">
+              <div>
+                <p className="text-[9px] font-extrabold uppercase tracking-[0.16em] text-[#1E3A8A]">
+                  AVELORA VERIFIED E-RECEIPT
+                </p>
+                <p className="mt-0.5 text-[10px] text-[#64748B]">
+                  Simpan E-Receipt ini untuk lacak pesanan &amp; layanan studio.
+                </p>
+              </div>
+              <img
+                src={`https://api.qrserver.com/v1/create-qr-code/?size=72x72&data=${encodeURIComponent(
+                  `${receiptNo}-${order.orderCode}`
+                )}`}
+                alt="QR Verifikasi E-Receipt"
+                className="h-12 w-12 shrink-0 rounded-lg bg-white p-1"
+              />
+            </div>
           </div>
         </div>
 
-        {/* Action Buttons */}
-        <div className="mt-4 grid grid-cols-3 gap-2 print:hidden">
+        {/* Action Buttons (Navy Blue Palette) */}
+        <div className="mt-4 flex flex-col gap-2 print:hidden">
           <button
             type="button"
             onClick={handlePrint}
-            className="inline-flex items-center justify-center gap-1.5 rounded-2xl border border-[#BAE6FD] bg-white px-3 py-2.5 text-xs font-bold text-[#0284C7] transition hover:bg-[#E0F2FE]"
+            className="inline-flex w-full items-center justify-center gap-1.5 rounded-full bg-[#1E3A8A] px-4 py-2.5 text-xs font-bold text-white shadow-xs transition hover:bg-[#0F172A]"
           >
             <Download className="h-3.5 w-3.5" />
-            PDF
+            Unduh E-Receipt (PDF)
           </button>
-          <button
-            type="button"
-            onClick={handlePrint}
-            className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#0284C7] to-[#38BDF8] px-3 py-2.5 text-xs font-bold text-white shadow-xs transition hover:brightness-105"
-          >
-            <Printer className="h-3.5 w-3.5" />
-            Cetak
-          </button>
-          <button
-            type="button"
-            onClick={handleShareOrCopy}
-            className="inline-flex items-center justify-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#EC4899] to-[#F472B6] px-3 py-2.5 text-xs font-bold text-white shadow-xs transition hover:brightness-105"
-          >
-            {copied ? (
-              <>
-                <Check className="h-3.5 w-3.5" /> Disalin
-              </>
-            ) : typeof navigator !== 'undefined' && navigator.share ? (
-              <>
-                <Share2 className="h-3.5 w-3.5" /> Bagikan
-              </>
-            ) : (
-              <>
-                <Copy className="h-3.5 w-3.5" /> Salin
-              </>
-            )}
-          </button>
+          <div className="grid grid-cols-2 gap-2">
+            <button
+              type="button"
+              onClick={handlePrint}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1E3A8A]/30 bg-white px-3 py-2 text-xs font-bold text-[#1E3A8A] transition hover:bg-[#EFF6FF]"
+            >
+              <Printer className="h-3.5 w-3.5" />
+              Cetak
+            </button>
+            <button
+              type="button"
+              onClick={handleShareOrCopy}
+              className="inline-flex items-center justify-center gap-1.5 rounded-full border border-[#1E3A8A]/30 bg-white px-3 py-2 text-xs font-bold text-[#1E3A8A] transition hover:bg-[#EFF6FF]"
+            >
+              {copied ? (
+                <>
+                  <Check className="h-3.5 w-3.5" /> Disalin
+                </>
+              ) : typeof navigator !== 'undefined' && navigator.share ? (
+                <>
+                  <Share2 className="h-3.5 w-3.5" /> Bagikan
+                </>
+              ) : (
+                <>
+                  <Copy className="h-3.5 w-3.5" /> Bagikan
+                </>
+              )}
+            </button>
+          </div>
         </div>
       </div>
     </div>

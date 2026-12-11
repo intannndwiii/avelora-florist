@@ -260,6 +260,9 @@ export default function CustomerKasirPage({
                   <p className="mt-1 text-[11px] text-avelora-charcoal/60">
                     NMID: {STUDIO_INFO.qris.nmid} • {STUDIO_INFO.qris.city}
                   </p>
+                  <p className="mt-2 text-[11px] font-medium text-[#1E3A8A]">
+                    Arahkan kamera HP ke kode QR untuk verifikasi pembayaran otomatis
+                  </p>
                 </>
               ) : (
                 <div className="space-y-3 text-left">

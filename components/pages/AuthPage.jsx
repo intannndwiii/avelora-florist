@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Check } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Check, Sparkles } from 'lucide-react';
+import { loadAveloraStore, saveAveloraStore } from '../../lib/aveloraStore';
 import { navigateAdmin } from '../admin/routes/adminRoutes';
 
 export default function AuthPage({
@@ -208,12 +209,87 @@ export default function AuthPage({
                 {/* Tombol Utama Electric Coral */}
                 <button
                   type="submit"
-                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-[#F43F5E] py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(244,63,94,0.3)] transition hover:bg-[#E11D48] active:scale-[0.99]"
+                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-[#0F172A] py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(15,23,42,0.25)] transition hover:bg-[#1E3A8A] active:scale-[0.99]"
                 >
                   <span>{mode === 'login' ? 'Masuk' : 'Daftar Sekarang'}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </form>
+
+              {/* 1-Klik Akun Demo Pembeli */}
+              <div className="mt-4 border-t border-slate-200/70 pt-3">
+                <button
+                  type="button"
+                  onClick={() => {
+                    const demoUser = {
+                      id: 'cust-nadia-demo',
+                      name: 'Nadia Kusuma',
+                      email: 'nadia.demo@avelora.id',
+                      whatsapp: '0812-3456-7890',
+                      phone: '0812-3456-7890',
+                      address: 'Jl. Melati No. 18, Antapani, Bandung',
+                      role: 'customer',
+                    };
+                    const store = loadAveloraStore();
+                    const existingIds = new Set((store.orders || []).map((o) => o.id));
+                    const demoOrders = [
+                      {
+                        id: 'ord-nadia-1',
+                        orderCode: 'AVL-771204',
+                        receiptNo: 'TRX-771204',
+                        customerName: 'Nadia Kusuma',
+                        customerEmail: 'nadia.demo@avelora.id',
+                        whatsapp: '0812-3456-7890',
+                        bouquetType: 'Sky Pastel Pink Rose Bouquet',
+                        category: 'Flower',
+                        image: '/images/bouquets/flower-bouquet.jpg',
+                        courier: 'Kurir Lokal / Same-Day',
+                        courierLocation: 'Studio Avelora — Florist sedang memilih & merangkai buket',
+                        address: 'Jl. Melati No. 18, Antapani, Bandung',
+                        totalAmount: 195000,
+                        subtotal: 185000,
+                        shippingFee: 10000,
+                        paymentMethod: 'QRIS',
+                        paymentStatus: 'Lunas',
+                        status: 'Sedang Diproses',
+                        createdAt: 'Hari ini, 10:15 WIB',
+                      },
+                      {
+                        id: 'ord-nadia-2',
+                        orderCode: 'AVL-654890',
+                        receiptNo: 'TRX-654890',
+                        customerName: 'Nadia Kusuma',
+                        customerEmail: 'nadia.demo@avelora.id',
+                        whatsapp: '0812-3456-7890',
+                        bouquetType: 'Royal Sky Money Bouquet',
+                        category: 'Money',
+                        image: '/images/bouquets/money-bouquet.jpg',
+                        courier: 'GoSend / Grab Instant (Motor)',
+                        courierLocation: 'Pesanan telah diterima oleh Nadia Kusuma',
+                        address: 'Jl. Melati No. 18, Antapani, Bandung',
+                        totalAmount: 265000,
+                        subtotal: 250000,
+                        shippingFee: 15000,
+                        paymentMethod: 'QRIS',
+                        paymentStatus: 'Lunas',
+                        status: 'Pesanan Selesai',
+                        createdAt: '3 hari lalu, 14:30 WIB',
+                      },
+                    ].filter((o) => !existingIds.has(o.id));
+                    if (demoOrders.length > 0) {
+                      saveAveloraStore({
+                        ...store,
+                        orders: [...demoOrders, ...(store.orders || [])],
+                      });
+                    }
+                    onAuthSuccess(demoUser, true);
+                  }}
+                  className="flex w-full items-center justify-center gap-2 rounded-full border border-[#1E3A8A]/25 bg-[#EFF6FF] py-2.5 text-xs font-bold text-[#1E3A8A] transition hover:bg-[#1E3A8A] hover:text-white"
+                >
+                  <Sparkles className="h-3.5 w-3.5" />
+                  Masuk sebagai Akun Demo (Nadia Kusuma)
+                </button>
+              </div>
 
               {/* Akses Cepat Demo */}
               <div className="mt-4 border-t border-slate-200/70 pt-3">
