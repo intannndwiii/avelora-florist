@@ -1,0 +1,32 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 600" fill="none">
+  <defs>
+    <linearGradient id="abg" x1="0" y1="0" x2="600" y2="600" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#FDF2F8"/>
+      <stop offset="50%" stop-color="#FFFFFF"/>
+      <stop offset="100%" stop-color="#E0F2FE"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="600" fill="url(#abg)"/>
+  <circle cx="300" cy="230" r="170" fill="#FCE7F3" fill-opacity="0.55"/>
+  <!-- Romantic Peonies & Roses -->
+  <circle cx="220" cy="185" r="52" fill="#FB7185"/>
+  <circle cx="380" cy="185" r="52" fill="#F472B6"/>
+  <circle cx="300" cy="145" r="58" fill="#EC4899"/>
+  <circle cx="170" cy="255" r="44" fill="#FBCFE8"/>
+  <circle cx="430" cy="255" r="44" fill="#F9A8D4"/>
+  <circle cx="260" cy="240" r="48" fill="#FFFFFF" stroke="#F472B6" stroke-width="4"/>
+  <circle cx="340" cy="240" r="48" fill="#FBCFE8" stroke="#EC4899" stroke-width="3"/>
+  <circle cx="300" cy="145" r="24" fill="#F9A8D4"/>
+  <circle cx="220" cy="185" r="20" fill="#FECDD3"/>
+  <circle cx="380" cy="185" r="20" fill="#FBCFE8"/>
+  <!-- Pearl White & Sky Blue Wrapping -->
+  <path d="M138 272 L462 272 L300 544 Z" fill="#FFFFFF" stroke="#BAE6FD" stroke-width="5" stroke-linejoin="round"/>
+  <path d="M158 294 L320 400 L300 544 Z" fill="#F472B6" stroke="#EC4899" stroke-width="4" stroke-linejoin="round"/>
+  <path d="M442 294 L280 400 L300 544 Z" fill="#38BDF8" stroke="#0284C7" stroke-width="4" stroke-linejoin="round"/>
+  <!-- Heart tag & satin bow -->
+  <path d="M300 415 C248 386 240 436 294 432 Z" fill="#0284C7" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M300 415 C352 386 360 436 306 432 Z" fill="#0284C7" stroke="#FFFFFF" stroke-width="3"/>
+  <path d="M294 428 L274 494" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+  <path d="M306 428 L326 494" stroke="#38BDF8" stroke-width="8" stroke-linecap="round"/>
+  <circle cx="300" cy="418" r="13" fill="#38BDF8" stroke="#FFFFFF" stroke-width="3"/>
+</svg>

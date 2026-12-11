@@ -1,0 +1,3 @@
+{
+  "/api/admin/stock-out/route": "app/api/admin/stock-out/route.js"
+}

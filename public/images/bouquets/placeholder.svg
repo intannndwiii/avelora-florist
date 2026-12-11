@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 400" fill="none">
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="400" y2="400" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F0F9FF" />
+      <stop offset="50%" stop-color="#FFFFFF" />
+      <stop offset="100%" stop-color="#FDF2F8" />
+    </linearGradient>
+    <linearGradient id="coneBlue" x1="120" y1="180" x2="280" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#7DD3FC" />
+      <stop offset="100%" stop-color="#38BDF8" />
+    </linearGradient>
+    <linearGradient id="conePink" x1="140" y1="200" x2="260" y2="350" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#F9A8D4" />
+      <stop offset="100%" stop-color="#F472B6" />
+    </linearGradient>
+  </defs>
+  <rect width="400" height="400" rx="28" fill="url(#bg)" />
+  <circle cx="90" cy="80" r="42" fill="#38BDF8" fill-opacity="0.14" />
+  <circle cx="320" cy="310" r="56" fill="#F472B6" fill-opacity="0.14" />
+  <circle cx="200" cy="145" r="38" fill="#F472B6" />
+  <circle cx="156" cy="164" r="30" fill="#FB7185" />
+  <circle cx="244" cy="164" r="30" fill="#7DD3FC" />
+  <circle cx="182" cy="120" r="24" fill="#FBCFE8" />
+  <circle cx="224" cy="124" r="22" fill="#BAE6FD" />
+  <circle cx="200" cy="145" r="14" fill="#FEF08A" />
+  <path d="M116 178H284L200 342L116 178Z" fill="url(#coneBlue)" stroke="#0284C7" stroke-width="4" stroke-linejoin="round" />
+  <path d="M134 178H266L200 318L134 178Z" fill="#FFFFFF" fill-opacity="0.92" />
+  <path d="M126 188L212 244L200 342L126 188Z" fill="url(#conePink)" stroke="#EC4899" stroke-width="3" stroke-linejoin="round" />
+  <path d="M274 188L188 244L200 342L274 188Z" fill="#38BDF8" stroke="#0284C7" stroke-width="3" stroke-linejoin="round" />
+  <path d="M200 264C166 244 156 274 192 274Z" fill="#EC4899" stroke="#FFFFFF" stroke-width="2" />
+  <path d="M200 264C234 244 244 274 208 274Z" fill="#EC4899" stroke="#FFFFFF" stroke-width="2" />
+  <circle cx="200" cy="268" r="9" fill="#F472B6" stroke="#FFFFFF" stroke-width="2" />
+  <text x="200" y="376" text-anchor="middle" font-family="system-ui, sans-serif" font-size="14" font-weight="700" fill="#0284C7">AVELORA BOUQUET STUDIO</text>
+</svg>
