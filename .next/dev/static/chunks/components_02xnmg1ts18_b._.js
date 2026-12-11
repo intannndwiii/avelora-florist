@@ -12,6 +12,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$map$2d$pin$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MapPin$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/map-pin.mjs [app-client] (ecmascript) <export default as MapPin>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$message$2d$circle$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MessageCircle$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/message-circle.mjs [app-client] (ecmascript) <export default as MessageCircle>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/shopping-bag.mjs [app-client] (ecmascript) <export default as ShoppingBag>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/aveloraStore.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$pages$2f$AuthPage$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/pages/AuthPage.jsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$studio3d$2f$AveloraStudio3D$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/studio3d/AveloraStudio3D.jsx [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$studio3d$2f$AveloraStoryVideo$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/components/studio3d/AveloraStoryVideo.jsx [app-client] (ecmascript)");
@@ -54,6 +55,7 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
+;
 const StudioLocationSection = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$shared$2f$lib$2f$app$2d$dynamic$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"])(()=>__turbopack_context__.A("[project]/components/storefront/StudioLocationSection.jsx [app-client] (ecmascript, next/dynamic entry, async loader)"), {
     loadableGenerated: {
         modules: [
@@ -69,7 +71,7 @@ _c = StudioLocationSection;
 ;
 ;
 ;
-const CART_STORAGE_KEY = 'avelora_open_order_cart_v1';
+const CART_STORAGE_KEY = 'avelora_cart_v2';
 const SESSION_STORAGE_KEY = 'avelora_session_v1';
 function resolveCustomerRoute() {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
@@ -107,6 +109,16 @@ function resolveCustomerRoute() {
         page: 'help',
         authMode: 'login'
     };
+    if (hash.startsWith('#/payment-success')) {
+        const queryStr = hash.split('?')[1] || '';
+        const params = new URLSearchParams(queryStr);
+        return {
+            page: 'payment-success',
+            authMode: 'login',
+            paymentOrder: params.get('order') || '',
+            paymentTotal: Number(params.get('total') || 0)
+        };
+    }
     return {
         page: 'storefront',
         authMode: 'login'
@@ -121,11 +133,45 @@ function App() {
     });
     const [currentPage, setCurrentPage] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('storefront'); // 'storefront' | 'studio' | 'catalog' | 'builder' | 'kasir-checkout' | 'auth'
     const [authMode, setAuthMode] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('login');
+    const [isMounted, setIsMounted] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [paymentInfo, setPaymentInfo] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
+        order: 'AVL-DEMO-001',
+        total: 0
+    });
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "App.useEffect": ()=>{
+            setIsMounted(true);
+        }
+    }["App.useEffect"], []);
     const [cartItems, setCartItems] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
         "App.useState": ()=>{
             try {
                 const saved = localStorage.getItem(CART_STORAGE_KEY);
-                return saved ? JSON.parse(saved) : [];
+                const parsed = saved ? JSON.parse(saved) : [];
+                if (!Array.isArray(parsed)) return [];
+                return parsed.filter({
+                    "App.useState": (item)=>{
+                        const itemName = item?.name || item?.title;
+                        const itemPrice = Number(item?.unitPrice ?? item?.price);
+                        const itemQty = Number(item?.quantity ?? item?.qty ?? 1);
+                        return Boolean(itemName) && Number.isFinite(itemPrice) && itemPrice > 0 && !Number.isNaN(itemQty) && itemQty > 0;
+                    }
+                }["App.useState"]).map({
+                    "App.useState": (item)=>{
+                        const itemName = item.name || item.title;
+                        const itemPrice = Number(item.unitPrice ?? item.price);
+                        const itemQty = Number(item.quantity ?? item.qty ?? 1);
+                        return {
+                            ...item,
+                            name: itemName,
+                            title: itemName,
+                            price: itemPrice,
+                            unitPrice: itemPrice,
+                            qty: itemQty,
+                            quantity: itemQty
+                        };
+                    }
+                }["App.useState"]);
             } catch  {
                 return [];
             }
@@ -143,6 +189,9 @@ function App() {
     }["App.useState"]);
     const [returnToCheckout, setReturnToCheckout] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [selectedSlotId, setSelectedSlotId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["OPEN_ORDER_SLOTS"][0].id);
+    const [catalogCategory, setCatalogCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('Semua');
+    const [catalogSortBy, setCatalogSortBy] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('newest');
+    const [catalogProductId, setCatalogProductId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [isCartOpen, setIsCartOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [isCheckoutOpen, setIsCheckoutOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [isSpecialRoomOpen, setIsSpecialRoomOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
@@ -176,6 +225,14 @@ function App() {
                     const resolved = resolveCustomerRoute();
                     setAuthMode(resolved.authMode);
                     setCurrentPage(resolved.page);
+                    if (resolved.page === 'payment-success') {
+                        const orderCode = resolved.paymentOrder || 'AVL-DEMO-001';
+                        (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["markOrderPaidAndProcessing"])(orderCode);
+                        setPaymentInfo({
+                            order: orderCode,
+                            total: Number(resolved.paymentTotal) || 0
+                        });
+                    }
                     window.scrollTo(0, 0);
                 }
             }["App.useEffect.syncRoute"];
@@ -226,11 +283,31 @@ function App() {
         setTimeout(()=>setToastMessage(''), 2400);
     };
     const handleAddToCart = (item)=>{
-        setCartItems((prev)=>[
+        const itemTitle = item?.title || item?.name || item?.nama || 'Buket Avelora';
+        const itemPrice = Number(item?.unitPrice ?? item?.price ?? item?.harga ?? 0);
+        const addQty = Number(item?.quantity ?? item?.qty ?? 1);
+        const normalizedItem = {
+            ...item,
+            title: itemTitle,
+            name: itemTitle,
+            unitPrice: itemPrice,
+            price: itemPrice,
+            quantity: addQty
+        };
+        setCartItems((prev)=>{
+            const existingIndex = prev.findIndex((p)=>p.id === normalizedItem.id);
+            if (existingIndex >= 0) {
+                return prev.map((p, idx)=>idx === existingIndex ? {
+                        ...p,
+                        quantity: Number(p.quantity ?? p.qty ?? 1) + addQty
+                    } : p);
+            }
+            return [
                 ...prev,
-                item
-            ]);
-        showToast(`${item.title} masuk ke keranjang`);
+                normalizedItem
+            ];
+        });
+        showToast(`${itemTitle} masuk ke keranjang`);
     };
     const handleUpdateQty = (itemId, nextQty)=>{
         if (nextQty <= 0) {
@@ -239,7 +316,8 @@ function App() {
         }
         setCartItems((prev)=>prev.map((item)=>item.id === itemId ? {
                     ...item,
-                    quantity: nextQty
+                    quantity: nextQty,
+                    qty: nextQty
                 } : item));
     };
     const handleRemoveItem = (itemId)=>{
@@ -254,14 +332,13 @@ function App() {
         setIsCheckoutOpen(false);
         navigateToPage('auth', mode);
     };
-    const handleAuthSuccess = (user, persistSession)=>{
+    const handleAuthSuccess = (user)=>{
         setCurrentUser(user);
-        if (persistSession) {
-            try {
-                localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
-            } catch  {
-            // Ignore storage errors
-            }
+        try {
+            localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
+            window.dispatchEvent(new Event('avelora:session-updated'));
+        } catch  {
+        // Ignore storage errors
         }
         navigateToPage('studio');
         showToast(`Selamat datang, ${user.name}!`);
@@ -274,13 +351,17 @@ function App() {
         setCurrentUser(null);
         try {
             localStorage.removeItem(SESSION_STORAGE_KEY);
+            window.dispatchEvent(new Event('avelora:session-updated'));
         } catch  {
         // Ignore storage errors
         }
         showToast('Anda telah keluar dari akun');
     };
-    const handleNavigateZone = (zone)=>{
+    const handleNavigateZone = (zone, options)=>{
         if (zone === 'catalog') {
+            setCatalogCategory(options?.category || 'Semua');
+            setCatalogSortBy(options?.sortBy || 'newest');
+            setCatalogProductId(options?.productId || null);
             navigateToPage('catalog');
         } else if (zone === 'cart') {
             navigateToPage('kasir-checkout');
@@ -288,15 +369,15 @@ function App() {
             navigateToPage('builder');
         }
     };
-    const cartCount = cartItems.reduce((sum, item)=>sum + item.quantity, 0);
-    const cartSubtotal = cartItems.reduce((sum, item)=>sum + item.unitPrice * item.quantity, 0);
+    const cartCount = cartItems.reduce((sum, item)=>sum + Number(item.quantity ?? item.qty ?? 0), 0);
+    const cartSubtotal = cartItems.reduce((sum, item)=>sum + Number(item.unitPrice ?? item.price ?? 0) * Number(item.quantity ?? item.qty ?? 0), 0);
     // AREA KHUSUS KASIR STAF (/kasir/login, /kasir/pos, /kasir/payments, /kasir/history)
     if (adminRoute.isKasirRoute) {
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$kasir$2f$pages$2f$KasirApp$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
             kasirPath: adminRoute.adminPath
         }, void 0, false, {
             fileName: "[project]/components/HomePageClient.jsx",
-            lineNumber: 226,
+            lineNumber: 304,
             columnNumber: 12
         }, this);
     }
@@ -306,7 +387,7 @@ function App() {
             adminPath: adminRoute.adminPath
         }, void 0, false, {
             fileName: "[project]/components/HomePageClient.jsx",
-            lineNumber: 231,
+            lineNumber: 309,
             columnNumber: 12
         }, this);
     }
@@ -321,12 +402,12 @@ function App() {
                 cartCount: cartCount
             }, void 0, false, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 238,
+                lineNumber: 316,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/HomePageClient.jsx",
-            lineNumber: 237,
+            lineNumber: 315,
             columnNumber: 7
         }, this);
     }
@@ -347,12 +428,12 @@ function App() {
                 onAuthSuccess: handleAuthSuccess
             }, authMode, false, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 252,
+                lineNumber: 330,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/HomePageClient.jsx",
-            lineNumber: 251,
+            lineNumber: 329,
             columnNumber: 7
         }, this);
     }
@@ -362,19 +443,19 @@ function App() {
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$common$2f$Navbar$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                 currentPage: currentPage,
                 onNavigatePage: navigateToPage,
-                cartCount: cartCount,
+                cartCount: isMounted ? cartCount : 0,
                 onOpenCart: ()=>setIsCartOpen(true),
-                currentUser: currentUser,
+                currentUser: isMounted ? currentUser : null,
                 onOpenAuth: (mode)=>handleOpenAuth(mode, false),
                 onBackStorefront: ()=>navigateToPage('storefront'),
                 onLogout: handleLogout
             }, void 0, false, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 271,
+                lineNumber: 349,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("main", {
-                className: "animate-page-enter flex-1",
+                className: "animate-page-enter flex-1 pb-16 md:pb-0",
                 children: [
                     currentPage === 'studio' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                         children: [
@@ -384,7 +465,7 @@ function App() {
                                 onNavigateZone: handleNavigateZone
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 286,
+                                lineNumber: 364,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$studio3d$2f$AveloraStoryVideo$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -392,32 +473,32 @@ function App() {
                                 onGoToBuilder: ()=>navigateToPage('builder')
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 291,
+                                lineNumber: 369,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$storefront$2f$StoryAndProcessSections$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 onNavigatePage: navigateToPage
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 295,
+                                lineNumber: 373,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$storefront$2f$TestimonialsAndGallery$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {}, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 296,
+                                lineNumber: 374,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(StudioLocationSection, {
                                 onGoToKasir: ()=>navigateToPage('kasir-checkout')
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 297,
+                                lineNumber: 375,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/HomePageClient.jsx",
-                        lineNumber: 285,
+                        lineNumber: 363,
                         columnNumber: 11
                     }, this),
                     currentPage === 'catalog' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -429,22 +510,25 @@ function App() {
                                 subtitle: "Pilih buket signature atau custom isi & warna kertas Korean wrap"
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 304,
+                                lineNumber: 382,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$storefront$2f$SignatureCatalog$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
+                                initialCategory: catalogCategory,
+                                initialSortBy: catalogSortBy,
+                                initialProductId: catalogProductId,
                                 onAddToCart: handleAddToCart,
                                 onGoToBuilder: ()=>navigateToPage('builder'),
                                 onGoToKasir: ()=>navigateToPage('kasir-checkout')
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 310,
+                                lineNumber: 388,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/HomePageClient.jsx",
-                        lineNumber: 303,
+                        lineNumber: 381,
                         columnNumber: 11
                     }, this),
                     currentPage === 'builder' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -461,12 +545,12 @@ function App() {
                                     children: "Inspirasi Momen Spesial"
                                 }, void 0, false, {
                                     fileName: "[project]/components/HomePageClient.jsx",
-                                    lineNumber: 327,
+                                    lineNumber: 408,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 321,
+                                lineNumber: 402,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$studio3d$2f$BouquetBuilder$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -474,13 +558,13 @@ function App() {
                                 onGoToKasir: ()=>navigateToPage('kasir-checkout')
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 336,
+                                lineNumber: 417,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/HomePageClient.jsx",
-                        lineNumber: 320,
+                        lineNumber: 401,
                         columnNumber: 11
                     }, this),
                     (currentPage === 'orders' || currentPage === 'help') && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
@@ -488,38 +572,494 @@ function App() {
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$common$2f$BackToStudioBar$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 onBackStudio: ()=>navigateToPage('studio'),
                                 badgeText: "Layanan Pelanggan AVELORA",
-                                title: "Lacak Pesanan, Struk Digital & Bantuan",
-                                subtitle: "Pantau 9 tahap pengiriman, unduh struk minimarket, ajukan retur, dan beri ulasan"
+                                title: "Lacak Pesanan, E-Receipt & Bantuan",
+                                subtitle: "Pantau 9 tahap pengiriman, unduh E-Receipt resmi Avelora, ajukan retur, dan beri ulasan"
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 346,
+                                lineNumber: 427,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$pages$2f$CustomerOrdersHelpPage$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 initialTab: currentPage === 'help' ? 'help' : 'tracking',
-                                currentUser: currentUser,
-                                onShowToast: showToast
+                                currentUser: isMounted ? currentUser : null,
+                                onShowToast: showToast,
+                                onOpenAuth: ()=>handleOpenAuth('login', false),
+                                onAddToCart: handleAddToCart,
+                                onGoToKasir: ()=>navigateToPage('kasir-checkout')
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 352,
+                                lineNumber: 433,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/HomePageClient.jsx",
-                        lineNumber: 345,
+                        lineNumber: 426,
+                        columnNumber: 11
+                    }, this),
+                    currentPage === 'payment-success' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
+                        className: "mx-auto max-w-xl px-4 pb-20 pt-28 sm:px-6",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "overflow-hidden rounded-3xl border border-[#1E3A8A]/15 bg-[#FFFDF9] shadow-2xl shadow-[#0F172A]/10",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "relative overflow-hidden bg-gradient-to-br from-[#0F172A] via-[#1E3A8A] to-[#1E40AF] px-6 py-7 text-center text-white",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                            viewBox: "0 0 120 120",
+                                            className: "pointer-events-none absolute -right-4 -top-4 h-28 w-28 text-white/10",
+                                            fill: "none",
+                                            "aria-hidden": "true",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                                    d: "M20,100 C40,60 70,40 110,20 M60,60 C55,35 70,20 90,15 M60,60 C80,65 95,55 105,40",
+                                                    stroke: "currentColor",
+                                                    strokeWidth: "2.5",
+                                                    strokeLinecap: "round"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 457,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                                    cx: "90",
+                                                    cy: "15",
+                                                    r: "5",
+                                                    fill: "currentColor"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 463,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
+                                                    cx: "105",
+                                                    cy: "40",
+                                                    r: "4",
+                                                    fill: "currentColor"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 464,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 451,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "inline-flex items-center gap-1.5 rounded-full border border-white/25 bg-white/10 px-3 py-1 text-[10px] font-bold uppercase tracking-[0.2em] text-[#BFDBFE] backdrop-blur-xs",
+                                            children: "VERIFIED BOUTIQUE ORDER"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 467,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "mt-2.5 font-serif text-xs font-semibold tracking-[0.24em] text-[#E2E8F0]",
+                                            children: "AVELORA FLORIST & GIFT STUDIO"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 470,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
+                                            className: "font-display mt-1.5 text-3xl font-bold text-white",
+                                            children: "Pembayaran Berhasil!"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 473,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "mt-1 text-xs text-[#E2E8F0]/85",
+                                            children: "Avelora Digital E-Receipt · Pesananmu sedang diteruskan ke florist kami."
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 476,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/HomePageClient.jsx",
+                                    lineNumber: 449,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "p-6 sm:p-7",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "mb-6",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                    className: "mb-3 text-center text-[10px] font-bold uppercase tracking-[0.18em] text-[#1E3A8A]",
+                                                    children: "Perjalanan Buketmu"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 484,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "grid grid-cols-3 gap-2 text-center",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex flex-col items-center",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "flex h-8 w-8 items-center justify-center rounded-full bg-emerald-600 text-white shadow-xs",
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                                                        className: "h-4 w-4",
+                                                                        fill: "none",
+                                                                        viewBox: "0 0 24 24",
+                                                                        stroke: "currentColor",
+                                                                        strokeWidth: 2.5,
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                                                            strokeLinecap: "round",
+                                                                            strokeLinejoin: "round",
+                                                                            d: "M5 13l4 4L19 7"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                                            lineNumber: 491,
+                                                                            columnNumber: 27
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/HomePageClient.jsx",
+                                                                        lineNumber: 490,
+                                                                        columnNumber: 25
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                                    lineNumber: 489,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "mt-1.5 text-[10px] font-bold leading-tight text-[#0F172A]",
+                                                                    children: "Pembayaran Diterima"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                                    lineNumber: 494,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 488,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex flex-col items-center",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "flex h-8 w-8 items-center justify-center rounded-full bg-[#1E3A8A] text-white ring-4 ring-[#1E3A8A]/15",
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                                                        className: "h-4 w-4",
+                                                                        fill: "none",
+                                                                        viewBox: "0 0 24 24",
+                                                                        stroke: "currentColor",
+                                                                        strokeWidth: 2,
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                                                            strokeLinecap: "round",
+                                                                            strokeLinejoin: "round",
+                                                                            d: "M12 3l1.8 4.2L18 9l-4.2 1.8L12 15l-1.8-4.2L6 9l4.2-1.8L12 3z"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                                            lineNumber: 502,
+                                                                            columnNumber: 27
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/HomePageClient.jsx",
+                                                                        lineNumber: 501,
+                                                                        columnNumber: 25
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                                    lineNumber: 500,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "mt-1.5 text-[10px] font-bold leading-tight text-[#1E3A8A]",
+                                                                    children: "Sedang Dirangkai Florist"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                                    lineNumber: 505,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 499,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex flex-col items-center opacity-50",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "flex h-8 w-8 items-center justify-center rounded-full border border-[#CBD5E1] bg-white text-[#64748B]",
+                                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
+                                                                        className: "h-4 w-4",
+                                                                        fill: "none",
+                                                                        viewBox: "0 0 24 24",
+                                                                        stroke: "currentColor",
+                                                                        strokeWidth: 2,
+                                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
+                                                                            strokeLinecap: "round",
+                                                                            strokeLinejoin: "round",
+                                                                            d: "M5 8h14l-1.5 9h-11L5 8zm4 0V6a3 3 0 016 0v2"
+                                                                        }, void 0, false, {
+                                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                                            lineNumber: 513,
+                                                                            columnNumber: 27
+                                                                        }, this)
+                                                                    }, void 0, false, {
+                                                                        fileName: "[project]/components/HomePageClient.jsx",
+                                                                        lineNumber: 512,
+                                                                        columnNumber: 25
+                                                                    }, this)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                                    lineNumber: 511,
+                                                                    columnNumber: 23
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "mt-1.5 text-[10px] font-semibold leading-tight text-[#475569]",
+                                                                    children: "Siap Dikirim / Diambil"
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                                    lineNumber: 516,
+                                                                    columnNumber: 23
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 510,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 487,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 483,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "space-y-2.5 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-left text-xs",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center justify-between",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-[#0F172A]/60",
+                                                            children: "Nomor Order"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 526,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                            className: "font-bold text-[#0F172A]",
+                                                            children: paymentInfo.order || 'AVL-DEMO-001'
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 527,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 525,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center justify-between",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-[#0F172A]/60",
+                                                            children: "Tanggal & Waktu"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 532,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                            className: "font-semibold text-[#0F172A]",
+                                                            children: isMounted ? new Date().toLocaleString('id-ID', {
+                                                                dateStyle: 'medium',
+                                                                timeStyle: 'short'
+                                                            }) : '-'
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 533,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 531,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center justify-between",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-[#0F172A]/60",
+                                                            children: "Total Dibayar"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 538,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                            className: "font-bold text-[#1E3A8A]",
+                                                            children: [
+                                                                "Rp ",
+                                                                Number(paymentInfo.total || 0).toLocaleString('id-ID')
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 539,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 537,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center justify-between",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-[#0F172A]/60",
+                                                            children: "Metode Pembayaran"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 544,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                            className: "font-bold text-[#0F172A]",
+                                                            children: "QRIS Instan"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 545,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 543,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex items-center justify-between border-t border-dashed border-[#CBD5E1] pt-2",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                            className: "text-[#0F172A]/60",
+                                                            children: "Estimasi Selesai Rangkai"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 548,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                            className: "font-bold text-[#1E3A8A]",
+                                                            children: "± 45–60 menit"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/HomePageClient.jsx",
+                                                            lineNumber: 549,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 547,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 524,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "mt-4 rounded-2xl border border-[#1E3A8A]/15 bg-[#EFF6FF]/70 p-3.5 text-center text-[11px] italic leading-relaxed text-[#1E3A8A]",
+                                            children: "“Setiap tangkai dirangkai segar khusus untuk momen spesialmu. Kamu bisa meminta foto hasil akhir buket melalui Chat Studio sebelum kurir berangkat.”"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 554,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "mt-6 flex flex-col gap-2.5",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>navigateToPage('orders'),
+                                                    className: "w-full rounded-full bg-[#1E3A8A] py-3 text-sm font-bold text-white shadow-sm transition hover:bg-[#0F172A]",
+                                                    children: "Lacak Status Buket"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 561,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>navigateToPage('help'),
+                                                    className: "w-full rounded-full border border-[#1E3A8A]/25 bg-white py-3 text-sm font-bold text-[#1E3A8A] transition hover:bg-[#EFF6FF]",
+                                                    children: "Chat Studio (Minta Foto Buket)"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 568,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>navigateToPage('studio'),
+                                                    className: "mt-1 text-xs font-semibold text-[#0F172A]/60 underline-offset-4 hover:text-[#1E3A8A] hover:underline",
+                                                    children: "Kembali ke Beranda"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/HomePageClient.jsx",
+                                                    lineNumber: 575,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/HomePageClient.jsx",
+                                            lineNumber: 560,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/HomePageClient.jsx",
+                                    lineNumber: 481,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
+                            fileName: "[project]/components/HomePageClient.jsx",
+                            lineNumber: 447,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/HomePageClient.jsx",
+                        lineNumber: 446,
                         columnNumber: 11
                     }, this),
                     currentPage === 'kasir-checkout' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$common$2f$BackToStudioBar$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
                                 onBackStudio: ()=>navigateToPage('studio'),
-                                badgeText: "Meja Kasir & POS",
-                                title: "Kasir, Estimasi GoSend & Pembayaran QRIS",
-                                subtitle: "Periksa keranjang belanja, cek ongkir GoSend/Maps, dan selesaikan QRIS instan"
+                                badgeText: "CHECKOUT & PEMBAYARAN",
+                                title: "Checkout & Pengiriman Buket",
+                                subtitle: "Periksa keranjang belanja, pilih pengiriman Dalam/Luar Kota atau Ambil di Studio, dan selesaikan pembayaran"
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 363,
+                                lineNumber: 591,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$pages$2f$CustomerKasirPage$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -534,19 +1074,19 @@ function App() {
                                 onGoToBuilder: ()=>navigateToPage('builder')
                             }, void 0, false, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 369,
+                                lineNumber: 597,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/HomePageClient.jsx",
-                        lineNumber: 362,
+                        lineNumber: 590,
                         columnNumber: 11
                     }, this)
                 ]
             }, currentPage, true, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 282,
+                lineNumber: 360,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
@@ -564,7 +1104,7 @@ function App() {
                                                 className: "h-5 w-5 text-[#F43F5E]"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 389,
+                                                lineNumber: 617,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -572,13 +1112,13 @@ function App() {
                                                 children: "AVELORA"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 390,
+                                                lineNumber: 618,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 388,
+                                        lineNumber: 616,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -589,13 +1129,13 @@ function App() {
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 394,
+                                        lineNumber: 622,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 387,
+                                lineNumber: 615,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -605,7 +1145,7 @@ function App() {
                                         children: "Halaman Studio"
                                     }, void 0, false, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 401,
+                                        lineNumber: 629,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
@@ -619,12 +1159,12 @@ function App() {
                                                     children: "Halaman Depan Toko"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/HomePageClient.jsx",
-                                                    lineNumber: 406,
+                                                    lineNumber: 634,
                                                     columnNumber: 17
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 405,
+                                                lineNumber: 633,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
@@ -635,12 +1175,12 @@ function App() {
                                                     children: "Kulkas Display & Katalog"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/HomePageClient.jsx",
-                                                    lineNumber: 415,
+                                                    lineNumber: 643,
                                                     columnNumber: 17
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 414,
+                                                lineNumber: 642,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
@@ -651,12 +1191,12 @@ function App() {
                                                     children: "Rangkai Buket Custom"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/HomePageClient.jsx",
-                                                    lineNumber: 424,
+                                                    lineNumber: 652,
                                                     columnNumber: 17
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 423,
+                                                lineNumber: 651,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
@@ -667,24 +1207,24 @@ function App() {
                                                     children: "Kasir, GoSend & QRIS"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/HomePageClient.jsx",
-                                                    lineNumber: 433,
+                                                    lineNumber: 661,
                                                     columnNumber: 17
                                                 }, this)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 432,
+                                                lineNumber: 660,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 404,
+                                        lineNumber: 632,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 400,
+                                lineNumber: 628,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -694,7 +1234,7 @@ function App() {
                                         children: "Studio & Maps"
                                     }, void 0, false, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 445,
+                                        lineNumber: 673,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -707,20 +1247,20 @@ function App() {
                                                         className: "mt-0.5 h-4 w-4 shrink-0 text-[#F43F5E]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomePageClient.jsx",
-                                                        lineNumber: 450,
+                                                        lineNumber: 678,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["STUDIO_INFO"].address
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomePageClient.jsx",
-                                                        lineNumber: 451,
+                                                        lineNumber: 679,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 449,
+                                                lineNumber: 677,
                                                 columnNumber: 15
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -730,32 +1270,32 @@ function App() {
                                                         className: "mt-0.5 h-4 w-4 shrink-0 text-[#F43F5E]"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomePageClient.jsx",
-                                                        lineNumber: 454,
+                                                        lineNumber: 682,
                                                         columnNumber: 17
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["STUDIO_INFO"].operatingHours
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/HomePageClient.jsx",
-                                                        lineNumber: 455,
+                                                        lineNumber: 683,
                                                         columnNumber: 17
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 453,
+                                                lineNumber: 681,
                                                 columnNumber: 15
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 448,
+                                        lineNumber: 676,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 444,
+                                lineNumber: 672,
                                 columnNumber: 11
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -765,7 +1305,7 @@ function App() {
                                         children: "GoSend, QRIS & Kontak"
                                     }, void 0, false, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 461,
+                                        lineNumber: 689,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -776,7 +1316,7 @@ function App() {
                                                 children: "QRIS"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 465,
+                                                lineNumber: 693,
                                                 columnNumber: 42
                                             }, this),
                                             " dan pengiriman",
@@ -785,14 +1325,14 @@ function App() {
                                                 children: "GoSend Instant / Same-Day / GoCar"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 466,
+                                                lineNumber: 694,
                                                 columnNumber: 15
                                             }, this),
                                             "."
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 464,
+                                        lineNumber: 692,
                                         columnNumber: 13
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -805,26 +1345,26 @@ function App() {
                                                 className: "h-3.5 w-3.5 text-[#F43F5E]"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/HomePageClient.jsx",
-                                                lineNumber: 474,
+                                                lineNumber: 702,
                                                 columnNumber: 15
                                             }, this),
                                             "Chat WhatsApp Studio"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/HomePageClient.jsx",
-                                        lineNumber: 468,
+                                        lineNumber: 696,
                                         columnNumber: 13
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/HomePageClient.jsx",
-                                lineNumber: 460,
+                                lineNumber: 688,
                                 columnNumber: 11
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/HomePageClient.jsx",
-                        lineNumber: 386,
+                        lineNumber: 614,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -837,13 +1377,13 @@ function App() {
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/HomePageClient.jsx",
-                        lineNumber: 480,
+                        lineNumber: 708,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 385,
+                lineNumber: 613,
                 columnNumber: 7
             }, this),
             cartCount > 0 && !isCartOpen && !isCheckoutOpen && currentPage !== 'kasir-checkout' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -860,7 +1400,7 @@ function App() {
                                     className: "h-4 w-4 text-[#F43F5E]"
                                 }, void 0, false, {
                                     fileName: "[project]/components/HomePageClient.jsx",
-                                    lineNumber: 493,
+                                    lineNumber: 721,
                                     columnNumber: 15
                                 }, this),
                                 cartCount,
@@ -868,7 +1408,7 @@ function App() {
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/HomePageClient.jsx",
-                            lineNumber: 492,
+                            lineNumber: 720,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -878,18 +1418,18 @@ function App() {
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/HomePageClient.jsx",
-                            lineNumber: 496,
+                            lineNumber: 724,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/HomePageClient.jsx",
-                    lineNumber: 487,
+                    lineNumber: 715,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 486,
+                lineNumber: 714,
                 columnNumber: 9
             }, this),
             toastMessage && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -897,7 +1437,7 @@ function App() {
                 children: toastMessage
             }, void 0, false, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 502,
+                lineNumber: 730,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$checkout$2f$CartDrawer$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -912,7 +1452,7 @@ function App() {
                 }
             }, void 0, false, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 507,
+                lineNumber: 735,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$checkout$2f$SpecialOccasionModal$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -921,7 +1461,7 @@ function App() {
                 onAddToCart: handleAddToCart
             }, void 0, false, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 519,
+                lineNumber: 747,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$checkout$2f$CheckoutModal$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -935,17 +1475,17 @@ function App() {
                 onOpenAuth: (mode)=>handleOpenAuth(mode, true)
             }, currentUser?.email || 'guest', false, {
                 fileName: "[project]/components/HomePageClient.jsx",
-                lineNumber: 525,
+                lineNumber: 753,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/HomePageClient.jsx",
-        lineNumber: 270,
+        lineNumber: 348,
         columnNumber: 5
     }, this);
 }
-_s(App, "smIF/l9cpcSb1Xnod+Gq6DL0sYA=");
+_s(App, "6BPONpah0lTfBzog6GdNhfX25fg=");
 _c1 = App;
 var _c, _c1;
 __turbopack_context__.k.register(_c, "StudioLocationSection");
@@ -1554,7 +2094,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 ;
 function BackToStudioBar({ onBackStudio, badgeText, title, subtitle, rightSlot = null }) {
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-        className: "border-b border-[#343B34]/10 bg-white/90 backdrop-blur-sm",
+        className: "border-b border-[#C8A98E]/30 bg-[#FFFDF9]/95 pt-24 backdrop-blur-sm",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8",
             children: [
@@ -1662,12 +2202,13 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/chevron-down.mjs [app-client] (ecmascript) <export default as ChevronDown>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clipboard$2d$list$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ClipboardList$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/clipboard-list.mjs [app-client] (ecmascript) <export default as ClipboardList>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flower$2d$2$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Flower2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/flower-2.mjs [app-client] (ecmascript) <export default as Flower2>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$grid$2d$3x3$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Grid$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/grid-3x3.mjs [app-client] (ecmascript) <export default as Grid>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$house$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Home$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/house.mjs [app-client] (ecmascript) <export default as Home>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$log$2d$out$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LogOut$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/log-out.mjs [app-client] (ecmascript) <export default as LogOut>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/shopping-bag.mjs [app-client] (ecmascript) <export default as ShoppingBag>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/sparkles.mjs [app-client] (ecmascript) <export default as Sparkles>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$store$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Store$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/store.mjs [app-client] (ecmascript) <export default as Store>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/user.mjs [app-client] (ecmascript) <export default as User>");
 ;
 var _s = __turbopack_context__.k.signature();
@@ -1676,7 +2217,7 @@ var _s = __turbopack_context__.k.signature();
 const NAV_PAGES = [
     {
         page: 'studio',
-        label: 'Home'
+        label: 'Beranda'
     },
     {
         page: 'catalog',
@@ -1688,292 +2229,380 @@ const NAV_PAGES = [
     },
     {
         page: 'orders',
-        label: 'Lacak & Bantuan'
+        label: 'Lacak Pesanan'
     }
 ];
-function Navbar({ currentPage, onNavigatePage, cartCount, onOpenCart, onOpenAuth, currentUser, onBackStorefront, onLogout }) {
+function Navbar({ currentPage, onNavigatePage, cartCount, onOpenCart, onOpenAuth, currentUser, onLogout }) {
     _s();
-    const [expanded, setExpanded] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [userMenuOpen, setUserMenuOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const firstName = currentUser?.name ? currentUser.name.split(' ')[0] : '';
-    const activeLabel = NAV_PAGES.find((p)=>p.page === currentPage)?.label || (currentPage === 'kasir-checkout' ? 'Kasir' : 'Home');
-    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
-        className: "pointer-events-none fixed left-0 right-0 top-4 z-50 flex justify-center px-4",
-        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-            onMouseEnter: ()=>setExpanded(true),
-            onMouseLeave: ()=>{
-                setExpanded(false);
-                setUserMenuOpen(false);
-            },
-            className: "pointer-events-auto relative flex items-center gap-2 rounded-full border border-[#F43F5E]/65 bg-[#F8FAFC]/95 px-3.5 py-2 text-xs text-[#0F172A] shadow-[0_12px_36px_rgba(61,35,26,0.14)] backdrop-blur-md transition-all duration-300",
-            children: [
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                    type: "button",
-                    onClick: ()=>setExpanded((prev)=>!prev),
-                    className: "flex items-center gap-2 rounded-full px-1.5 py-0.5 text-left",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "flex h-7 w-7 items-center justify-center rounded-full bg-[#1E3A8A] text-[#F8FAFC] shadow-xs",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flower$2d$2$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Flower2$3e$__["Flower2"], {
-                                className: "h-3.5 w-3.5"
-                            }, void 0, false, {
-                                fileName: "[project]/components/common/Navbar.jsx",
-                                lineNumber: 46,
-                                columnNumber: 13
-                            }, this)
-                        }, void 0, false, {
-                            fileName: "[project]/components/common/Navbar.jsx",
-                            lineNumber: 45,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "font-display text-sm font-extrabold tracking-wide text-[#0F172A]",
-                            children: "AVELORA FLORIST"
-                        }, void 0, false, {
-                            fileName: "[project]/components/common/Navbar.jsx",
-                            lineNumber: 48,
-                            columnNumber: 11
-                        }, this),
-                        !expanded && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "inline-flex items-center gap-1 text-[11px] font-bold text-[#1E3A8A]",
-                            children: [
-                                "• ",
-                                activeLabel,
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$chevron$2d$down$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ChevronDown$3e$__["ChevronDown"], {
-                                    className: "h-3 w-3"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/common/Navbar.jsx",
-                                    lineNumber: 54,
-                                    columnNumber: 15
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/components/common/Navbar.jsx",
-                            lineNumber: 52,
-                            columnNumber: 13
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/components/common/Navbar.jsx",
-                    lineNumber: 40,
-                    columnNumber: 9
-                }, this),
-                expanded && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
-                    className: "flex flex-wrap items-center gap-1 border-l border-[#F43F5E]/40 pl-2",
+    const [isMounted, setIsMounted] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useEffect"])({
+        "Navbar.useEffect": ()=>{
+            setIsMounted(true);
+        }
+    }["Navbar.useEffect"], []);
+    const safeUser = isMounted ? currentUser : null;
+    const safeCartCount = isMounted && Number.isFinite(Number(cartCount)) ? Number(cartCount) : 0;
+    const nameParts = (safeUser?.name || '').trim().split(/\s+/).filter(Boolean);
+    const firstName = nameParts[0] || '';
+    const initials = nameParts.length >= 2 ? `${nameParts[0][0]}${nameParts[1][0]}`.toUpperCase() : (nameParts[0]?.slice(0, 2) || 'U').toUpperCase();
+    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+        children: [
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                "aria-hidden": "true",
+                className: "pointer-events-none fixed inset-x-0 top-0 z-[55] h-16 bg-gradient-to-b from-[#F8FAFC]/90 via-[#F8FAFC]/60 to-transparent backdrop-blur-[2px]"
+            }, void 0, false, {
+                fileName: "[project]/components/common/Navbar.jsx",
+                lineNumber: 48,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("header", {
+                className: "pointer-events-none fixed left-0 right-0 top-4 z-[60] flex justify-center px-3 sm:px-4",
+                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                    onMouseLeave: ()=>setUserMenuOpen(false),
+                    className: "pointer-events-auto relative flex items-center gap-2 rounded-full border border-[#1E3A8A]/15 bg-[#F8FAFC]/95 px-3.5 py-2 text-xs text-[#0F172A] shadow-[0_12px_36px_rgba(15,23,42,0.12)] backdrop-blur-md",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                             type: "button",
-                            onClick: onBackStorefront,
-                            className: "inline-flex items-center gap-1 rounded-full px-2.5 py-1.5 text-[11px] font-bold text-[#0F172A]/80 transition hover:bg-[#E2E8F0]/50 hover:text-[#1E3A8A]",
+                            onClick: ()=>onNavigatePage('studio'),
+                            className: "flex items-center gap-2 rounded-full px-1 py-0.5 text-left",
                             children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$store$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Store$3e$__["Store"], {
-                                    className: "h-3.5 w-3.5"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/common/Navbar.jsx",
-                                    lineNumber: 67,
-                                    columnNumber: 15
-                                }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "hidden sm:inline",
-                                    children: "Fasad"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/common/Navbar.jsx",
-                                    lineNumber: 68,
-                                    columnNumber: 15
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/components/common/Navbar.jsx",
-                            lineNumber: 62,
-                            columnNumber: 13
-                        }, this),
-                        NAV_PAGES.map((item)=>{
-                            const active = currentPage === item.page;
-                            return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                type: "button",
-                                onClick: ()=>{
-                                    onNavigatePage(item.page);
-                                    setExpanded(false);
-                                },
-                                className: `inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${active ? 'bg-[#1E3A8A] text-[#F8FAFC] shadow-xs' : 'text-[#0F172A]/85 hover:bg-[#E2E8F0]/50 hover:text-[#1E3A8A]'}`,
-                                children: [
-                                    item.page === 'builder' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
-                                        className: "h-3 w-3"
+                                    className: "flex h-7 w-7 items-center justify-center rounded-full bg-[#1E3A8A] text-[#F8FAFC] shadow-xs",
+                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flower$2d$2$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Flower2$3e$__["Flower2"], {
+                                        className: "h-3.5 w-3.5"
                                     }, void 0, false, {
                                         fileName: "[project]/components/common/Navbar.jsx",
-                                        lineNumber: 87,
-                                        columnNumber: 47
-                                    }, this),
-                                    item.label
-                                ]
-                            }, item.page, true, {
-                                fileName: "[project]/components/common/Navbar.jsx",
-                                lineNumber: 74,
-                                columnNumber: 17
-                            }, this);
-                        })
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/components/common/Navbar.jsx",
-                    lineNumber: 61,
-                    columnNumber: 11
-                }, this),
-                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "flex items-center gap-1.5 border-l border-[#F43F5E]/40 pl-2",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                            type: "button",
-                            onClick: onOpenCart,
-                            className: "relative inline-flex h-8 items-center gap-1.5 rounded-full border border-[#F43F5E]/50 bg-white px-2.5 text-[11px] font-bold text-[#0F172A] transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]",
-                            "aria-label": "Buka keranjang",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__["ShoppingBag"], {
-                                    className: "h-3.5 w-3.5 text-[#1E3A8A]"
+                                        lineNumber: 64,
+                                        columnNumber: 15
+                                    }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/common/Navbar.jsx",
-                                    lineNumber: 103,
+                                    lineNumber: 63,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                    className: "flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#1E3A8A] px-1 text-[10px] font-extrabold text-white",
-                                    children: Number.isFinite(Number(cartCount)) ? Number(cartCount) : 0
+                                    className: "font-display text-sm font-extrabold tracking-wide text-[#0F172A]",
+                                    children: "AVELORA FLORIST"
                                 }, void 0, false, {
                                     fileName: "[project]/components/common/Navbar.jsx",
-                                    lineNumber: 104,
+                                    lineNumber: 66,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/common/Navbar.jsx",
-                            lineNumber: 97,
+                            lineNumber: 58,
                             columnNumber: 11
                         }, this),
-                        currentUser ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "relative",
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                            className: "hidden items-center gap-1 border-l border-[#E2E8F0] pl-2 md:flex",
+                            children: NAV_PAGES.map((item)=>{
+                                const active = currentPage === item.page;
+                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: ()=>onNavigatePage(item.page),
+                                    className: `inline-flex items-center gap-1 rounded-full px-3 py-1.5 text-[11px] font-bold transition ${active ? 'bg-[#1E3A8A] text-[#F8FAFC] shadow-xs' : 'text-[#0F172A]/85 hover:bg-[#EFF6FF] hover:text-[#1E3A8A]'}`,
+                                    children: [
+                                        item.page === 'builder' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
+                                            className: "h-3 w-3"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/common/Navbar.jsx",
+                                            lineNumber: 86,
+                                            columnNumber: 47
+                                        }, this),
+                                        item.label
+                                    ]
+                                }, item.page, true, {
+                                    fileName: "[project]/components/common/Navbar.jsx",
+                                    lineNumber: 76,
+                                    columnNumber: 17
+                                }, this);
+                            })
+                        }, void 0, false, {
+                            fileName: "[project]/components/common/Navbar.jsx",
+                            lineNumber: 72,
+                            columnNumber: 11
+                        }, this),
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center gap-1.5 border-l border-[#E2E8F0] pl-2",
                             children: [
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
-                                    onClick: ()=>setUserMenuOpen((prev)=>!prev),
-                                    className: "inline-flex h-8 items-center gap-1 rounded-full border border-[#F43F5E]/50 bg-white px-2.5 text-[11px] font-bold text-[#0F172A] hover:border-[#1E3A8A]",
+                                    onClick: onOpenCart,
+                                    className: "relative inline-flex h-8 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-2.5 text-[11px] font-bold text-[#0F172A] transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]",
+                                    "aria-label": "Buka keranjang",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"], {
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__["ShoppingBag"], {
                                             className: "h-3.5 w-3.5 text-[#1E3A8A]"
                                         }, void 0, false, {
                                             fileName: "[project]/components/common/Navbar.jsx",
-                                            lineNumber: 116,
-                                            columnNumber: 17
+                                            lineNumber: 101,
+                                            columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "hidden md:inline",
-                                            children: firstName
+                                            className: "flex h-4 min-w-[16px] items-center justify-center rounded-full bg-[#1E3A8A] px-1 text-[10px] font-extrabold text-white",
+                                            children: safeCartCount
                                         }, void 0, false, {
                                             fileName: "[project]/components/common/Navbar.jsx",
-                                            lineNumber: 117,
-                                            columnNumber: 17
+                                            lineNumber: 102,
+                                            columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/common/Navbar.jsx",
-                                    lineNumber: 111,
-                                    columnNumber: 15
+                                    lineNumber: 95,
+                                    columnNumber: 13
                                 }, this),
-                                userMenuOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "absolute right-0 mt-2 w-48 rounded-2xl border border-[#F43F5E]/40 bg-white p-2 text-left shadow-xl",
+                                safeUser ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "relative",
                                     children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "border-b border-[#E2E8F0] px-3 py-2",
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                            type: "button",
+                                            onClick: ()=>setUserMenuOpen((prev)=>!prev),
+                                            className: "inline-flex h-8 items-center gap-1.5 rounded-full border border-[#1E3A8A]/20 bg-white pl-1 pr-2.5 text-[11px] font-bold text-[#0F172A] transition hover:border-[#1E3A8A]",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "text-xs font-bold text-[#0F172A]",
-                                                    children: currentUser.name
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "flex h-6 w-6 items-center justify-center rounded-full bg-[#1E3A8A] text-[10px] font-extrabold text-white",
+                                                    children: initials
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/common/Navbar.jsx",
-                                                    lineNumber: 123,
+                                                    lineNumber: 114,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    className: "hidden sm:inline",
+                                                    children: firstName
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/common/Navbar.jsx",
+                                                    lineNumber: 117,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/common/Navbar.jsx",
+                                            lineNumber: 109,
+                                            columnNumber: 17
+                                        }, this),
+                                        userMenuOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "absolute right-0 mt-2 w-56 rounded-2xl border border-[#E2E8F0] bg-white p-2.5 text-left shadow-xl",
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "border-b border-[#E2E8F0] px-2.5 pb-2",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-xs font-extrabold text-[#0F172A]",
+                                                            children: safeUser.name
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/common/Navbar.jsx",
+                                                            lineNumber: 123,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "truncate text-[10px] text-[#0F172A]/60",
+                                                            children: safeUser.email
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/common/Navbar.jsx",
+                                                            lineNumber: 124,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        safeUser.phone && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-0.5 text-[10px] text-[#0F172A]/60",
+                                                            children: safeUser.phone
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/common/Navbar.jsx",
+                                                            lineNumber: 126,
+                                                            columnNumber: 25
+                                                        }, this),
+                                                        safeUser.address && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-0.5 line-clamp-1 text-[10px] text-[#0F172A]/60",
+                                                            children: safeUser.address
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/common/Navbar.jsx",
+                                                            lineNumber: 129,
+                                                            columnNumber: 25
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/common/Navbar.jsx",
+                                                    lineNumber: 122,
                                                     columnNumber: 21
                                                 }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                    className: "truncate text-[10px] text-[#0F172A]/60",
-                                                    children: currentUser.email
-                                                }, void 0, false, {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>{
+                                                        setUserMenuOpen(false);
+                                                        onLogout();
+                                                    },
+                                                    className: "mt-1.5 flex w-full items-center gap-2 rounded-xl px-2.5 py-2 text-xs font-bold text-[#1E3A8A] hover:bg-[#EFF6FF]",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$log$2d$out$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LogOut$3e$__["LogOut"], {
+                                                            className: "h-3.5 w-3.5"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/common/Navbar.jsx",
+                                                            lineNumber: 142,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        "Keluar Akun"
+                                                    ]
+                                                }, void 0, true, {
                                                     fileName: "[project]/components/common/Navbar.jsx",
-                                                    lineNumber: 124,
+                                                    lineNumber: 134,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/common/Navbar.jsx",
-                                            lineNumber: 122,
-                                            columnNumber: 19
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                            type: "button",
-                                            onClick: ()=>{
-                                                setUserMenuOpen(false);
-                                                onLogout();
-                                            },
-                                            className: "mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-bold text-[#1E3A8A] hover:bg-[#F8FAFC]",
-                                            children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$log$2d$out$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__LogOut$3e$__["LogOut"], {
-                                                    className: "h-3.5 w-3.5"
-                                                }, void 0, false, {
-                                                    fileName: "[project]/components/common/Navbar.jsx",
-                                                    lineNumber: 134,
-                                                    columnNumber: 21
-                                                }, this),
-                                                "Keluar Akun"
-                                            ]
-                                        }, void 0, true, {
-                                            fileName: "[project]/components/common/Navbar.jsx",
-                                            lineNumber: 126,
+                                            lineNumber: 121,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/common/Navbar.jsx",
-                                    lineNumber: 121,
-                                    columnNumber: 17
+                                    lineNumber: 108,
+                                    columnNumber: 15
+                                }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                    type: "button",
+                                    onClick: ()=>onOpenAuth('login'),
+                                    className: "inline-flex h-8 items-center gap-1.5 rounded-full border border-[#E2E8F0] bg-white px-2.5 text-[11px] font-bold text-[#0F172A] transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]",
+                                    "aria-label": "Masuk atau daftar akun",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"], {
+                                            className: "h-3.5 w-3.5 text-[#1E3A8A]"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/common/Navbar.jsx",
+                                            lineNumber: 155,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                            className: "hidden sm:inline",
+                                            children: "Masuk"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/common/Navbar.jsx",
+                                            lineNumber: 156,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/common/Navbar.jsx",
+                                    lineNumber: 149,
+                                    columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/common/Navbar.jsx",
-                            lineNumber: 110,
-                            columnNumber: 13
-                        }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                            type: "button",
-                            onClick: ()=>onOpenAuth('login'),
-                            className: "inline-flex h-8 w-8 items-center justify-center rounded-full border border-[#F43F5E]/50 bg-white text-[#0F172A] transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]",
-                            "aria-label": "Masuk atau daftar akun",
-                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"], {
-                                className: "h-3.5 w-3.5"
-                            }, void 0, false, {
-                                fileName: "[project]/components/common/Navbar.jsx",
-                                lineNumber: 147,
-                                columnNumber: 15
-                            }, this)
-                        }, void 0, false, {
-                            fileName: "[project]/components/common/Navbar.jsx",
-                            lineNumber: 141,
-                            columnNumber: 13
+                            lineNumber: 94,
+                            columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/common/Navbar.jsx",
-                    lineNumber: 96,
+                    lineNumber: 53,
                     columnNumber: 9
                 }, this)
-            ]
-        }, void 0, true, {
-            fileName: "[project]/components/common/Navbar.jsx",
-            lineNumber: 31,
-            columnNumber: 7
-        }, this)
-    }, void 0, false, {
+            }, void 0, false, {
+                fileName: "[project]/components/common/Navbar.jsx",
+                lineNumber: 52,
+                columnNumber: 7
+            }, this),
+            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("nav", {
+                "aria-label": "Navigasi Mobile",
+                className: "fixed bottom-0 left-0 right-0 z-50 grid grid-cols-5 border-t border-[#E2E8F0] bg-[#F8FAFC]/95 px-1 py-1.5 backdrop-blur-md md:hidden",
+                children: [
+                    [
+                        {
+                            page: 'studio',
+                            label: 'Beranda',
+                            Icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$house$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Home$3e$__["Home"]
+                        },
+                        {
+                            page: 'catalog',
+                            label: 'Katalog',
+                            Icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$grid$2d$3x3$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Grid$3e$__["Grid"]
+                        },
+                        {
+                            page: 'builder',
+                            label: 'Studio 3D',
+                            Icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"]
+                        },
+                        {
+                            page: 'orders',
+                            label: 'Pesanan',
+                            Icon: __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$clipboard$2d$list$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ClipboardList$3e$__["ClipboardList"]
+                        }
+                    ].map(({ page, label, Icon })=>{
+                        const active = currentPage === page;
+                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                            type: "button",
+                            onClick: ()=>onNavigatePage(page),
+                            className: `flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition ${active ? 'text-[#1E3A8A]' : 'text-[#0F172A]/60 hover:text-[#1E3A8A]'}`,
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(Icon, {
+                                    className: `h-4 w-4 ${active ? 'text-[#1E3A8A]' : ''}`
+                                }, void 0, false, {
+                                    fileName: "[project]/components/common/Navbar.jsx",
+                                    lineNumber: 184,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                    children: label
+                                }, void 0, false, {
+                                    fileName: "[project]/components/common/Navbar.jsx",
+                                    lineNumber: 185,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, page, true, {
+                            fileName: "[project]/components/common/Navbar.jsx",
+                            lineNumber: 176,
+                            columnNumber: 13
+                        }, this);
+                    }),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: ()=>{
+                            if (safeUser) {
+                                setUserMenuOpen((prev)=>!prev);
+                            } else {
+                                onOpenAuth('login');
+                            }
+                        },
+                        className: `flex flex-col items-center justify-center gap-0.5 rounded-xl py-1 text-[10px] font-bold transition ${safeUser ? 'text-[#1E3A8A]' : 'text-[#0F172A]/60 hover:text-[#1E3A8A]'}`,
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$user$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__User$3e$__["User"], {
+                                className: "h-4 w-4"
+                            }, void 0, false, {
+                                fileName: "[project]/components/common/Navbar.jsx",
+                                lineNumber: 203,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: safeUser ? firstName : 'Akun'
+                            }, void 0, false, {
+                                fileName: "[project]/components/common/Navbar.jsx",
+                                lineNumber: 204,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/common/Navbar.jsx",
+                        lineNumber: 190,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
+                fileName: "[project]/components/common/Navbar.jsx",
+                lineNumber: 164,
+                columnNumber: 7
+            }, this)
+        ]
+    }, void 0, true, {
         fileName: "[project]/components/common/Navbar.jsx",
-        lineNumber: 30,
+        lineNumber: 47,
         columnNumber: 5
     }, this);
 }
-_s(Navbar, "4TBjLjxSHWwtH/OtC4X3wUnYYaU=");
+_s(Navbar, "6pgSlpTp/9IzgGPqlJL5O/CzfhM=");
 _c = Navbar;
 var _c;
 __turbopack_context__.k.register(_c, "Navbar");

@@ -22,6 +22,8 @@ __turbopack_context__.s([
     ()=>getDefaultAveloraStore,
     "loadAveloraStore",
     ()=>loadAveloraStore,
+    "markOrderPaidAndProcessing",
+    ()=>markOrderPaidAndProcessing,
     "normalizeOrderStatus",
     ()=>normalizeOrderStatus,
     "restoreStockForOrder",
@@ -300,6 +302,16 @@ function restoreStockForOrder(store, orderId, actor = 'Admin Studio', reason = '
                 stockRestored: true
             } : o)
     };
+}
+function markOrderPaidAndProcessing(orderCodeOrId) {
+    if ("TURBOPACK compile-time truthy", 1) return null;
+    //TURBOPACK unreachable
+    ;
+    const store = undefined;
+    const target = undefined;
+    const now = undefined;
+    const nextOrders = undefined;
+    const nextStore = undefined;
 }
 function createSharedCustomerOrder({ customerName, customerEmail = '', whatsapp, cartItems = [], courier, address, deliverySlot = '', deliveryDate = '', paymentMethod = 'QRIS', paidDirectly = false, subtotal = 0, discountAmount = 0, shippingFee = 0, totalAmount = 0, paidAmount = 0, changeAmount = 0, voucherCode = '', actor = 'Pelanggan Web' }) {
     const store = loadAveloraStore();

@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useMemo, useState } from 'react';
 import {
   ArrowRight,
   Bell,
@@ -13,6 +13,9 @@ import {
   Sun,
   X,
 } from 'lucide-react';
+import { loadAveloraStore } from '../../lib/aveloraStore';
+import { onBouquetImageError, resolveBouquetImage } from '../../lib/bouquetImages';
+import { formatIDR } from '../../lib/formatters';
 
 const MENU_ITEMS = [
   { label: 'Flower Bouquet', price: '135K – 365K' },
@@ -102,9 +105,15 @@ export default function AveloraStudio3D({ onNavigateZone }) {
   const [showLoraTip, setShowLoraTip] = useState(false);
   const [isWarmLight, setIsWarmLight] = useState(false);
   const [bellToast, setBellToast] = useState(false);
-  const [isShowcaseOpen, setIsShowcaseOpen] = useState(false);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
-  const [selectedCategory, setSelectedCategory] = useState(null);
+
+  const bestsellerProducts = useMemo(() => {
+    const store = loadAveloraStore();
+    return (store.products || [])
+      .filter((p) => p.active !== false && p.type !== 'Komponen Custom')
+      .sort((a, b) => (b.soldThisMonth || 0) - (a.soldThisMonth || 0))
+      .slice(0, 6);
+  }, []);
 
   const handleRingBell = () => {
     playBellChime();
@@ -112,7 +121,7 @@ export default function AveloraStudio3D({ onNavigateZone }) {
     setTimeout(() => setBellToast(false), 3000);
   };
 
-  const goCatalog = () => onNavigateZone?.('catalog');
+  const goCatalog = (options) => onNavigateZone?.('catalog', options);
   const goBuilder = () => onNavigateZone?.('builder');
   const goKasir = () => onNavigateZone?.('kasir-checkout');
 
@@ -205,7 +214,7 @@ export default function AveloraStudio3D({ onNavigateZone }) {
 
                 <button
                   type="button"
-                  onClick={goCatalog}
+                  onClick={() => goCatalog()}
                   className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#C87D7B] px-3 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-[#B56A68]"
                 >
                   <span>Lihat Katalog & Pesan</span>
@@ -284,7 +293,7 @@ export default function AveloraStudio3D({ onNavigateZone }) {
           </div>
 
           {/* 2. CENTER COLUMN: AVELORA SIGN + ARCHED GLASSMORPHISM ETALASE */}
-          <div className="flex flex-col items-center justify-between lg:col-span-6">
+          <div className="relative z-10 flex flex-col items-center justify-between lg:col-span-6">
             {/* AVELORA Sign + Botanical Frames */}
             <div className="flex w-full items-center justify-center gap-3 pt-1">
               <div className="hidden h-14 w-11 flex-col items-center justify-center rounded-t-full bg-white/80 p-1 shadow-xs sm:flex">
@@ -319,14 +328,11 @@ export default function AveloraStudio3D({ onNavigateZone }) {
               {/* Rack Header */}
               <div className="flex items-center justify-between bg-white/50 px-5 py-1.5">
                 <span className="text-[11px] font-semibold text-[#5A3D40]">
-                  Etalase Segar · 6 Kategori
+                  Etalase Bestseller • Paling Banyak Dipesan
                 </span>
                 <button
                   type="button"
-                  onClick={() => {
-                    setSelectedCategory(null);
-                    setIsShowcaseOpen(true);
-                  }}
+                  onClick={() => goCatalog({ sortBy: 'bestseller' })}
                   className="inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#5A3D40] shadow-xs transition hover:bg-white"
                 >
                   <Eye className="h-3 w-3 text-[#C87D7B]" />
@@ -336,25 +342,26 @@ export default function AveloraStudio3D({ onNavigateZone }) {
 
               {/* Tiered Glass Shelves (3x2) */}
               <div className="grid grid-cols-2 gap-x-5 gap-y-2.5 px-5 py-3 sm:grid-cols-3">
-                {ETALASE_CATEGORIES.map((cat) => (
+                {bestsellerProducts.map((product) => (
                   <button
-                    key={cat.id}
+                    key={product.id}
                     type="button"
-                    onClick={() => {
-                      setSelectedCategory(cat);
-                      setIsShowcaseOpen(true);
-                    }}
+                    onClick={() => goCatalog({ productId: product.id })}
                     className="group flex flex-col items-center text-center focus:outline-none"
                   >
                     <div className="relative h-20 w-full overflow-hidden rounded-t-full bg-white/70 p-1 shadow-xs transition group-hover:-translate-y-0.5 group-hover:shadow-md xl:h-24">
                       <img
-                        src={cat.img}
-                        alt={cat.name}
+                        src={resolveBouquetImage(product)}
+                        alt={product.name}
+                        onError={onBouquetImageError}
                         className="h-full w-full rounded-t-full object-cover transition duration-300 group-hover:scale-105"
                       />
                     </div>
-                    <span className="mt-1 text-[11px] font-bold text-[#5A3D40] group-hover:text-[#C87D7B]">
-                      {cat.name}
+                    <span className="mt-1 line-clamp-1 text-[11px] font-bold text-[#5A3D40] group-hover:text-[#C87D7B]">
+                      {product.name}
+                    </span>
+                    <span className="text-[10px] font-semibold text-[#C87D7B]">
+                      {formatIDR(product.price)}
                     </span>
                   </button>
                 ))}
@@ -369,7 +376,7 @@ export default function AveloraStudio3D({ onNavigateZone }) {
           </div>
 
           {/* 3. RIGHT COLUMN: CUSTOM BOUQUET STUDIO SIGN + ARCHED DOOR */}
-          <div className="flex flex-col items-center justify-between lg:col-span-3">
+          <div className="relative z-10 flex flex-col items-center justify-between lg:col-span-3">
             <div className="w-full max-w-[260px] rounded-2xl bg-[#FFFDF9]/95 px-4 py-2 text-center shadow-md shadow-[#5A3D40]/10 ring-1 ring-[#C8A98E]/40">
               <p className="font-serif text-xs font-bold tracking-[0.18em] text-[#5A3D40]">
                 CUSTOM BOUQUET STUDIO
@@ -490,64 +497,6 @@ export default function AveloraStudio3D({ onNavigateZone }) {
           </span>
         </div>
       </footer>
-
-      {/* MODAL: INTIP ETALASE DEKAT */}
-      {isShowcaseOpen && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#5A3D40]/40 p-4 backdrop-blur-xs">
-          <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FFFDF9] p-6 shadow-xl ring-1 ring-[#C8A98E]/50">
-            <button
-              type="button"
-              onClick={() => setIsShowcaseOpen(false)}
-              className="absolute right-4 top-4 rounded-full p-1.5 text-[#8C7A6B] hover:bg-[#F6ECE8] hover:text-[#5A3D40]"
-            >
-              <X className="h-5 w-5" />
-            </button>
-
-            <h2 className="font-serif text-xl font-bold text-[#5A3D40]">
-              {selectedCategory ? `Etalase ${selectedCategory.name}` : 'Etalase Segar Avelora'}
-            </h2>
-            <p className="mt-1 text-xs text-[#8C7A6B]">
-              Pilih kategori buket untuk melihat koleksi lengkap di katalog kami.
-            </p>
-
-            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
-              {(selectedCategory ? [selectedCategory] : ETALASE_CATEGORIES).map((cat) => (
-                <div
-                  key={cat.id}
-                  className="flex gap-3 rounded-2xl bg-[#FAF6F0] p-3 ring-1 ring-[#C8A98E]/30"
-                >
-                  <img
-                    src={cat.img}
-                    alt={cat.name}
-                    className="h-20 w-20 rounded-xl object-cover"
-                  />
-                  <div className="flex flex-1 flex-col justify-between">
-                    <div>
-                      <div className="flex items-center justify-between">
-                        <h3 className="text-sm font-bold text-[#5A3D40]">{cat.name}</h3>
-                        <span className="text-[11px] font-semibold text-[#C87D7B]">
-                          {cat.price}
-                        </span>
-                      </div>
-                      <p className="mt-1 text-[11px] leading-snug text-[#5C5650]">{cat.desc}</p>
-                    </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setIsShowcaseOpen(false);
-                        goCatalog();
-                      }}
-                      className="mt-2 self-start text-[11px] font-bold text-[#6E474B] underline hover:text-[#C87D7B]"
-                    >
-                      Lihat di Katalog →
-                    </button>
-                  </div>
-                </div>
-              ))}
-            </div>
-          </div>
-        </div>
-      )}
 
       {/* MODAL: TENTANG AVELORA */}
       {isAboutOpen && (

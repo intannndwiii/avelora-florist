@@ -21,13 +21,29 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$supabase$2e$js__$5b$a
 ;
 ;
 ;
-function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
+function SignatureCatalog({ initialCategory = 'Semua', initialSortBy = 'newest', initialProductId = null, onAddToCart, onGoToBuilder }) {
     const [store, setStore] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["loadAveloraStore"]);
     const [supabaseProducts, setSupabaseProducts] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
     const [searchTerm, setSearchTerm] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('');
-    const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('Semua');
-    const [sortBy, setSortBy] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])('newest');
+    const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(initialCategory);
+    const [sortBy, setSortBy] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(initialSortBy);
     const [selectedProduct, setSelectedProduct] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useState"])(null);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        setSelectedCategory(initialCategory || 'Semua');
+    }, [
+        initialCategory
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        setSortBy(initialSortBy || 'newest');
+    }, [
+        initialSortBy
+    ]);
+    (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
+        window.scrollTo({
+            top: 0,
+            behavior: 'auto'
+        });
+    }, []);
     (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useEffect"])(()=>{
         const sync = ()=>setStore((0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["loadAveloraStore"])());
         window.addEventListener(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["STORE_UPDATED_EVENT"], sync);
@@ -45,7 +61,7 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
             active = false;
         };
     }, []);
-    const products = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>supabaseProducts || (store.products || []).filter((p)=>p.active !== false), [
+    const products = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["useMemo"])(()=>(supabaseProducts || (store.products || []).filter((p)=>p.active !== false)).filter((p)=>p.type !== 'Komponen Custom'), [
         supabaseProducts,
         store.products
     ]);
@@ -68,6 +84,7 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
         return [
             ...list
         ].sort((a, b)=>{
+            if (sortBy === 'bestseller') return (b.soldThisMonth || 0) - (a.soldThisMonth || 0);
             if (sortBy === 'price-asc') return a.price - b.price;
             if (sortBy === 'price-desc') return b.price - a.price;
             return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
@@ -78,7 +95,7 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
         selectedCategory,
         sortBy
     ]);
-    const activePreview = selectedProduct || filtered[0] || products[0] || null;
+    const activePreview = (selectedProduct && filtered.some((p)=>p.id === selectedProduct.id) ? selectedProduct : null) || initialProductId && filtered.find((p)=>p.id === initialProductId) || filtered[0] || products[0] || null;
     const handleAdd = (product)=>{
         if (!product) return;
         onAddToCart({
@@ -93,14 +110,14 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
         });
     };
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: "mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 lg:px-8",
+        className: "mx-auto max-w-7xl bg-[#F8FAFC] px-4 pb-16 pt-8 sm:px-6 lg:px-8",
         children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
             className: "grid grid-cols-1 gap-8 lg:grid-cols-12",
             children: [
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "lg:col-span-4",
                     children: activePreview && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "overflow-hidden rounded-3xl border border-[#F43F5E]/40 bg-[#1E3A8A] text-[#F8FAFC] shadow-2xl lg:sticky lg:top-24",
+                        className: "overflow-hidden rounded-3xl border border-[#1E3A8A]/20 bg-[#1E3A8A] text-[#F8FAFC] shadow-xl lg:sticky lg:top-24",
                         children: [
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "relative aspect-[4/4.2] w-full overflow-hidden bg-[#0F172A]",
@@ -112,46 +129,49 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                         className: "h-full w-full object-cover"
                                     }, void 0, false, {
                                         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                        lineNumber: 92,
+                                        lineNumber: 121,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "absolute left-4 top-4 rounded-full bg-[#0F172A]/85 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#F8FAFC] backdrop-blur-xs",
+                                        className: "absolute left-4 top-4 rounded-full bg-[#0F172A]/85 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#F8FAFC] shadow-xs backdrop-blur-xs",
                                         children: "Pratinjau Buket Terpilih"
                                     }, void 0, false, {
                                         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                        lineNumber: 98,
+                                        lineNumber: 127,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/40 to-transparent p-5",
+                                        className: "absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/65 to-transparent p-5 pt-12",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                                                className: "font-display text-2xl font-extrabold uppercase tracking-wide text-white",
+                                                className: "font-display text-2xl font-extrabold uppercase tracking-wide text-white drop-shadow-xs",
                                                 children: activePreview.name
                                             }, void 0, false, {
                                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                lineNumber: 102,
+                                                lineNumber: 131,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "text-xs italic text-[#E2E8F0]",
-                                                children: activePreview.category
-                                            }, void 0, false, {
+                                                className: "mt-0.5 text-xs font-medium text-[#E2E8F0]",
+                                                children: [
+                                                    activePreview.category,
+                                                    activePreview.wrapColor ? ` · Wrap ${activePreview.wrapColor}` : ''
+                                                ]
+                                            }, void 0, true, {
                                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                lineNumber: 105,
+                                                lineNumber: 134,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                        lineNumber: 101,
+                                        lineNumber: 130,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                lineNumber: 91,
+                                lineNumber: 120,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -161,11 +181,11 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                         className: "flex items-baseline justify-between gap-2",
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "text-[11px] font-extrabold uppercase tracking-wider text-[#E2E8F0]",
+                                                className: "text-[11px] font-extrabold uppercase tracking-wider text-[#BFDBFE]",
                                                 children: activePreview.category
                                             }, void 0, false, {
                                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                lineNumber: 111,
+                                                lineNumber: 143,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -173,21 +193,21 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatIDR"])(activePreview.price)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                lineNumber: 114,
+                                                lineNumber: 146,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                        lineNumber: 110,
+                                        lineNumber: 142,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "mt-1.5 line-clamp-2 text-xs text-white/80",
+                                        className: "mt-1.5 line-clamp-2 text-xs text-white/85",
                                         children: activePreview.description
                                     }, void 0, false, {
                                         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                        lineNumber: 118,
+                                        lineNumber: 150,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -196,20 +216,20 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "button",
                                                 onClick: ()=>handleAdd(activePreview),
-                                                className: "inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-[#1E3A8A] shadow-sm transition hover:bg-[#F8FAFC]",
+                                                className: "inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-[#1E3A8A] shadow-sm transition hover:bg-[#EFF6FF]",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__["ShoppingBag"], {
                                                         className: "h-3.5 w-3.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                        lineNumber: 128,
+                                                        lineNumber: 160,
                                                         columnNumber: 21
                                                     }, this),
                                                     "+ Masukkan Keranjang"
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                lineNumber: 123,
+                                                lineNumber: 155,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -219,59 +239,35 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                                 children: "Custom →"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                lineNumber: 131,
+                                                lineNumber: 163,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                        lineNumber: 122,
+                                        lineNumber: 154,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                lineNumber: 109,
+                                lineNumber: 141,
                                 columnNumber: 15
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                        lineNumber: 90,
+                        lineNumber: 119,
                         columnNumber: 13
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                    lineNumber: 88,
+                    lineNumber: 117,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                     className: "space-y-5 lg:col-span-8",
                     children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                    className: "font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl",
-                                    children: "Katalog Kami"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                    lineNumber: 147,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                    className: "mt-1 text-xs text-[#0F172A]/70",
-                                    children: "Pilih buket favoritmu atau klik kartu untuk melihat pratinjau detail di panel kiri."
-                                }, void 0, false, {
-                                    fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                    lineNumber: 150,
-                                    columnNumber: 13
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                            lineNumber: 146,
-                            columnNumber: 11
-                        }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "flex flex-col gap-3 sm:flex-row sm:items-center",
                             children: [
@@ -282,7 +278,7 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                             className: "pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]/50"
                                         }, void 0, false, {
                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                            lineNumber: 158,
+                                            lineNumber: 181,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -293,13 +289,13 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                             className: "w-full rounded-full border border-[#E2E8F0] bg-white py-2.5 pl-10 pr-4 text-xs font-medium text-[#0F172A] outline-none focus:border-[#1E3A8A]"
                                         }, void 0, false, {
                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                            lineNumber: 159,
+                                            lineNumber: 182,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                    lineNumber: 157,
+                                    lineNumber: 180,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -308,14 +304,22 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
                                             value: sortBy,
                                             onChange: (e)=>setSortBy(e.target.value),
-                                            className: "rounded-full border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A]",
+                                            className: "rounded-full border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A] outline-none focus:border-[#1E3A8A]",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
                                                     value: "newest",
                                                     children: "Terbaru"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                    lineNumber: 174,
+                                                    lineNumber: 197,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
+                                                    value: "bestseller",
+                                                    children: "Terlaris / Bestseller"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/storefront/SignatureCatalog.jsx",
+                                                    lineNumber: 198,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -323,7 +327,7 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                                     children: "Harga Terendah"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                    lineNumber: 175,
+                                                    lineNumber: 199,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
@@ -331,36 +335,36 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                                     children: "Harga Tertinggi"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                    lineNumber: 176,
+                                                    lineNumber: 200,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                            lineNumber: 169,
+                                            lineNumber: 192,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                            className: "rounded-full border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs font-bold text-[#1E3A8A]",
+                                            className: "rounded-full border border-[#E2E8F0] bg-[#EFF6FF] px-3.5 py-2.5 text-xs font-bold text-[#1E3A8A]",
                                             children: [
                                                 filtered.length,
                                                 " Buket"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                            lineNumber: 178,
+                                            lineNumber: 202,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                    lineNumber: 168,
+                                    lineNumber: 191,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                            lineNumber: 156,
+                            lineNumber: 179,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -370,104 +374,110 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
                                     onClick: ()=>setSelectedCategory(cat),
-                                    className: `rounded-full px-4 py-1.5 text-xs font-bold transition ${active ? 'bg-[#1E3A8A] text-white shadow-xs' : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#1E3A8A]'}`,
+                                    className: `rounded-full px-4 py-1.5 text-xs font-bold transition ${active ? 'bg-[#1E3A8A] text-white shadow-xs' : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#1E3A8A] hover:text-[#1E3A8A]'}`,
                                     children: cat
                                 }, cat, false, {
                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                    lineNumber: 189,
+                                    lineNumber: 213,
                                     columnNumber: 17
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                            lineNumber: 185,
+                            lineNumber: 209,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3",
+                            className: "grid grid-cols-1 gap-5 sm:grid-cols-2 lg:grid-cols-3",
                             children: filtered.map((product)=>{
                                 const isSelected = activePreview?.id === product.id;
                                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     onClick: ()=>setSelectedProduct(product),
-                                    className: `flex cursor-pointer flex-col justify-between rounded-2xl border bg-white p-3.5 shadow-xs transition ${isSelected ? 'border-[#1E3A8A] ring-2 ring-[#1E3A8A]/20' : 'border-[#E2E8F0] hover:border-[#F43F5E]'}`,
+                                    className: `group flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border bg-white shadow-xs transition ${isSelected ? 'border-[#1E3A8A] ring-2 ring-[#1E3A8A]/20' : 'border-[#E2E8F0] hover:-translate-y-0.5 hover:border-[#1E3A8A]/60 hover:shadow-md'}`,
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "flex gap-3",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                                    src: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["resolveBouquetImage"])(product),
-                                                    alt: product.name,
-                                                    onError: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["onBouquetImageError"],
-                                                    className: "h-20 w-20 shrink-0 rounded-xl object-cover"
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "relative aspect-square w-full overflow-hidden bg-[#EFF6FF]",
+                                                    children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                        src: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["resolveBouquetImage"])(product),
+                                                        alt: product.name,
+                                                        onError: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["onBouquetImageError"],
+                                                        className: "h-full w-full object-cover transition duration-300 group-hover:scale-105"
+                                                    }, void 0, false, {
+                                                        fileName: "[project]/components/storefront/SignatureCatalog.jsx",
+                                                        lineNumber: 245,
+                                                        columnNumber: 23
+                                                    }, this)
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                    lineNumber: 220,
+                                                    lineNumber: 244,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                    className: "min-w-0 flex-1",
+                                                    className: "p-3.5 pb-2",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "text-[9px] font-extrabold uppercase tracking-wider text-[#1E3A8A]",
+                                                            className: "text-[10px] font-extrabold uppercase tracking-wider text-[#1E3A8A]",
                                                             children: product.category
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                            lineNumber: 227,
+                                                            lineNumber: 253,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                            className: "mt-0.5 line-clamp-2 text-xs font-extrabold text-[#0F172A]",
+                                                            className: "mt-0.5 line-clamp-1 text-sm font-extrabold text-[#0F172A]",
                                                             children: product.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                            lineNumber: 230,
+                                                            lineNumber: 256,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "mt-1 line-clamp-2 text-[10px] text-[#0F172A]/65",
+                                                            className: "mt-1 line-clamp-2 text-[11px] leading-snug text-[#0F172A]/65",
                                                             children: product.description
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                            lineNumber: 233,
+                                                            lineNumber: 259,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                    lineNumber: 226,
+                                                    lineNumber: 252,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                            lineNumber: 219,
+                                            lineNumber: 243,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "mt-3 flex items-center justify-between border-t border-[#F1F5F9] pt-2.5",
+                                            className: "flex items-center justify-between border-t border-[#F1F5F9] px-3.5 py-3",
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                            className: "block text-[9px] text-[#0F172A]/60",
+                                                            className: "block text-[9px] font-medium text-[#0F172A]/60",
                                                             children: "Harga"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                            lineNumber: 241,
+                                                            lineNumber: 267,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                            className: "text-xs font-extrabold text-[#0F172A]",
+                                                            className: "text-sm font-extrabold text-[#0F172A]",
                                                             children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["formatIDR"])(product.price)
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                            lineNumber: 242,
+                                                            lineNumber: 268,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                    lineNumber: 240,
+                                                    lineNumber: 266,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -479,18 +489,18 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                                                 e.stopPropagation();
                                                                 setSelectedProduct(product);
                                                             },
-                                                            className: "flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] text-[#1E3A8A] hover:bg-[#F8FAFC]",
+                                                            className: "flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] text-[#1E3A8A] transition hover:bg-[#EFF6FF]",
                                                             "aria-label": "Pratinjau",
                                                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$eye$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__Eye$3e$__["Eye"], {
                                                                 className: "h-3.5 w-3.5"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                                lineNumber: 257,
+                                                                lineNumber: 283,
                                                                 columnNumber: 25
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                            lineNumber: 248,
+                                                            lineNumber: 274,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -499,61 +509,61 @@ function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                                                                 e.stopPropagation();
                                                                 handleAdd(product);
                                                             },
-                                                            className: "inline-flex items-center gap-1 rounded-full bg-[#1E3A8A] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#0F172A]",
+                                                            className: "inline-flex items-center gap-1 rounded-full bg-[#1E3A8A] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#0F172A]",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$server$2f$route$2d$modules$2f$app$2d$page$2f$vendored$2f$ssr$2f$react$2d$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$ssr$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__["ShoppingBag"], {
                                                                     className: "h-3 w-3"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                                    lineNumber: 267,
+                                                                    lineNumber: 293,
                                                                     columnNumber: 25
                                                                 }, this),
-                                                                "Tambah"
+                                                                "+ Tambah"
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                            lineNumber: 259,
+                                                            lineNumber: 285,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                                    lineNumber: 247,
+                                                    lineNumber: 273,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                            lineNumber: 239,
+                                            lineNumber: 265,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, product.id, true, {
                                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                                    lineNumber: 210,
+                                    lineNumber: 234,
                                     columnNumber: 17
                                 }, this);
                             })
                         }, void 0, false, {
                             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                            lineNumber: 206,
+                            lineNumber: 230,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-                    lineNumber: 145,
+                    lineNumber: 177,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-            lineNumber: 86,
+            lineNumber: 115,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/storefront/SignatureCatalog.jsx",
-        lineNumber: 85,
+        lineNumber: 114,
         columnNumber: 5
     }, this);
 }

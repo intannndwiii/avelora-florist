@@ -11,11 +11,14 @@ export default function CartDrawer({
 }) {
   if (!isOpen) return null;
 
-  const subtotal = items.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
-  const totalCount = items.reduce((sum, item) => sum + item.quantity, 0);
+  const subtotal = items.reduce(
+    (sum, item) => sum + Number(item.unitPrice ?? item.price ?? 0) * Number(item.quantity ?? item.qty ?? 0),
+    0
+  );
+  const totalCount = items.reduce((sum, item) => sum + Number(item.quantity ?? item.qty ?? 0), 0);
 
   return (
-    <div className="fixed inset-0 z-50 flex justify-end bg-avelora-charcoal/50 backdrop-blur-xs">
+    <div className="fixed inset-0 z-[70] flex justify-end bg-avelora-charcoal/50 backdrop-blur-xs">
       <div
         className="fixed inset-0"
         onClick={onClose}
@@ -131,18 +134,18 @@ export default function CartDrawer({
                   <div className="flex items-center gap-1.5 rounded-full border border-avelora-charcoal/15 bg-avelora-cream/60 p-1">
                     <button
                       type="button"
-                      onClick={() => onUpdateQty(item.id, item.quantity - 1)}
+                      onClick={() => onUpdateQty(item.id, Number(item.quantity ?? item.qty ?? 1) - 1)}
                       className="flex h-6 w-6 items-center justify-center rounded-full hover:bg-white"
                       aria-label="Kurangi jumlah"
                     >
                       <Minus className="h-3 w-3" />
                     </button>
                     <span className="min-w-[20px] text-center text-xs font-bold">
-                      {item.quantity}
+                      {Number(item.quantity ?? item.qty ?? 1)}
                     </span>
                     <button
                       type="button"
-                      onClick={() => onUpdateQty(item.id, item.quantity + 1)}
+                      onClick={() => onUpdateQty(item.id, Number(item.quantity ?? item.qty ?? 1) + 1)}
                       className="flex h-6 w-6 items-center justify-center rounded-full bg-avelora-sage text-white hover:bg-avelora-charcoal"
                       aria-label="Tambah jumlah"
                     >
@@ -175,7 +178,7 @@ export default function CartDrawer({
               onClick={onProceedCheckout}
               className="mt-4 w-full rounded-full bg-avelora-sage py-3.5 text-sm font-bold text-avelora-cream shadow-md transition hover:bg-avelora-charcoal"
             >
-              Lanjut Checkout (QRIS &amp; Gojek)
+              Checkout Sekarang
             </button>
           </div>
         )}

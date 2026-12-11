@@ -22,6 +22,8 @@ __turbopack_context__.s([
     ()=>getDefaultAveloraStore,
     "loadAveloraStore",
     ()=>loadAveloraStore,
+    "markOrderPaidAndProcessing",
+    ()=>markOrderPaidAndProcessing,
     "normalizeOrderStatus",
     ()=>normalizeOrderStatus,
     "restoreStockForOrder",
@@ -300,6 +302,44 @@ function restoreStockForOrder(store, orderId, actor = 'Admin Studio', reason = '
                 stockRestored: true
             } : o)
     };
+}
+function markOrderPaidAndProcessing(orderCodeOrId) {
+    if (!orderCodeOrId || ("TURBOPACK compile-time value", "object") === 'undefined') return null;
+    const store = loadAveloraStore();
+    const target = (store.orders || []).find((o)=>o.orderCode === orderCodeOrId || o.id === orderCodeOrId);
+    if (!target) return null;
+    if (target.status !== 'Menunggu Pembayaran') return target;
+    const now = formatNowTime();
+    const nextOrders = (store.orders || []).map((ord)=>{
+        if (ord.id !== target.id) return ord;
+        const prevHistory = Array.isArray(ord.statusHistory) ? ord.statusHistory : [];
+        return {
+            ...ord,
+            status: 'Sedang Diproses',
+            paymentStatus: 'Lunas',
+            paidAmount: Number(ord.totalAmount ?? 0),
+            courierLocation: 'Studio Avelora — Florist sedang memilih & merangkai buket',
+            statusHistory: [
+                ...prevHistory,
+                {
+                    status: 'Pembayaran Berhasil',
+                    time: now,
+                    note: 'Verifikasi QRIS instan diterima'
+                },
+                {
+                    status: 'Sedang Diproses',
+                    time: now,
+                    note: 'Pesanan diteruskan ke artisan florist studio'
+                }
+            ]
+        };
+    });
+    const nextStore = {
+        ...store,
+        orders: nextOrders
+    };
+    saveAveloraStore(nextStore);
+    return nextOrders.find((o)=>o.id === target.id) || null;
 }
 function createSharedCustomerOrder({ customerName, customerEmail = '', whatsapp, cartItems = [], courier, address, deliverySlot = '', deliveryDate = '', paymentMethod = 'QRIS', paidDirectly = false, subtotal = 0, discountAmount = 0, shippingFee = 0, totalAmount = 0, paidAmount = 0, changeAmount = 0, voucherCode = '', actor = 'Pelanggan Web' }) {
     const store = loadAveloraStore();

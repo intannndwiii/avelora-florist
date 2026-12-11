@@ -388,7 +388,7 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                 type: "submit",
-                                                className: "mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-[#F43F5E] py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(244,63,94,0.3)] transition hover:bg-[#E11D48] active:scale-[0.99]",
+                                                className: "mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-[#0F172A] py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(15,23,42,0.25)] transition hover:bg-[#1E3A8A] active:scale-[0.99]",
                                                 children: [
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                         children: mode === 'login' ? 'Masuk' : 'Daftar Sekarang'
@@ -414,52 +414,6 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/AuthPage.jsx",
                                         lineNumber: 138,
-                                        columnNumber: 15
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mt-4 border-t border-slate-200/70 pt-3",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "mb-2 text-center text-[9px] font-semibold tracking-widest text-slate-400 uppercase",
-                                                children: "Akses Cepat Studio"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/pages/AuthPage.jsx",
-                                                lineNumber: 220,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "grid grid-cols-2 gap-2",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                        type: "button",
-                                                        onClick: ()=>handleQuickFill('admin'),
-                                                        className: "rounded-full border border-slate-200 bg-white/80 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]",
-                                                        children: "Admin"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/pages/AuthPage.jsx",
-                                                        lineNumber: 224,
-                                                        columnNumber: 19
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                        type: "button",
-                                                        onClick: ()=>handleQuickFill('petugas'),
-                                                        className: "rounded-full border border-slate-200 bg-white/80 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]",
-                                                        children: "Petugas"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/pages/AuthPage.jsx",
-                                                        lineNumber: 231,
-                                                        columnNumber: 19
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/pages/AuthPage.jsx",
-                                                lineNumber: 223,
-                                                columnNumber: 17
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/pages/AuthPage.jsx",
-                                        lineNumber: 219,
                                         columnNumber: 15
                                     }, this)
                                 ]
@@ -487,7 +441,7 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                                                 className: "h-52 w-auto rounded-2xl object-contain drop-shadow-[0_14px_20px_rgba(0,0,0,0.12)] transition-transform duration-500 hover:scale-105"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/AuthPage.jsx",
-                                                lineNumber: 249,
+                                                lineNumber: 226,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -495,7 +449,7 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                                                 children: "✨ Custom Buket 3D"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/AuthPage.jsx",
-                                                lineNumber: 256,
+                                                lineNumber: 233,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -503,7 +457,7 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                                                 children: "🛵 Lacak Kurir GoSend"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/AuthPage.jsx",
-                                                lineNumber: 259,
+                                                lineNumber: 236,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -511,13 +465,13 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                                                 children: "💌 Kartu Ucapan Digital"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/AuthPage.jsx",
-                                                lineNumber: 262,
+                                                lineNumber: 239,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/AuthPage.jsx",
-                                        lineNumber: 248,
+                                        lineNumber: 225,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -532,7 +486,7 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                                                 }
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/AuthPage.jsx",
-                                                lineNumber: 270,
+                                                lineNumber: 247,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -546,24 +500,24 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                                                 }
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/AuthPage.jsx",
-                                                lineNumber: 280,
+                                                lineNumber: 257,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/AuthPage.jsx",
-                                        lineNumber: 268,
+                                        lineNumber: 245,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/AuthPage.jsx",
-                                lineNumber: 245,
+                                lineNumber: 222,
                                 columnNumber: 13
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/pages/AuthPage.jsx",
-                            lineNumber: 244,
+                            lineNumber: 221,
                             columnNumber: 11
                         }, this)
                     ]
@@ -581,7 +535,7 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
                 className: "h-4"
             }, void 0, false, {
                 fileName: "[project]/components/pages/AuthPage.jsx",
-                lineNumber: 299,
+                lineNumber: 276,
                 columnNumber: 7
             }, this)
         ]
@@ -624,6 +578,7 @@ var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$re
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$store$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Store$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/store.mjs [app-client] (ecmascript) <export default as Store>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$trash$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Trash2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/trash.mjs [app-client] (ecmascript) <export default as Trash2>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/aveloraStore.js [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/bouquetImages.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/data/floristData.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/lib/formatters.js [app-client] (ecmascript)");
 ;
@@ -632,6 +587,56 @@ var _s = __turbopack_context__.k.signature(), _s1 = __turbopack_context__.k.sign
 ;
 ;
 ;
+;
+const LOCAL_COURIERS = [
+    {
+        id: 'lokal-sameday',
+        name: 'Kurir Lokal / Same-Day',
+        eta: 'Estimasi 2–4 jam',
+        baseFee: 5000,
+        perKm: 1000
+    },
+    {
+        id: 'gosend-instant',
+        name: 'GoSend / Grab Instant (Motor)',
+        eta: 'Estimasi 30–60 menit',
+        baseFee: 8000,
+        perKm: 2000
+    },
+    {
+        id: 'gocar-jumbo',
+        name: 'GoCar / GrabCar (Mobil - Buket Jumbo)',
+        eta: 'Aman & ber-AC',
+        baseFee: 18000,
+        perKm: 3000
+    }
+];
+const EXPEDITION_COURIERS = [
+    {
+        id: 'jnt-express',
+        name: 'J&T Express',
+        eta: '2–3 hari',
+        fee: 12000
+    },
+    {
+        id: 'jne-reg',
+        name: 'JNE Reguler',
+        eta: '2–3 hari',
+        fee: 14000
+    },
+    {
+        id: 'sicepat-best',
+        name: 'SiCepat BEST',
+        eta: 'Besok sampai',
+        fee: 18000
+    },
+    {
+        id: 'paxel-nextday',
+        name: 'Paxel Next-Day',
+        eta: 'Next-Day',
+        fee: 20000
+    }
+];
 ;
 function QrisMatrixSvg({ seedText }) {
     _s();
@@ -697,12 +702,12 @@ function QrisMatrixSvg({ seedText }) {
                 fill: "#1F2421"
             }, `${cell.r}-${cell.c}`, false, {
                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                lineNumber: 85,
+                lineNumber: 99,
                 columnNumber: 9
             }, this))
     }, void 0, false, {
         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-        lineNumber: 78,
+        lineNumber: 92,
         columnNumber: 5
     }, this);
 }
@@ -713,8 +718,12 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
     const [customerName, setCustomerName] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(currentUser?.name || '');
     const [customerPhone, setCustomerPhone] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(currentUser?.whatsapp || '');
     const [customDate, setCustomDate] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
-    const [deliveryType, setDeliveryType] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('gojek'); // 'gojek' | 'pickup'
-    const [gojekServiceId, setGojekServiceId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GOJEK_DELIVERY_OPTIONS"][0].id);
+    const [greetingCardNote, setGreetingCardNote] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
+    const [deliveryType, setDeliveryType] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('gojek'); // 'gojek' | 'expedition' | 'pickup'
+    const [gojekServiceId, setGojekServiceId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(LOCAL_COURIERS[0].id);
+    const [expeditionId, setExpeditionId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(EXPEDITION_COURIERS[0].id);
+    const [distanceKm, setDistanceKm] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(3);
+    const [destinationCity, setDestinationCity] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('Bandung, Jawa Barat');
     const [zoneId, setZoneId] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DELIVERY_ZONES"][0].id);
     const [address, setAddress] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
     const [pinNote, setPinNote] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])('');
@@ -742,8 +751,9 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
     const subtotal = items.reduce((sum, item)=>sum + item.unitPrice * item.quantity, 0);
     const selectedSlot = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["OPEN_ORDER_SLOTS"].find((s)=>s.id === selectedSlotId) || __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["OPEN_ORDER_SLOTS"][0];
     const selectedZone = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DELIVERY_ZONES"].find((z)=>z.id === zoneId) || __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DELIVERY_ZONES"][0];
-    const selectedService = __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GOJEK_DELIVERY_OPTIONS"].find((s)=>s.id === gojekServiceId) || __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GOJEK_DELIVERY_OPTIONS"][0];
-    const shippingFee = deliveryType === 'gojek' && items.length > 0 ? (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["calculateGojekFee"])(selectedService, selectedZone.distanceKm) : 0;
+    const selectedService = LOCAL_COURIERS.find((s)=>s.id === gojekServiceId) || LOCAL_COURIERS[0];
+    const selectedExpedition = EXPEDITION_COURIERS.find((s)=>s.id === expeditionId) || EXPEDITION_COURIERS[0];
+    const shippingFee = items.length === 0 ? 0 : deliveryType === 'gojek' ? selectedService.baseFee + Math.max(0, Number(distanceKm || 0) - 2) * selectedService.perKm : deliveryType === 'expedition' ? selectedExpedition.fee : 0;
     const grandTotal = subtotal + shippingFee;
     const formatTimer = (sec)=>{
         const m = String(Math.floor(sec / 60)).padStart(2, '0');
@@ -753,7 +763,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
     const handleSubmitOrder = (e)=>{
         e.preventDefault();
         if (items.length === 0) return;
-        const deliveryLabel = deliveryType === 'gojek' ? selectedService.name : 'Ambil di Studio';
+        const deliveryLabel = deliveryType === 'gojek' ? selectedService.name : deliveryType === 'expedition' ? `${selectedExpedition.name} (${destinationCity})` : 'Ambil di Studio';
         const paymentMethodLabel = paymentMethod === 'qris' ? 'QRIS' : 'Transfer BCA';
         const sharedResult = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["createSharedCustomerOrder"])({
             customerName: customerName.trim(),
@@ -807,6 +817,10 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
     };
     if (confirmedOrder) {
         const waUrl = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["buildWhatsAppOrderUrl"])(confirmedOrder);
+        const origin = ("TURBOPACK compile-time truthy", 1) ? window.location.origin : "TURBOPACK unreachable";
+        const paymentSuccessHash = `#/payment-success?order=${encodeURIComponent(confirmedOrder.orderCode)}&total=${confirmedOrder.grandTotal}`;
+        const paymentSuccessUrl = `${origin}/${paymentSuccessHash}`;
+        const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(paymentSuccessUrl)}`;
         return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
             className: "mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8",
             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -822,7 +836,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                         className: "h-7 w-7 text-emerald-600"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 224,
+                                        lineNumber: 256,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -835,7 +849,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 226,
+                                                lineNumber: 258,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -843,19 +857,19 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: "Selesaikan Pembayaran"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 229,
+                                                lineNumber: 261,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 225,
+                                        lineNumber: 257,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                lineNumber: 223,
+                                lineNumber: 255,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -865,13 +879,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                 children: "Buat Pesanan Baru"
                             }, void 0, false, {
                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                lineNumber: 234,
+                                lineNumber: 266,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                        lineNumber: 222,
+                        lineNumber: 254,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -888,7 +902,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     className: "h-3.5 w-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 248,
+                                                    lineNumber: 280,
                                                     columnNumber: 21
                                                 }, this),
                                                 "QRIS • ",
@@ -896,21 +910,23 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 247,
+                                            lineNumber: 279,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                            className: "my-4",
-                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(QrisMatrixSvg, {
-                                                seedText: `${confirmedOrder.orderCode}-${confirmedOrder.grandTotal}`
+                                            className: "my-4 flex flex-col items-center",
+                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                src: qrImageUrl,
+                                                alt: `QRIS Pembayaran ${confirmedOrder.orderCode}`,
+                                                className: "h-44 w-44 rounded-xl bg-white p-2 shadow-inner"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 252,
+                                                lineNumber: 284,
                                                 columnNumber: 21
                                             }, this)
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 251,
+                                            lineNumber: 283,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -923,13 +939,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: formatTimer(secondsLeft)
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 258,
+                                                    lineNumber: 292,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 256,
+                                            lineNumber: 290,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -942,13 +958,26 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 260,
+                                            lineNumber: 294,
+                                            columnNumber: 19
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                            type: "button",
+                                            onClick: ()=>{
+                                                (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["markOrderPaidAndProcessing"])(confirmedOrder.orderCode);
+                                                window.location.hash = paymentSuccessHash;
+                                            },
+                                            className: "mt-3 rounded-full border border-[#1E3A8A]/30 bg-white px-4 py-2 text-[11px] font-bold text-[#1E3A8A] transition hover:bg-[#1E3A8A] hover:text-white",
+                                            children: "Simulasi Pembayaran Berhasil (Demo)"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                            lineNumber: 297,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                    lineNumber: 246,
+                                    lineNumber: 278,
                                     columnNumber: 17
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "space-y-3 text-left",
@@ -960,7 +989,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     className: "h-5 w-5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 267,
+                                                    lineNumber: 311,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -968,13 +997,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "Transfer Bank BCA"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 268,
+                                                    lineNumber: 312,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 266,
+                                            lineNumber: 310,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -985,7 +1014,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "Nomor Rekening"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 271,
+                                                    lineNumber: 315,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -993,7 +1022,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "604-882-9104"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 272,
+                                                    lineNumber: 316,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1004,30 +1033,30 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             children: "AVELORA Florist & Gift Studio"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 276,
+                                                            lineNumber: 320,
                                                             columnNumber: 28
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 275,
+                                                    lineNumber: 319,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 270,
+                                            lineNumber: 314,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                    lineNumber: 265,
+                                    lineNumber: 309,
                                     columnNumber: 17
                                 }, this)
                             }, void 0, false, {
                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                lineNumber: 244,
+                                lineNumber: 276,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1041,7 +1070,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: "Ringkasan Pembayaran"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 285,
+                                                lineNumber: 329,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1052,7 +1081,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         children: "Total Tagihan"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 289,
+                                                        lineNumber: 333,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1060,13 +1089,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(confirmedOrder.grandTotal)
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 290,
+                                                        lineNumber: 334,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 288,
+                                                lineNumber: 332,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1078,20 +1107,20 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         className: "h-3.5 w-3.5"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 299,
+                                                        lineNumber: 343,
                                                         columnNumber: 19
                                                     }, this),
                                                     copiedNominal ? 'Nominal tersalin!' : 'Salin nominal tagihan'
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 294,
+                                                lineNumber: 338,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 284,
+                                        lineNumber: 328,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1103,7 +1132,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         children: "Penerima:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 306,
+                                                        lineNumber: 350,
                                                         columnNumber: 19
                                                     }, this),
                                                     " ",
@@ -1114,7 +1143,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 305,
+                                                lineNumber: 349,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1124,7 +1153,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         children: "Pengiriman:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 310,
+                                                        lineNumber: 354,
                                                         columnNumber: 19
                                                     }, this),
                                                     " ",
@@ -1132,7 +1161,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 309,
+                                                lineNumber: 353,
                                                 columnNumber: 17
                                             }, this),
                                             confirmedOrder.deliveryType === 'gojek' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1142,7 +1171,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         children: "Alamat:"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 314,
+                                                        lineNumber: 358,
                                                         columnNumber: 21
                                                     }, this),
                                                     " ",
@@ -1150,13 +1179,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 313,
+                                                lineNumber: 357,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 304,
+                                        lineNumber: 348,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1169,37 +1198,37 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 className: "h-4 w-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 325,
+                                                lineNumber: 369,
                                                 columnNumber: 17
                                             }, this),
                                             "Kirim Bukti Bayar via WhatsApp"
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 319,
+                                        lineNumber: 363,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                lineNumber: 283,
+                                lineNumber: 327,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                        lineNumber: 243,
+                        lineNumber: 275,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                lineNumber: 221,
+                lineNumber: 253,
                 columnNumber: 9
             }, this)
         }, void 0, false, {
             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-            lineNumber: 220,
+            lineNumber: 252,
             columnNumber: 7
         }, this);
     }
@@ -1224,7 +1253,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     className: "h-5 w-5 text-avelora-sage"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 344,
+                                                    lineNumber: 388,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1234,7 +1263,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             children: "Ringkasan Keranjang Belanja"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 346,
+                                                            lineNumber: 390,
                                                             columnNumber: 19
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1245,19 +1274,19 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 349,
+                                                            lineNumber: 393,
                                                             columnNumber: 19
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 345,
+                                                    lineNumber: 389,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 343,
+                                            lineNumber: 387,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1270,7 +1299,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "+ Katalog"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 355,
+                                                    lineNumber: 399,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1280,19 +1309,19 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "+ Rangkai Custom"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 362,
+                                                    lineNumber: 406,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 354,
+                                            lineNumber: 398,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                    lineNumber: 342,
+                                    lineNumber: 386,
                                     columnNumber: 13
                                 }, this),
                                 items.length === 0 ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1302,7 +1331,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                             className: "mx-auto h-9 w-9 text-avelora-rose"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 374,
+                                            lineNumber: 418,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1310,7 +1339,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                             children: "Keranjang Belanja Kosong"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 375,
+                                            lineNumber: 419,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1318,7 +1347,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                             children: "Pilih buket dari Katalog Rak Display atau racik sendiri di halaman Rangkai Buket."
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 378,
+                                            lineNumber: 422,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1331,7 +1360,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "Buka Katalog Display"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 382,
+                                                    lineNumber: 426,
                                                     columnNumber: 19
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1341,19 +1370,19 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "Rangkai Sendiri"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 389,
+                                                    lineNumber: 433,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 381,
+                                            lineNumber: 425,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                    lineNumber: 373,
+                                    lineNumber: 417,
                                     columnNumber: 15
                                 }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "mt-4 space-y-3",
@@ -1364,36 +1393,55 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     className: "flex items-start justify-between gap-3",
                                                     children: [
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex items-start gap-3",
                                                             children: [
-                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                                    className: "text-sm font-bold text-avelora-charcoal",
-                                                                    children: item.title
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                                    src: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["resolveBouquetImage"])(item),
+                                                                    alt: item.title || item.name,
+                                                                    onError: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["onBouquetImageError"],
+                                                                    className: "h-14 w-14 shrink-0 rounded-xl object-cover"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                    lineNumber: 407,
+                                                                    lineNumber: 451,
                                                                     columnNumber: 25
                                                                 }, this),
-                                                                item.paper && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                    className: "mt-0.5 text-xs text-avelora-charcoal/70",
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                                                     children: [
-                                                                        "Kertas Korean Wrap: ",
-                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                                                            children: item.paper.name
+                                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
+                                                                            className: "text-sm font-bold text-avelora-charcoal",
+                                                                            children: item.title || item.name
                                                                         }, void 0, false, {
                                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                            lineNumber: 410,
-                                                                            columnNumber: 49
+                                                                            lineNumber: 458,
+                                                                            columnNumber: 27
+                                                                        }, this),
+                                                                        item.paper && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                            className: "mt-0.5 text-xs text-avelora-charcoal/70",
+                                                                            children: [
+                                                                                "Kertas Korean Wrap: ",
+                                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                                                    children: item.paper.name
+                                                                                }, void 0, false, {
+                                                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                                                    lineNumber: 463,
+                                                                                    columnNumber: 51
+                                                                                }, this)
+                                                                            ]
+                                                                        }, void 0, true, {
+                                                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                                            lineNumber: 462,
+                                                                            columnNumber: 29
                                                                         }, this)
                                                                     ]
                                                                 }, void 0, true, {
                                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                    lineNumber: 409,
-                                                                    columnNumber: 27
+                                                                    lineNumber: 457,
+                                                                    columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 406,
+                                                            lineNumber: 450,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1405,18 +1453,18 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                lineNumber: 420,
+                                                                lineNumber: 474,
                                                                 columnNumber: 25
                                                             }, this)
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 414,
+                                                            lineNumber: 468,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 405,
+                                                    lineNumber: 449,
                                                     columnNumber: 21
                                                 }, this),
                                                 item.stems && item.stems.length > 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1430,12 +1478,12 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             ]
                                                         }, `${item.id}-${st.id}`, true, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 427,
+                                                            lineNumber: 481,
                                                             columnNumber: 27
                                                         }, this))
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 425,
+                                                    lineNumber: 479,
                                                     columnNumber: 23
                                                 }, this),
                                                 item.greetingCard && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1448,7 +1496,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                     className: "h-3 w-3 text-avelora-sage"
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                    lineNumber: 440,
+                                                                    lineNumber: 494,
                                                                     columnNumber: 27
                                                                 }, this),
                                                                 "Kartu Ucapan (",
@@ -1457,7 +1505,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 439,
+                                                            lineNumber: 493,
                                                             columnNumber: 25
                                                         }, this),
                                                         ' ',
@@ -1467,7 +1515,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 438,
+                                                    lineNumber: 492,
                                                     columnNumber: 23
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1484,12 +1532,12 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                         className: "h-3 w-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                        lineNumber: 454,
+                                                                        lineNumber: 508,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                    lineNumber: 449,
+                                                                    lineNumber: 503,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1497,7 +1545,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                     children: item.quantity
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                    lineNumber: 456,
+                                                                    lineNumber: 510,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1508,18 +1556,18 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                         className: "h-3 w-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                        lineNumber: 462,
+                                                                        lineNumber: 516,
                                                                         columnNumber: 27
                                                                     }, this)
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                    lineNumber: 457,
+                                                                    lineNumber: 511,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 448,
+                                                            lineNumber: 502,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -1527,30 +1575,30 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(item.unitPrice * item.quantity)
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 465,
+                                                            lineNumber: 519,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 447,
+                                                    lineNumber: 501,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, item.id, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 401,
+                                            lineNumber: 445,
                                             columnNumber: 19
                                         }, this))
                                 }, void 0, false, {
                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                    lineNumber: 399,
+                                    lineNumber: 443,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                            lineNumber: 341,
+                            lineNumber: 385,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1566,7 +1614,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "Estimasi Ongkir & Maps"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 479,
+                                                    lineNumber: 533,
                                                     columnNumber: 17
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -1574,13 +1622,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     children: "Pengiriman GoSend / Ambil di Studio"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 482,
+                                                    lineNumber: 536,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 478,
+                                            lineNumber: 532,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1593,7 +1641,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     className: "h-3.5 w-3.5"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 492,
+                                                    lineNumber: 546,
                                                     columnNumber: 17
                                                 }, this),
                                                 "Maps Studio",
@@ -1601,109 +1649,181 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                     className: "h-3 w-3"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 494,
+                                                    lineNumber: 548,
                                                     columnNumber: 17
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 486,
+                                            lineNumber: 540,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                    lineNumber: 477,
+                                    lineNumber: 531,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "mt-4 grid grid-cols-2 gap-3",
+                                    className: "mt-4 grid grid-cols-3 gap-2.5",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
                                             onClick: ()=>setDeliveryType('gojek'),
-                                            className: `flex items-center justify-center gap-2 rounded-2xl border py-3 text-xs font-bold transition ${deliveryType === 'gojek' ? 'border-avelora-sage bg-avelora-sage text-white shadow-sm' : 'border-avelora-charcoal/15 bg-avelora-cream/50 text-avelora-charcoal'}`,
+                                            className: `flex flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-3 text-center text-xs font-bold transition sm:flex-row sm:gap-2 ${deliveryType === 'gojek' ? 'border-avelora-sage bg-avelora-sage text-white shadow-sm' : 'border-avelora-charcoal/15 bg-avelora-cream/50 text-avelora-charcoal'}`,
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$person$2d$cycling$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Bike$3e$__["Bike"], {
-                                                    className: "h-4 w-4"
+                                                    className: "h-4 w-4 shrink-0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 508,
+                                                    lineNumber: 562,
                                                     columnNumber: 17
                                                 }, this),
-                                                "Kirim GoSend / GoCar"
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: "Dalam Kota (Instan)"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                    lineNumber: 563,
+                                                    columnNumber: 17
+                                                }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 499,
+                                            lineNumber: 553,
+                                            columnNumber: 15
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                            type: "button",
+                                            onClick: ()=>setDeliveryType('expedition'),
+                                            className: `flex flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-3 text-center text-xs font-bold transition sm:flex-row sm:gap-2 ${deliveryType === 'expedition' ? 'border-avelora-sage bg-avelora-sage text-white shadow-sm' : 'border-avelora-charcoal/15 bg-avelora-cream/50 text-avelora-charcoal'}`,
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$navigation$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Navigation$3e$__["Navigation"], {
+                                                    className: "h-4 w-4 shrink-0"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                    lineNumber: 574,
+                                                    columnNumber: 17
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: "Luar Kota (Ekspedisi)"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                    lineNumber: 575,
+                                                    columnNumber: 17
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                            lineNumber: 565,
                                             columnNumber: 15
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                             type: "button",
                                             onClick: ()=>setDeliveryType('pickup'),
-                                            className: `flex items-center justify-center gap-2 rounded-2xl border py-3 text-xs font-bold transition ${deliveryType === 'pickup' ? 'border-avelora-sage bg-avelora-sage text-white shadow-sm' : 'border-avelora-charcoal/15 bg-avelora-cream/50 text-avelora-charcoal'}`,
+                                            className: `flex flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-3 text-center text-xs font-bold transition sm:flex-row sm:gap-2 ${deliveryType === 'pickup' ? 'border-avelora-sage bg-avelora-sage text-white shadow-sm' : 'border-avelora-charcoal/15 bg-avelora-cream/50 text-avelora-charcoal'}`,
                                             children: [
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$store$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Store$3e$__["Store"], {
-                                                    className: "h-4 w-4"
+                                                    className: "h-4 w-4 shrink-0"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 520,
+                                                    lineNumber: 586,
                                                     columnNumber: 17
                                                 }, this),
-                                                "Ambil di Studio (Gratis)"
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                    children: "Ambil di Studio (Gratis)"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                    lineNumber: 587,
+                                                    columnNumber: 17
+                                                }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 511,
+                                            lineNumber: 577,
                                             columnNumber: 15
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                    lineNumber: 498,
+                                    lineNumber: 552,
                                     columnNumber: 13
                                 }, this),
                                 deliveryType === 'gojek' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                     className: "mt-4 space-y-3 text-xs",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "flex flex-wrap items-end gap-2.5",
                                             children: [
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
-                                                    className: "mb-1.5 block font-semibold text-avelora-charcoal/75",
-                                                    children: "Pilih Area Tujuan (Estimasi Jarak dari Kemang):"
-                                                }, void 0, false, {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "flex-1",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                            className: "mb-1 block font-semibold text-avelora-charcoal/75",
+                                                            children: "Estimasi Jarak Pengiriman (km):"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                            lineNumber: 595,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                            type: "number",
+                                                            min: "1",
+                                                            max: "50",
+                                                            value: distanceKm,
+                                                            onChange: (e)=>setDistanceKm(Math.max(1, Number(e.target.value) || 1)),
+                                                            className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3.5 py-2 text-sm font-medium outline-none focus:border-avelora-sage"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                            lineNumber: 598,
+                                                            columnNumber: 21
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 528,
+                                                    lineNumber: 594,
                                                     columnNumber: 19
                                                 }, this),
-                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
-                                                    value: zoneId,
-                                                    onChange: (e)=>setZoneId(e.target.value),
-                                                    className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3.5 py-2.5 text-sm font-medium outline-none focus:border-avelora-sage",
-                                                    children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["DELIVERY_ZONES"].map((z)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("option", {
-                                                            value: z.id,
-                                                            children: z.label
-                                                        }, z.id, false, {
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>{
+                                                        if (typeof navigator !== 'undefined' && navigator.geolocation) {
+                                                            navigator.geolocation.getCurrentPosition(()=>{
+                                                                setDistanceKm(3);
+                                                                if (!address) setAddress('Lokasi terdeteksi via GPS perangkat');
+                                                            }, ()=>{
+                                                                setDistanceKm(4);
+                                                            });
+                                                        } else {
+                                                            setDistanceKm(3);
+                                                        }
+                                                    },
+                                                    className: "inline-flex items-center gap-1.5 rounded-xl border border-avelora-sage/40 bg-avelora-sage/10 px-3.5 py-2.5 text-xs font-bold text-avelora-sage hover:bg-avelora-sage hover:text-white",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$map$2d$pin$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__MapPin$3e$__["MapPin"], {
+                                                            className: "h-3.5 w-3.5"
+                                                        }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 537,
-                                                            columnNumber: 23
-                                                        }, this))
-                                                }, void 0, false, {
+                                                            lineNumber: 626,
+                                                            columnNumber: 21
+                                                        }, this),
+                                                        "Gunakan Lokasi Saat Ini"
+                                                    ]
+                                                }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 531,
+                                                    lineNumber: 607,
                                                     columnNumber: 19
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 527,
+                                            lineNumber: 593,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "grid gap-2.5 sm:grid-cols-3",
-                                            children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["GOJEK_DELIVERY_OPTIONS"].map((service)=>{
+                                            children: LOCAL_COURIERS.map((service)=>{
                                                 const active = service.id === gojekServiceId;
-                                                const fee = (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["calculateGojekFee"])(service, selectedZone.distanceKm);
+                                                const fee = service.baseFee + Math.max(0, Number(distanceKm || 0) - 2) * service.perKm;
                                                 return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>setGojekServiceId(service.id),
@@ -1714,7 +1834,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             children: service.name
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 559,
+                                                            lineNumber: 647,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1722,7 +1842,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             children: service.eta
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 560,
+                                                            lineNumber: 648,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -1730,37 +1850,160 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                             children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(fee)
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                            lineNumber: 561,
+                                                            lineNumber: 649,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, service.id, true, {
                                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                    lineNumber: 549,
+                                                    lineNumber: 637,
                                                     columnNumber: 23
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                            lineNumber: 544,
+                                            lineNumber: 631,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                    lineNumber: 526,
+                                    lineNumber: 592,
+                                    columnNumber: 15
+                                }, this),
+                                deliveryType === 'expedition' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "mt-4 space-y-3 text-xs",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                    className: "mb-1 block font-semibold text-avelora-charcoal/75",
+                                                    children: "Provinsi / Kota Tujuan:"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                    lineNumber: 660,
+                                                    columnNumber: 19
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                                    type: "text",
+                                                    value: destinationCity,
+                                                    onChange: (e)=>setDestinationCity(e.target.value),
+                                                    placeholder: "Contoh: Surabaya, Jawa Timur",
+                                                    className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3.5 py-2.5 text-sm font-medium outline-none focus:border-avelora-sage"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                    lineNumber: 663,
+                                                    columnNumber: 19
+                                                }, this)
+                                            ]
+                                        }, void 0, true, {
+                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                            lineNumber: 659,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "grid gap-2.5 sm:grid-cols-2",
+                                            children: EXPEDITION_COURIERS.map((exp)=>{
+                                                const active = exp.id === expeditionId;
+                                                return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>setExpeditionId(exp.id),
+                                                    className: `rounded-2xl border p-3 text-left transition ${active ? 'border-avelora-sage bg-avelora-sage/10 ring-1 ring-avelora-sage' : 'border-avelora-charcoal/10 bg-avelora-cream/40 hover:border-avelora-sage/40'}`,
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex items-center justify-between",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                                    className: "font-bold text-avelora-charcoal",
+                                                                    children: exp.name
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                                    lineNumber: 687,
+                                                                    columnNumber: 27
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "font-bold text-avelora-sage",
+                                                                    children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(exp.fee)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                                    lineNumber: 688,
+                                                                    columnNumber: 27
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                            lineNumber: 686,
+                                                            columnNumber: 25
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-0.5 text-[11px] text-avelora-charcoal/65",
+                                                            children: exp.eta
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                            lineNumber: 690,
+                                                            columnNumber: 25
+                                                        }, this)
+                                                    ]
+                                                }, exp.id, true, {
+                                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                    lineNumber: 676,
+                                                    columnNumber: 23
+                                                }, this);
+                                            })
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                            lineNumber: 672,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                            className: "rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900",
+                                            children: "Dikemas aman dengan kardus double-wall & bubble wrap. Jika pesanan berisi bunga segar, otomatis disesuaikan ke bunga Artificial Premium agar tetap awet selama pengiriman luar kota."
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                            lineNumber: 696,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                    lineNumber: 658,
+                                    columnNumber: 15
+                                }, this),
+                                deliveryType === 'pickup' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "mt-4 rounded-2xl border border-avelora-charcoal/10 bg-avelora-cream/50 p-3.5 text-xs text-avelora-charcoal/80",
+                                    children: [
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "font-bold text-avelora-charcoal",
+                                            children: "Ambil Langsung di Studio AVELORA (Gratis Rp 0)"
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                            lineNumber: 706,
+                                            columnNumber: 17
+                                        }, this),
+                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                            className: "mt-1",
+                                            children: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$data$2f$floristData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["STUDIO_INFO"].address
+                                        }, void 0, false, {
+                                            fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                            lineNumber: 709,
+                                            columnNumber: 17
+                                        }, this)
+                                    ]
+                                }, void 0, true, {
+                                    fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                    lineNumber: 705,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                            lineNumber: 476,
+                            lineNumber: 530,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                    lineNumber: 339,
+                    lineNumber: 383,
                     columnNumber: 9
                 }, this),
                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1774,24 +2017,24 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                 children: [
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
                                         className: "text-xs font-semibold uppercase tracking-wider text-avelora-sage",
-                                        children: "Kasir & Pembayaran"
+                                        children: "Detail Pemesan & Penerima"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 578,
+                                        lineNumber: 722,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
                                         className: "font-display text-2xl font-bold text-avelora-charcoal",
-                                        children: "Detail Pemesan & QRIS Instan"
+                                        children: "Form Pengiriman & Pembayaran"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 581,
+                                        lineNumber: 725,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                lineNumber: 577,
+                                lineNumber: 721,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1807,7 +2050,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         children: "Nama Pemesan"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 589,
+                                                        lineNumber: 733,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1819,13 +2062,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage focus:bg-white"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 590,
+                                                        lineNumber: 734,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 588,
+                                                lineNumber: 732,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1835,7 +2078,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         children: "No. WhatsApp"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 600,
+                                                        lineNumber: 744,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -1847,19 +2090,19 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage focus:bg-white"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 601,
+                                                        lineNumber: 745,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 599,
+                                                lineNumber: 743,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 587,
+                                        lineNumber: 731,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1869,7 +2112,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: "Slot Jadwal Open Order"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 613,
+                                                lineNumber: 757,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -1886,46 +2129,72 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         ]
                                                     }, slot.id, true, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 620,
+                                                        lineNumber: 764,
                                                         columnNumber: 21
                                                     }, this))
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 614,
+                                                lineNumber: 758,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 612,
+                                        lineNumber: 756,
                                         columnNumber: 15
                                     }, this),
-                                    selectedSlotId === 'jadwal-khusus' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         children: [
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
                                                 className: "mb-1 block font-semibold",
-                                                children: "Tanggal Acara / Pengiriman"
+                                                children: "Tanggal Pengiriman / Ambil"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 629,
-                                                columnNumber: 19
+                                                lineNumber: 772,
+                                                columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                                 type: "date",
-                                                required: true,
                                                 value: customDate,
                                                 onChange: (e)=>setCustomDate(e.target.value),
-                                                className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage"
+                                                className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage focus:bg-white"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 630,
-                                                columnNumber: 19
+                                                lineNumber: 773,
+                                                columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 628,
-                                        columnNumber: 17
+                                        lineNumber: 771,
+                                        columnNumber: 15
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        children: [
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
+                                                className: "mb-1 block font-semibold",
+                                                children: "Isi Kartu Ucapan (Gratis)"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                lineNumber: 782,
+                                                columnNumber: 17
+                                            }, this),
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
+                                                rows: 2,
+                                                value: greetingCardNote,
+                                                onChange: (e)=>setGreetingCardNote(e.target.value),
+                                                placeholder: "Tulis pesan manis untuk penerima (opsional)...",
+                                                className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage focus:bg-white"
+                                            }, void 0, false, {
+                                                fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                                lineNumber: 783,
+                                                columnNumber: 17
+                                            }, this)
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/components/pages/CustomerKasirPage.jsx",
+                                        lineNumber: 781,
+                                        columnNumber: 15
                                     }, this),
                                     deliveryType === 'gojek' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
                                         children: [
@@ -1939,7 +2208,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                 children: "Alamat Lengkap Tujuan"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                lineNumber: 644,
+                                                                lineNumber: 796,
                                                                 columnNumber: 23
                                                             }, this),
                                                             address.trim() && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("a", {
@@ -1952,20 +2221,20 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                         className: "h-3 w-3"
                                                                     }, void 0, false, {
                                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                        lineNumber: 652,
+                                                                        lineNumber: 804,
                                                                         columnNumber: 27
                                                                     }, this),
                                                                     "Cek Rute Maps"
                                                                 ]
                                                             }, void 0, true, {
                                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                lineNumber: 646,
+                                                                lineNumber: 798,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 643,
+                                                        lineNumber: 795,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -1977,13 +2246,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage focus:bg-white"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 657,
+                                                        lineNumber: 809,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 642,
+                                                lineNumber: 794,
                                                 columnNumber: 19
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1993,7 +2262,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         children: "Catatan / Link Maps (Opsional)"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 667,
+                                                        lineNumber: 819,
                                                         columnNumber: 21
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -2004,19 +2273,19 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                         className: "w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage focus:bg-white"
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 668,
+                                                        lineNumber: 820,
                                                         columnNumber: 21
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 666,
+                                                lineNumber: 818,
                                                 columnNumber: 19
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 641,
+                                        lineNumber: 793,
                                         columnNumber: 17
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2026,7 +2295,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: "Metode Pembayaran"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 680,
+                                                lineNumber: 832,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2041,14 +2310,14 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                lineNumber: 691,
+                                                                lineNumber: 843,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "QRIS Instan"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 682,
+                                                        lineNumber: 834,
                                                         columnNumber: 19
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2060,32 +2329,32 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                                 className: "h-4 w-4"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                                lineNumber: 703,
+                                                                lineNumber: 855,
                                                                 columnNumber: 21
                                                             }, this),
                                                             "Transfer BCA"
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                        lineNumber: 694,
+                                                        lineNumber: 846,
                                                         columnNumber: 19
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 681,
+                                                lineNumber: 833,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 679,
+                                        lineNumber: 831,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                lineNumber: 586,
+                                lineNumber: 730,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2098,7 +2367,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: "Subtotal Buket"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 712,
+                                                lineNumber: 864,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2106,13 +2375,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(subtotal)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 713,
+                                                lineNumber: 865,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 711,
+                                        lineNumber: 863,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2126,7 +2395,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 716,
+                                                lineNumber: 868,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2134,13 +2403,13 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(shippingFee)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 717,
+                                                lineNumber: 869,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 715,
+                                        lineNumber: 867,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2151,7 +2420,7 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: "Total Pembayaran"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 720,
+                                                lineNumber: 872,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2159,19 +2428,19 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                                 children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(grandTotal)
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                                lineNumber: 721,
+                                                lineNumber: 873,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 719,
+                                        lineNumber: 871,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                lineNumber: 710,
+                                lineNumber: 862,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2183,40 +2452,40 @@ function CustomerKasirPage({ items, selectedSlotId, onSelectSlot, onUpdateQty, o
                                         className: "h-4 w-4"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                        lineNumber: 732,
+                                        lineNumber: 884,
                                         columnNumber: 15
                                     }, this),
                                     "Buat Kode QRIS & Checkout"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                                lineNumber: 727,
+                                lineNumber: 879,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                        lineNumber: 573,
+                        lineNumber: 717,
                         columnNumber: 11
                     }, this)
                 }, void 0, false, {
                     fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-                    lineNumber: 572,
+                    lineNumber: 716,
                     columnNumber: 9
                 }, this)
             ]
         }, void 0, true, {
             fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-            lineNumber: 337,
+            lineNumber: 381,
             columnNumber: 7
         }, this)
     }, void 0, false, {
         fileName: "[project]/components/pages/CustomerKasirPage.jsx",
-        lineNumber: 336,
+        lineNumber: 380,
         columnNumber: 5
     }, this);
 }
-_s1(CustomerKasirPage, "k6LKjQMl325MiNMZz46NbnvoQwA=");
+_s1(CustomerKasirPage, "AgH6Z04lMz5MhCGt0lvRZ7h00vs=");
 _c1 = CustomerKasirPage;
 var _c, _c1;
 __turbopack_context__.k.register(_c, "QrisMatrixSvg");
@@ -2261,7 +2530,7 @@ var _s = __turbopack_context__.k.signature();
 ;
 ;
 ;
-function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowToast }) {
+function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowToast, onOpenAuth, onAddToCart, onGoToKasir }) {
     _s();
     const [activeTab, setActiveTab] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(initialTab);
     const [store, setStore] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(__TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$aveloraStore$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["loadAveloraStore"]);
@@ -2300,12 +2569,18 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
     }["CustomerOrdersHelpPage.useEffect"], []);
     const orders = store.orders || [];
     const returns = store.returns || [];
-    const filteredOrders = orders.filter((ord)=>{
+    const userOrders = currentUser ? orders.filter((ord)=>{
+        const matchEmail = currentUser.email && ord.customerEmail && ord.customerEmail.toLowerCase() === currentUser.email.toLowerCase();
+        const matchName = currentUser.name && ord.customerName && ord.customerName.toLowerCase() === currentUser.name.toLowerCase();
+        const matchId = currentUser.id && ord.userId && ord.userId === currentUser.id;
+        return Boolean(matchEmail || matchName || matchId);
+    }) : [];
+    const filteredOrders = currentUser ? userOrders.filter((ord)=>{
         const q = searchCode.trim().toLowerCase();
         if (!q) return true;
         return ord.orderCode.toLowerCase().includes(q) || ord.customerName.toLowerCase().includes(q) || ord.bouquetType.toLowerCase().includes(q);
-    });
-    const activeOrder = orders.find((o)=>o.id === selectedOrderId) || filteredOrders[0] || orders[0] || null;
+    }) : searchCode.trim() ? orders.filter((ord)=>ord.orderCode.toLowerCase() === searchCode.trim().toLowerCase()) : [];
+    const activeOrder = filteredOrders.find((o)=>o.id === selectedOrderId) || filteredOrders[0] || null;
     const handlePhotoUpload = (event, setter)=>{
         const file = event.target.files?.[0];
         if (!file) return;
@@ -2375,14 +2650,14 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             className: "h-3.5 w-3.5 text-[#C4828E]"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 151,
+                                            lineNumber: 175,
                                             columnNumber: 15
                                         }, this),
                                         "Pusat Pesanan & Layanan Pelanggan"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 150,
+                                    lineNumber: 174,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
@@ -2390,7 +2665,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                     children: "Lacak Pesanan, Struk Digital & Butuh Bantuan?"
                                 }, void 0, false, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 154,
+                                    lineNumber: 178,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2398,13 +2673,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                     children: "Pantau 9 tahap proses buket Anda, unduh struk minimarket, ajukan komplain/retur, atau beri ulasan setelah pesanan selesai."
                                 }, void 0, false, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 157,
+                                    lineNumber: 181,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                            lineNumber: 149,
+                            lineNumber: 173,
                             columnNumber: 11
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2419,14 +2694,14 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 173,
+                                            lineNumber: 197,
                                             columnNumber: 15
                                         }, this),
                                         "Lacak & Struk"
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 164,
+                                    lineNumber: 188,
                                     columnNumber: 13
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2438,7 +2713,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             className: "h-4 w-4"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 185,
+                                            lineNumber: 209,
                                             columnNumber: 15
                                         }, this),
                                         "Butuh Bantuan? (",
@@ -2447,24 +2722,24 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 176,
+                                    lineNumber: 200,
                                     columnNumber: 13
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                            lineNumber: 163,
+                            lineNumber: 187,
                             columnNumber: 11
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                    lineNumber: 148,
+                    lineNumber: 172,
                     columnNumber: 9
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                lineNumber: 147,
+                lineNumber: 171,
                 columnNumber: 7
             }, this),
             activeTab === 'tracking' ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2473,120 +2748,185 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                         className: "space-y-3 lg:col-span-5",
                         children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                            !currentUser ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                className: "rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-xs",
+                                children: [
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                        className: "text-xs font-extrabold text-[#0F172A]",
+                                        children: "Lacak 1 Pesanan Spesifik"
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                        lineNumber: 222,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                        className: "mt-1 text-[11px] text-[#64748B]",
+                                        children: "Masukkan kode order dari E-Receipt kamu, atau masuk untuk melihat seluruh riwayat pesananmu."
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                        lineNumber: 223,
+                                        columnNumber: 17
+                                    }, this),
+                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
+                                        type: "text",
+                                        value: searchCode,
+                                        onChange: (e)=>setSearchCode(e.target.value),
+                                        placeholder: "Masukkan Kode Order (mis. AVL-228428)",
+                                        className: "mt-3 w-full rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs font-medium text-[#0F172A] outline-none focus:border-[#1E3A8A]"
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                        lineNumber: 227,
+                                        columnNumber: 17
+                                    }, this),
+                                    onOpenAuth && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                        type: "button",
+                                        onClick: onOpenAuth,
+                                        className: "mt-3 w-full rounded-full bg-[#1E3A8A] py-2.5 text-xs font-bold text-white transition hover:bg-[#0F172A]",
+                                        children: "Masuk untuk Melihat Riwayat Pesananmu"
+                                    }, void 0, false, {
+                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                        lineNumber: 235,
+                                        columnNumber: 19
+                                    }, this)
+                                ]
+                            }, void 0, true, {
+                                fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                lineNumber: 221,
+                                columnNumber: 15
+                            }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
                                 type: "text",
                                 value: searchCode,
                                 onChange: (e)=>setSearchCode(e.target.value),
-                                placeholder: "Cari kode pesanan (mis. AVL-261206) atau nama...",
+                                placeholder: "Cari kode pesananmu (mis. AVL-261206)...",
                                 className: "w-full rounded-2xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-medium text-[#343B34] outline-none focus:border-[#879782]"
                             }, void 0, false, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 196,
-                                columnNumber: 13
+                                lineNumber: 245,
+                                columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                 className: "max-h-[600px] space-y-2.5 overflow-y-auto pr-1",
-                                children: filteredOrders.map((ord)=>{
-                                    const isSelected = activeOrder?.id === ord.id;
-                                    return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                        type: "button",
-                                        onClick: ()=>setSelectedOrderId(ord.id),
-                                        className: `flex w-full items-start gap-3 rounded-3xl border p-3.5 text-left transition ${isSelected ? 'border-[#879782] bg-[#F5EFE5] shadow-sm' : 'border-[#E2E8F0] bg-white hover:border-[#C7D1BD]'}`,
+                                children: [
+                                    currentUser && filteredOrders.length === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                        className: "rounded-3xl border border-dashed border-[#CBD5E1] bg-white p-6 text-center text-xs text-[#64748B]",
                                         children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                                src: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["resolveBouquetImage"])({
-                                                    image: ord.image,
-                                                    category: ord.category,
-                                                    name: ord.bouquetType
-                                                }),
-                                                alt: ord.bouquetType,
-                                                onError: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["onBouquetImageError"],
-                                                className: "h-14 w-14 shrink-0 rounded-2xl object-cover"
+                                            "Belum ada pesanan atas nama ",
+                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
+                                                children: currentUser.name
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 218,
-                                                columnNumber: 21
+                                                lineNumber: 257,
+                                                columnNumber: 47
                                             }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "min-w-0 flex-1",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "flex items-center justify-between gap-2",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "text-xs font-extrabold text-[#52664F]",
-                                                                children: ord.orderCode
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                                lineNumber: 230,
-                                                                columnNumber: 25
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "text-[11px] font-extrabold text-[#343B34]",
-                                                                children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(ord.totalAmount)
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                                lineNumber: 233,
-                                                                columnNumber: 25
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                        lineNumber: 229,
-                                                        columnNumber: 23
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "mt-0.5 truncate text-xs font-bold text-[#343B34]",
-                                                        children: ord.bouquetType
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                        lineNumber: 237,
-                                                        columnNumber: 23
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "text-[11px] text-[#64748B]",
-                                                        children: ord.customerName
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                        lineNumber: 240,
-                                                        columnNumber: 23
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "mt-2",
-                                                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$admin$2f$components$2f$StatusBadge$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["OrderStatusBadge"], {
-                                                            status: ord.status
+                                            "."
+                                        ]
+                                    }, void 0, true, {
+                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                        lineNumber: 256,
+                                        columnNumber: 17
+                                    }, this),
+                                    filteredOrders.map((ord)=>{
+                                        const isSelected = activeOrder?.id === ord.id;
+                                        return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                            type: "button",
+                                            onClick: ()=>setSelectedOrderId(ord.id),
+                                            className: `flex w-full items-start gap-3 rounded-3xl border p-3.5 text-left transition ${isSelected ? 'border-[#879782] bg-[#F5EFE5] shadow-sm' : 'border-[#E2E8F0] bg-white hover:border-[#C7D1BD]'}`,
+                                            children: [
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                                                    src: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["resolveBouquetImage"])({
+                                                        image: ord.image,
+                                                        category: ord.category,
+                                                        name: ord.bouquetType
+                                                    }),
+                                                    alt: ord.bouquetType,
+                                                    onError: __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["onBouquetImageError"],
+                                                    className: "h-14 w-14 shrink-0 rounded-2xl object-cover"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                    lineNumber: 273,
+                                                    columnNumber: 21
+                                                }, this),
+                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                    className: "min-w-0 flex-1",
+                                                    children: [
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "flex items-center justify-between gap-2",
+                                                            children: [
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-xs font-extrabold text-[#52664F]",
+                                                                    children: ord.orderCode
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                                    lineNumber: 285,
+                                                                    columnNumber: 25
+                                                                }, this),
+                                                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                                                    className: "text-[11px] font-extrabold text-[#343B34]",
+                                                                    children: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$formatters$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["formatIDR"])(ord.totalAmount)
+                                                                }, void 0, false, {
+                                                                    fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                                    lineNumber: 288,
+                                                                    columnNumber: 25
+                                                                }, this)
+                                                            ]
+                                                        }, void 0, true, {
+                                                            fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                            lineNumber: 284,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "mt-0.5 truncate text-xs font-bold text-[#343B34]",
+                                                            children: ord.bouquetType
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                            lineNumber: 242,
-                                                            columnNumber: 25
+                                                            lineNumber: 292,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
+                                                            className: "text-[11px] text-[#64748B]",
+                                                            children: ord.customerName
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                            lineNumber: 295,
+                                                            columnNumber: 23
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                                            className: "mt-2",
+                                                            children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$admin$2f$components$2f$StatusBadge$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["OrderStatusBadge"], {
+                                                                status: ord.status
+                                                            }, void 0, false, {
+                                                                fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                                lineNumber: 297,
+                                                                columnNumber: 25
+                                                            }, this)
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                            lineNumber: 296,
+                                                            columnNumber: 23
                                                         }, this)
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                        lineNumber: 241,
-                                                        columnNumber: 23
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 228,
-                                                columnNumber: 21
-                                            }, this)
-                                        ]
-                                    }, ord.id, true, {
-                                        fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 208,
-                                        columnNumber: 19
-                                    }, this);
-                                })
-                            }, void 0, false, {
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                    lineNumber: 283,
+                                                    columnNumber: 21
+                                                }, this)
+                                            ]
+                                        }, ord.id, true, {
+                                            fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                            lineNumber: 263,
+                                            columnNumber: 19
+                                        }, this);
+                                    })
+                                ]
+                            }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 204,
+                                lineNumber: 254,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                        lineNumber: 195,
+                        lineNumber: 219,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2608,7 +2948,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 257,
+                                                    lineNumber: 312,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
@@ -2616,7 +2956,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                     children: activeOrder.bouquetType
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 260,
+                                                    lineNumber: 315,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2630,18 +2970,81 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 263,
+                                                    lineNumber: 318,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 256,
+                                            lineNumber: 311,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                             className: "flex flex-wrap gap-2",
                                             children: [
+                                                activeOrder.status === 'Menunggu Pembayaran' && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["Fragment"], {
+                                                    children: [
+                                                        onGoToKasir && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                            type: "button",
+                                                            onClick: onGoToKasir,
+                                                            className: "inline-flex items-center gap-1.5 rounded-2xl bg-[#1E3A8A] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[#0F172A]",
+                                                            children: "Lanjutkan Pembayaran QRIS"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                            lineNumber: 328,
+                                                            columnNumber: 27
+                                                        }, this),
+                                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                            type: "button",
+                                                            onClick: ()=>setActiveTab('help'),
+                                                            className: "inline-flex items-center gap-1.5 rounded-2xl border border-[#1E3A8A]/25 bg-white px-3.5 py-2 text-xs font-bold text-[#1E3A8A] hover:bg-[#EFF6FF]",
+                                                            children: "Konfirmasi Bayar di Chat Studio"
+                                                        }, void 0, false, {
+                                                            fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                            lineNumber: 336,
+                                                            columnNumber: 25
+                                                        }, this)
+                                                    ]
+                                                }, void 0, true, {
+                                                    fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                    lineNumber: 326,
+                                                    columnNumber: 23
+                                                }, this),
+                                                (activeOrder.status === 'Dalam Pengiriman' || activeOrder.status === 'Telah Sampai') && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>{
+                                                        setReviewOrder(activeOrder);
+                                                        onShowToast?.('Pesanan dikonfirmasi selesai! Silakan beri ulasan.');
+                                                    },
+                                                    className: "inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-emerald-700",
+                                                    children: "Konfirmasi Pesanan Diterima"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                    lineNumber: 347,
+                                                    columnNumber: 23
+                                                }, this),
+                                                activeOrder.status === 'Pesanan Selesai' && onAddToCart && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                                                    type: "button",
+                                                    onClick: ()=>{
+                                                        onAddToCart({
+                                                            id: activeOrder.id,
+                                                            name: activeOrder.bouquetType,
+                                                            price: activeOrder.totalAmount,
+                                                            qty: 1,
+                                                            image: (0, __TURBOPACK__imported__module__$5b$project$5d2f$lib$2f$bouquetImages$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["resolveBouquetImage"])({
+                                                                image: activeOrder.image,
+                                                                category: activeOrder.category,
+                                                                name: activeOrder.bouquetType
+                                                            })
+                                                        });
+                                                    },
+                                                    className: "inline-flex items-center gap-1.5 rounded-2xl bg-[#1E3A8A] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[#0F172A]",
+                                                    children: "Pesan Buket Ini Lagi"
+                                                }, void 0, false, {
+                                                    fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
+                                                    lineNumber: 359,
+                                                    columnNumber: 23
+                                                }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                                     type: "button",
                                                     onClick: ()=>setReceiptOrder(activeOrder),
@@ -2651,14 +3054,14 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                            lineNumber: 275,
+                                                            lineNumber: 384,
                                                             columnNumber: 23
                                                         }, this),
                                                         "Struk Digital"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 270,
+                                                    lineNumber: 379,
                                                     columnNumber: 21
                                                 }, this),
                                                 activeOrder.status === 'Pesanan Selesai' && !activeOrder.reviewed && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -2674,26 +3077,26 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                             className: "h-3.5 w-3.5"
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                            lineNumber: 288,
+                                                            lineNumber: 397,
                                                             columnNumber: 25
                                                         }, this),
                                                         "Beri Ulasan"
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 279,
+                                                    lineNumber: 388,
                                                     columnNumber: 23
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 269,
+                                            lineNumber: 324,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 255,
+                                    lineNumber: 310,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2703,7 +3106,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             className: "mt-0.5 h-4 w-4 shrink-0 text-[#C4828E]"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 297,
+                                            lineNumber: 406,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2713,7 +3116,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                     children: "Lokasi / Posisi Terkini (Update Petugas Studio)"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 299,
+                                                    lineNumber: 408,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2721,19 +3124,19 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                     children: activeOrder.courierLocation || 'Menunggu update petugas'
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 302,
+                                                    lineNumber: 411,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 298,
+                                            lineNumber: 407,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 296,
+                                    lineNumber: 405,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2744,7 +3147,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             children: "Progres Pengiriman (9 Tahap)"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 310,
+                                            lineNumber: 419,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2762,12 +3165,12 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                                 className: "h-3 w-3"
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                                lineNumber: 338,
+                                                                lineNumber: 447,
                                                                 columnNumber: 39
                                                             }, this) : idx + 1
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                            lineNumber: 329,
+                                                            lineNumber: 438,
                                                             columnNumber: 27
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2775,25 +3178,25 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                             children: step
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                            lineNumber: 340,
+                                                            lineNumber: 449,
                                                             columnNumber: 27
                                                         }, this)
                                                     ]
                                                 }, step, true, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 319,
+                                                    lineNumber: 428,
                                                     columnNumber: 25
                                                 }, this);
                                             })
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 313,
+                                            lineNumber: 422,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 309,
+                                    lineNumber: 418,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2806,14 +3209,14 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                     className: "h-4 w-4 text-[#879782]"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 350,
+                                                    lineNumber: 459,
                                                     columnNumber: 21
                                                 }, this),
                                                 "Riwayat Waktu Status"
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 349,
+                                            lineNumber: 458,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2828,7 +3231,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                                     children: h.status
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                                    lineNumber: 357,
+                                                                    lineNumber: 466,
                                                                     columnNumber: 27
                                                                 }, this),
                                                                 " —",
@@ -2838,13 +3241,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                                     children: h.note
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                                    lineNumber: 358,
+                                                                    lineNumber: 467,
                                                                     columnNumber: 27
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                            lineNumber: 356,
+                                                            lineNumber: 465,
                                                             columnNumber: 25
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
@@ -2852,48 +3255,48 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                             children: h.timestamp
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                            lineNumber: 360,
+                                                            lineNumber: 469,
                                                             columnNumber: 25
                                                         }, this)
                                                     ]
                                                 }, `${h.status}-${i}`, true, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 355,
+                                                    lineNumber: 464,
                                                     columnNumber: 23
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 353,
+                                            lineNumber: 462,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 348,
+                                    lineNumber: 457,
                                     columnNumber: 17
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                            lineNumber: 254,
+                            lineNumber: 309,
                             columnNumber: 15
                         }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "rounded-3xl border border-[#E2E8F0] bg-white p-8 text-center text-xs text-[#64748B]",
                             children: "Belum ada pesanan ditemukan."
                         }, void 0, false, {
                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                            lineNumber: 369,
+                            lineNumber: 478,
                             columnNumber: 15
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                        lineNumber: 252,
+                        lineNumber: 307,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                lineNumber: 193,
+                lineNumber: 217,
                 columnNumber: 9
             }, this) : /* Tab 2: Butuh Bantuan? (Komplain & Retur) */ /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                 className: "mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12",
@@ -2909,7 +3312,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         children: "Ajukan Komplain atau Retur"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 383,
+                                        lineNumber: 492,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -2917,13 +3320,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         children: "Lampirkan foto kondisi buket agar tim AVELORA segera memproses penggantian/refund."
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 386,
+                                        lineNumber: 495,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 382,
+                                lineNumber: 491,
                                 columnNumber: 13
                             }, this),
                             returnSuccess && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2931,7 +3334,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                 children: returnSuccess
                             }, void 0, false, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 392,
+                                lineNumber: 501,
                                 columnNumber: 15
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2941,7 +3344,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         children: "Pilih Pesanan Bermasalah"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 398,
+                                        lineNumber: 507,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2960,18 +3363,18 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                 ]
                                             }, o.id, true, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 405,
+                                                lineNumber: 514,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 399,
+                                        lineNumber: 508,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 397,
+                                lineNumber: 506,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -2981,7 +3384,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         children: "Alasan Pengajuan"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 413,
+                                        lineNumber: 522,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("select", {
@@ -2993,18 +3396,18 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                 children: r
                                             }, r, false, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 420,
+                                                lineNumber: 529,
                                                 columnNumber: 19
                                             }, this))
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 414,
+                                        lineNumber: 523,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 412,
+                                lineNumber: 521,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3014,7 +3417,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         children: "Kronologi Kejadian"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 428,
+                                        lineNumber: 537,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -3026,13 +3429,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         className: "w-full rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] p-3 outline-none focus:border-[#C4828E] focus:bg-white"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 429,
+                                        lineNumber: 538,
                                         columnNumber: 15
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 427,
+                                lineNumber: 536,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3042,7 +3445,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         children: "Unggah Foto Bukti Kerusakan"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 440,
+                                        lineNumber: 549,
                                         columnNumber: 15
                                     }, this),
                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("label", {
@@ -3052,14 +3455,14 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                 className: "h-4 w-4"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 444,
+                                                lineNumber: 553,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
                                                 children: returnPhoto ? 'Ganti Foto Bukti' : 'Pilih Foto dari Perangkat'
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 445,
+                                                lineNumber: 554,
                                                 columnNumber: 17
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -3069,13 +3472,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                 className: "hidden"
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 446,
+                                                lineNumber: 555,
                                                 columnNumber: 17
                                             }, this)
                                         ]
                                     }, void 0, true, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 443,
+                                        lineNumber: 552,
                                         columnNumber: 15
                                     }, this),
                                     returnPhoto && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -3084,13 +3487,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         className: "mt-2 h-28 w-28 rounded-2xl border border-[#E8C5CF] object-cover"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 454,
+                                        lineNumber: 563,
                                         columnNumber: 17
                                     }, this)
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 439,
+                                lineNumber: 548,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3101,20 +3504,20 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         className: "h-4 w-4"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 466,
+                                        lineNumber: 575,
                                         columnNumber: 15
                                     }, this),
                                     "Kirim Pengajuan Bantuan"
                                 ]
                             }, void 0, true, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 462,
+                                lineNumber: 571,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                        lineNumber: 378,
+                        lineNumber: 487,
                         columnNumber: 11
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3125,7 +3528,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                 children: "Status Pengajuan Retur & Komplain"
                             }, void 0, false, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 473,
+                                lineNumber: 582,
                                 columnNumber: 13
                             }, this),
                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3135,7 +3538,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                     children: "Belum ada pengajuan bantuan."
                                 }, void 0, false, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 478,
+                                    lineNumber: 587,
                                     columnNumber: 17
                                 }, this) : returns.map((ret)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                                         className: "rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] p-4 text-xs",
@@ -3150,7 +3553,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                                 children: ret.returnCode
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                                lineNumber: 489,
+                                                                lineNumber: 598,
                                                                 columnNumber: 25
                                                             }, this),
                                                             " •",
@@ -3160,7 +3563,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                                 children: ret.orderCode
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                                lineNumber: 490,
+                                                                lineNumber: 599,
                                                                 columnNumber: 25
                                                             }, this),
                                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3168,26 +3571,26 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                                 children: ret.reason
                                                             }, void 0, false, {
                                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                                lineNumber: 491,
+                                                                lineNumber: 600,
                                                                 columnNumber: 25
                                                             }, this)
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                        lineNumber: 488,
+                                                        lineNumber: 597,
                                                         columnNumber: 23
                                                     }, this),
                                                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$admin$2f$components$2f$StatusBadge$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["ReturnStatusBadge"], {
                                                         status: ret.status
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                        lineNumber: 493,
+                                                        lineNumber: 602,
                                                         columnNumber: 23
                                                     }, this)
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 487,
+                                                lineNumber: 596,
                                                 columnNumber: 21
                                             }, this),
                                             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
@@ -3195,7 +3598,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                 children: ret.chronology
                                             }, void 0, false, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 495,
+                                                lineNumber: 604,
                                                 columnNumber: 21
                                             }, this),
                                             ret.decisionNote && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3209,7 +3612,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                         ]
                                                     }, void 0, true, {
                                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                        lineNumber: 498,
+                                                        lineNumber: 607,
                                                         columnNumber: 25
                                                     }, this),
                                                     " ",
@@ -3217,30 +3620,30 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                 ]
                                             }, void 0, true, {
                                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                lineNumber: 497,
+                                                lineNumber: 606,
                                                 columnNumber: 23
                                             }, this)
                                         ]
                                     }, ret.id, true, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 483,
+                                        lineNumber: 592,
                                         columnNumber: 19
                                     }, this))
                             }, void 0, false, {
                                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                lineNumber: 476,
+                                lineNumber: 585,
                                 columnNumber: 13
                             }, this)
                         ]
                     }, void 0, true, {
                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                        lineNumber: 472,
+                        lineNumber: 581,
                         columnNumber: 11
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                lineNumber: 377,
+                lineNumber: 486,
                 columnNumber: 9
             }, this),
             reviewOrder && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3260,7 +3663,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             className: "h-5 w-5 text-[#C4828E]"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 521,
+                                            lineNumber: 630,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
@@ -3271,13 +3674,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 522,
+                                            lineNumber: 631,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 520,
+                                    lineNumber: 629,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3288,18 +3691,18 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                         className: "h-4 w-4"
                                     }, void 0, false, {
                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                        lineNumber: 531,
+                                        lineNumber: 640,
                                         columnNumber: 17
                                     }, this)
                                 }, void 0, false, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 526,
+                                    lineNumber: 635,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                            lineNumber: 519,
+                            lineNumber: 628,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("form", {
@@ -3311,7 +3714,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                     children: reviewError
                                 }, void 0, false, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 537,
+                                    lineNumber: 646,
                                     columnNumber: 17
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3321,7 +3724,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             children: "Rating Kepuasan"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 543,
+                                            lineNumber: 652,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3340,23 +3743,23 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                                         className: `h-6 w-6 ${star <= reviewRating ? 'fill-[#FACC15] text-[#FACC15]' : 'text-[#CBD5E1]'}`
                                                     }, void 0, false, {
                                                         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                        lineNumber: 552,
+                                                        lineNumber: 661,
                                                         columnNumber: 23
                                                     }, this)
                                                 }, star, false, {
                                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                                    lineNumber: 546,
+                                                    lineNumber: 655,
                                                     columnNumber: 21
                                                 }, this))
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 544,
+                                            lineNumber: 653,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 542,
+                                    lineNumber: 651,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3366,7 +3769,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             children: "Testimoni Anda"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 565,
+                                            lineNumber: 674,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("textarea", {
@@ -3378,13 +3781,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             className: "w-full rounded-2xl border border-[#CBD5E1] p-3 outline-none focus:border-[#879782]"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 566,
+                                            lineNumber: 675,
                                             columnNumber: 17
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 564,
+                                    lineNumber: 673,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -3394,7 +3797,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             children: "Foto Buket (Opsional)"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 577,
+                                            lineNumber: 686,
                                             columnNumber: 17
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("input", {
@@ -3404,7 +3807,7 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             className: "text-[11px]"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 580,
+                                            lineNumber: 689,
                                             columnNumber: 17
                                         }, this),
                                         reviewPhoto && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
@@ -3413,13 +3816,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                             className: "mt-2 h-20 w-20 rounded-xl object-cover"
                                         }, void 0, false, {
                                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                            lineNumber: 587,
+                                            lineNumber: 696,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, void 0, true, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 576,
+                                    lineNumber: 685,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -3428,24 +3831,24 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                                     children: "Kirim Ulasan Pelanggan"
                                 }, void 0, false, {
                                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                                    lineNumber: 595,
+                                    lineNumber: 704,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                            lineNumber: 535,
+                            lineNumber: 644,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                    lineNumber: 515,
+                    lineNumber: 624,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                lineNumber: 511,
+                lineNumber: 620,
                 columnNumber: 9
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$components$2f$checkout$2f$MinimarketReceiptModal$2e$jsx__$5b$app$2d$client$5d$__$28$ecmascript$29$__["default"], {
@@ -3455,13 +3858,13 @@ function CustomerOrdersHelpPage({ initialTab = 'tracking', currentUser, onShowTo
                 storeSettings: store.storeSettings
             }, void 0, false, {
                 fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-                lineNumber: 606,
+                lineNumber: 715,
                 columnNumber: 7
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/pages/CustomerOrdersHelpPage.jsx",
-        lineNumber: 145,
+        lineNumber: 169,
         columnNumber: 5
     }, this);
 }

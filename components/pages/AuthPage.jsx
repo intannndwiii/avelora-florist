@@ -205,38 +205,15 @@ export default function AuthPage({
                   )}
                 </div>
 
-                {/* Tombol Utama Electric Coral */}
+                {/* Tombol Utama Navy Blue */}
                 <button
                   type="submit"
-                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-[#F43F5E] py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(244,63,94,0.3)] transition hover:bg-[#E11D48] active:scale-[0.99]"
+                  className="mt-1 flex w-full items-center justify-center gap-2 rounded-full bg-[#0F172A] py-2.5 text-xs font-semibold text-white shadow-[0_8px_20px_rgba(15,23,42,0.25)] transition hover:bg-[#1E3A8A] active:scale-[0.99]"
                 >
                   <span>{mode === 'login' ? 'Masuk' : 'Daftar Sekarang'}</span>
                   <ArrowRight className="h-3.5 w-3.5" />
                 </button>
               </form>
-
-              {/* Akses Cepat Demo */}
-              <div className="mt-4 border-t border-slate-200/70 pt-3">
-                <p className="mb-2 text-center text-[9px] font-semibold tracking-widest text-slate-400 uppercase">
-                  Akses Cepat Studio
-                </p>
-                <div className="grid grid-cols-2 gap-2">
-                  <button
-                    type="button"
-                    onClick={() => handleQuickFill('admin')}
-                    className="rounded-full border border-slate-200 bg-white/80 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
-                  >
-                    Admin
-                  </button>
-                  <button
-                    type="button"
-                    onClick={() => handleQuickFill('petugas')}
-                    className="rounded-full border border-slate-200 bg-white/80 py-1.5 text-[11px] font-medium text-slate-700 transition hover:border-[#1E3A8A] hover:text-[#1E3A8A]"
-                  >
-                    Petugas
-                  </button>
-                </div>
-              </div>
             </div>
           </div>
 
