@@ -1,0 +1,17 @@
+{
+  "name": "Avelora Florist",
+  "short_name": "Avelora",
+  "description": "AVELORA Florist & Gift Studio — Open Order Custom Bouquet 3D & Gift Studio",
+  "start_url": "/",
+  "display": "standalone",
+  "background_color": "#F8FAFC",
+  "theme_color": "#1E3A8A",
+  "icons": [
+    {
+      "src": "/icons/avelora-icon.svg",
+      "sizes": "any",
+      "type": "image/svg+xml",
+      "purpose": "any maskable"
+    }
+  ]
+}
