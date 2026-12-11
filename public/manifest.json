@@ -1,17 +1,22 @@
 {
   "name": "Avelora Florist",
   "short_name": "Avelora",
-  "description": "AVELORA Florist & Gift Studio — Open Order Custom Bouquet 3D & Gift Studio",
+  "description": "Avelora Florist & Gift Studio — Buket Bunga, Uang, Snack & Custom Studio 3D",
   "start_url": "/",
   "display": "standalone",
   "background_color": "#F8FAFC",
   "theme_color": "#1E3A8A",
+  "orientation": "portrait-primary",
   "icons": [
     {
-      "src": "/icons/avelora-icon.svg",
-      "sizes": "any",
-      "type": "image/svg+xml",
-      "purpose": "any maskable"
+      "src": "/images/bouquets/flower-bouquet.jpg",
+      "sizes": "192x192",
+      "type": "image/jpeg"
+    },
+    {
+      "src": "/images/bouquets/flower-bouquet.jpg",
+      "sizes": "512x512",
+      "type": "image/jpeg"
     }
   ]
 }

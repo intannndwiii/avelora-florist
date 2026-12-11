@@ -30,6 +30,9 @@ export default function CustomerOrdersHelpPage({
   initialTab = 'tracking',
   currentUser,
   onShowToast,
+  onOpenAuth,
+  onAddToCart,
+  onGoToKasir,
 }) {
   const [activeTab, setActiveTab] = useState(initialTab);
   const [store, setStore] = useState(loadAveloraStore);
@@ -67,18 +70,39 @@ export default function CustomerOrdersHelpPage({
   const orders = store.orders || [];
   const returns = store.returns || [];
 
-  const filteredOrders = orders.filter((ord) => {
-    const q = searchCode.trim().toLowerCase();
-    if (!q) return true;
-    return (
-      ord.orderCode.toLowerCase().includes(q) ||
-      ord.customerName.toLowerCase().includes(q) ||
-      ord.bouquetType.toLowerCase().includes(q)
-    );
-  });
+  const userOrders = currentUser
+    ? orders.filter((ord) => {
+        const matchEmail =
+          currentUser.email &&
+          ord.customerEmail &&
+          ord.customerEmail.toLowerCase() === currentUser.email.toLowerCase();
+        const matchName =
+          currentUser.name &&
+          ord.customerName &&
+          ord.customerName.toLowerCase() === currentUser.name.toLowerCase();
+        const matchId = currentUser.id && ord.userId && ord.userId === currentUser.id;
+        return Boolean(matchEmail || matchName || matchId);
+      })
+    : [];
+
+  const filteredOrders = currentUser
+    ? userOrders.filter((ord) => {
+        const q = searchCode.trim().toLowerCase();
+        if (!q) return true;
+        return (
+          ord.orderCode.toLowerCase().includes(q) ||
+          ord.customerName.toLowerCase().includes(q) ||
+          ord.bouquetType.toLowerCase().includes(q)
+        );
+      })
+    : searchCode.trim()
+      ? orders.filter(
+          (ord) => ord.orderCode.toLowerCase() === searchCode.trim().toLowerCase()
+        )
+      : [];
 
   const activeOrder =
-    orders.find((o) => o.id === selectedOrderId) || filteredOrders[0] || orders[0] || null;
+    filteredOrders.find((o) => o.id === selectedOrderId) || filteredOrders[0] || null;
 
   const handlePhotoUpload = (event, setter) => {
     const file = event.target.files?.[0];
@@ -193,15 +217,46 @@ export default function CustomerOrdersHelpPage({
         <div className="mt-6 grid grid-cols-1 gap-6 lg:grid-cols-12">
           {/* Left: Order List */}
           <div className="space-y-3 lg:col-span-5">
-            <input
-              type="text"
-              value={searchCode}
-              onChange={(e) => setSearchCode(e.target.value)}
-              placeholder="Cari kode pesanan (mis. AVL-261206) atau nama..."
-              className="w-full rounded-2xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-medium text-[#343B34] outline-none focus:border-[#879782]"
-            />
+            {!currentUser ? (
+              <div className="rounded-3xl border border-[#E2E8F0] bg-white p-5 shadow-xs">
+                <p className="text-xs font-extrabold text-[#0F172A]">Lacak 1 Pesanan Spesifik</p>
+                <p className="mt-1 text-[11px] text-[#64748B]">
+                  Masukkan kode order dari E-Receipt kamu, atau masuk untuk melihat seluruh riwayat
+                  pesananmu.
+                </p>
+                <input
+                  type="text"
+                  value={searchCode}
+                  onChange={(e) => setSearchCode(e.target.value)}
+                  placeholder="Masukkan Kode Order (mis. AVL-228428)"
+                  className="mt-3 w-full rounded-2xl border border-[#CBD5E1] bg-[#F8FAFC] px-4 py-2.5 text-xs font-medium text-[#0F172A] outline-none focus:border-[#1E3A8A]"
+                />
+                {onOpenAuth && (
+                  <button
+                    type="button"
+                    onClick={onOpenAuth}
+                    className="mt-3 w-full rounded-full bg-[#1E3A8A] py-2.5 text-xs font-bold text-white transition hover:bg-[#0F172A]"
+                  >
+                    Masuk untuk Melihat Riwayat Pesananmu
+                  </button>
+                )}
+              </div>
+            ) : (
+              <input
+                type="text"
+                value={searchCode}
+                onChange={(e) => setSearchCode(e.target.value)}
+                placeholder="Cari kode pesananmu (mis. AVL-261206)..."
+                className="w-full rounded-2xl border border-[#CBD5E1] bg-white px-4 py-2.5 text-xs font-medium text-[#343B34] outline-none focus:border-[#879782]"
+              />
+            )}
 
             <div className="max-h-[600px] space-y-2.5 overflow-y-auto pr-1">
+              {currentUser && filteredOrders.length === 0 && (
+                <div className="rounded-3xl border border-dashed border-[#CBD5E1] bg-white p-6 text-center text-xs text-[#64748B]">
+                  Belum ada pesanan atas nama <strong>{currentUser.name}</strong>.
+                </div>
+              )}
               {filteredOrders.map((ord) => {
                 const isSelected = activeOrder?.id === ord.id;
                 return (
@@ -267,6 +322,60 @@ export default function CustomerOrdersHelpPage({
                   </div>
 
                   <div className="flex flex-wrap gap-2">
+                    {activeOrder.status === 'Menunggu Pembayaran' && (
+                      <>
+                        {onGoToKasir && (
+                          <button
+                            type="button"
+                            onClick={onGoToKasir}
+                            className="inline-flex items-center gap-1.5 rounded-2xl bg-[#1E3A8A] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[#0F172A]"
+                          >
+                            Lanjutkan Pembayaran QRIS
+                          </button>
+                        )}
+                        <button
+                          type="button"
+                          onClick={() => setActiveTab('help')}
+                          className="inline-flex items-center gap-1.5 rounded-2xl border border-[#1E3A8A]/25 bg-white px-3.5 py-2 text-xs font-bold text-[#1E3A8A] hover:bg-[#EFF6FF]"
+                        >
+                          Konfirmasi Bayar di Chat Studio
+                        </button>
+                      </>
+                    )}
+                    {(activeOrder.status === 'Dalam Pengiriman' ||
+                      activeOrder.status === 'Telah Sampai') && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setReviewOrder(activeOrder);
+                          onShowToast?.('Pesanan dikonfirmasi selesai! Silakan beri ulasan.');
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-2xl bg-emerald-600 px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-emerald-700"
+                      >
+                        Konfirmasi Pesanan Diterima
+                      </button>
+                    )}
+                    {activeOrder.status === 'Pesanan Selesai' && onAddToCart && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          onAddToCart({
+                            id: activeOrder.id,
+                            name: activeOrder.bouquetType,
+                            price: activeOrder.totalAmount,
+                            qty: 1,
+                            image: resolveBouquetImage({
+                              image: activeOrder.image,
+                              category: activeOrder.category,
+                              name: activeOrder.bouquetType,
+                            }),
+                          });
+                        }}
+                        className="inline-flex items-center gap-1.5 rounded-2xl bg-[#1E3A8A] px-3.5 py-2 text-xs font-extrabold text-white shadow-xs hover:bg-[#0F172A]"
+                      >
+                        Pesan Buket Ini Lagi
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => setReceiptOrder(activeOrder)}

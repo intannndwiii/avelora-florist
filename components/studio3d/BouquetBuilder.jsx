@@ -19,72 +19,22 @@ import {
 } from '../../lib/data/floristData';
 import { formatIDR } from '../../lib/formatters';
 
-const FLOWER_IMAGE_BY_ID = {
-  'rose-red': '/images/flowers/rose-red.jpg',
-  'rose-pink': '/images/flowers/rose-pink.jpg',
-  'rose-white': '/images/flowers/rose-white.jpg',
-  'tulip-peach': '/images/flowers/tulip-peach.jpg',
-  'hydrangea-blue': '/images/flowers/hydrangea-blue.jpg',
-  sunflower: '/images/flowers/sunflower.jpg',
-  'art-silk-rose': '/images/flowers/rose-pink.jpg',
-  'art-tulip-cream': '/images/flowers/tulip-peach.jpg',
-  'babys-breath': '/images/flowers/babys-breath.jpg',
-  eucalyptus: '/images/flowers/eucalyptus.jpg',
-};
-
-const BOUQUET_BLOOM_POSITIONS = [
-  { left: 70, top: 0 },
-  { left: 50, top: 12 },
-  { left: 90, top: 12 },
-  { left: 20, top: 25 },
-  { left: 60, top: 25 },
-  { left: 100, top: 25 },
-  { left: 140, top: 25 },
-  { left: 38, top: 40 },
-  { left: 78, top: 40 },
-  { left: 118, top: 40 },
-  { left: 60, top: 52 },
-  { left: 100, top: 52 },
-];
-
-function FlowerBloomIcon({ colorHex, accentHex, compact = false, image, name, position }) {
+function FlowerBloomIcon({ colorHex, accentHex }) {
   return (
     <div
-      className={`flex shrink-0 items-center justify-center ${
-        compact
-          ? 'absolute h-12 w-12 overflow-visible'
-          : 'h-12 w-12 overflow-hidden rounded-2xl border border-avelora-charcoal/10 shadow-inner'
-      }`}
-      style={compact ? position : { backgroundColor: accentHex }}
-      title={name}
+      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-avelora-charcoal/10 shadow-inner"
+      style={{ backgroundColor: accentHex }}
     >
-      {image ? (
-        <img
-          src={image}
-          alt={name || 'Bunga'}
-          className={
-            compact
-              ? 'relative z-10 h-12 w-12 object-cover drop-shadow-md'
-              : 'h-full w-full object-cover'
-          }
-          style={
-            compact
-              ? { clipPath: 'url(#avelora-flower-head-clip)' }
-              : undefined
-          }
-        />
-      ) : (
-        <svg viewBox="0 0 40 40" className={compact ? 'h-7 w-7' : 'h-8 w-8'} aria-hidden="true">
-          <path d="M20 21 L20 36" stroke="#4A5D4E" strokeWidth="2.4" strokeLinecap="round" />
-          <path d="M20 29 C16 26, 13 27, 13 30 C16 31, 19 30, 20 29 Z" fill="#6F8A75" />
-          <circle cx="20" cy="11" r="5" fill={colorHex} opacity="0.9" />
-          <circle cx="14" cy="15" r="5" fill={colorHex} opacity="0.85" />
-          <circle cx="26" cy="15" r="5" fill={colorHex} opacity="0.85" />
-          <circle cx="16" cy="20" r="4.6" fill={colorHex} opacity="0.95" />
-          <circle cx="24" cy="20" r="4.6" fill={colorHex} opacity="0.95" />
-          <circle cx="20" cy="16" r="3.8" fill="#FAF8F5" opacity="0.7" />
-        </svg>
-      )}
+      <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
+        <path d="M20 21 L20 36" stroke="#4A5D4E" strokeWidth="2.4" strokeLinecap="round" />
+        <path d="M20 29 C16 26, 13 27, 13 30 C16 31, 19 30, 20 29 Z" fill="#6F8A75" />
+        <circle cx="20" cy="11" r="5" fill={colorHex} opacity="0.9" />
+        <circle cx="14" cy="15" r="5" fill={colorHex} opacity="0.85" />
+        <circle cx="26" cy="15" r="5" fill={colorHex} opacity="0.85" />
+        <circle cx="16" cy="20" r="4.6" fill={colorHex} opacity="0.95" />
+        <circle cx="24" cy="20" r="4.6" fill={colorHex} opacity="0.95" />
+        <circle cx="20" cy="16" r="3.8" fill="#FAF8F5" opacity="0.7" />
+      </svg>
     </div>
   );
 }
@@ -98,13 +48,11 @@ function BouquetVisualPreview({ selectedStems, paper }) {
         dots.push({
           key: `${stem.id}-${i}`,
           colorHex: stem.colorHex,
-          accentHex: stem.accentHex,
-          image: FLOWER_IMAGE_BY_ID[stem.id],
           name: stem.name,
         });
       }
     });
-    return dots.slice(0, 12);
+    return dots.slice(0, 18);
   }, [selectedStems]);
 
   return (
@@ -113,24 +61,17 @@ function BouquetVisualPreview({ selectedStems, paper }) {
         Pratinjau Bouket &amp; Warna Kertas
       </div>
 
-      <div className="relative flex h-52 w-52 items-center justify-center">
-        <svg aria-hidden="true" className="absolute h-0 w-0">
-          <defs>
-            <clipPath id="avelora-flower-head-clip" clipPathUnits="objectBoundingBox">
-              <path d="M.5 .02 C.57 .02 .59 .11 .66 .13 C.74 .09 .84 .12 .84 .22 C.95 .23 .98 .33 .92 .42 C.99 .49 .98 .6 .89 .65 C.91 .75 .84 .84 .74 .82 C.68 .94 .58 .98 .5 .91 C.42 .98 .32 .94 .26 .82 C.16 .84 .09 .75 .11 .65 C.02 .6 .01 .49 .08 .42 C.02 .33 .05 .23 .16 .22 C.16 .12 .26 .09 .34 .13 C.41 .11 .43 .02 .5 .02 Z" />
-            </clipPath>
-          </defs>
-        </svg>
+      <div className="relative flex h-44 w-44 items-center justify-center">
         {/* Back wrapping paper wing */}
         <div
-          className="absolute bottom-6 h-32 w-32 rotate-[-12deg] rounded-t-3xl rounded-b-xl border shadow-sm transition-colors duration-300"
+          className="absolute bottom-5 h-32 w-28 rotate-[-12deg] rounded-t-3xl rounded-b-xl border shadow-sm transition-colors duration-300"
           style={{
             backgroundColor: paper.innerHex,
             borderColor: paper.borderHex,
           }}
         />
         <div
-          className="absolute bottom-6 h-32 w-32 rotate-[12deg] rounded-t-3xl rounded-b-xl border shadow-sm transition-colors duration-300"
+          className="absolute bottom-5 h-32 w-28 rotate-[12deg] rounded-t-3xl rounded-b-xl border shadow-sm transition-colors duration-300"
           style={{
             backgroundColor: paper.innerHex,
             borderColor: paper.borderHex,
@@ -138,59 +79,18 @@ function BouquetVisualPreview({ selectedStems, paper }) {
         />
 
         {/* Flower blooms cluster */}
-        <div className="absolute left-1/2 top-0 z-10 flex h-[200px] w-[196px] -translate-x-1/2 items-center justify-center">
-          <svg
-            aria-hidden="true"
-            className="absolute inset-0 h-full w-full overflow-visible"
-            viewBox="0 0 196 208"
-          >
-            {bloomDots.map((dot, index) => {
-              const { left, top } = BOUQUET_BLOOM_POSITIONS[index];
-              const startX = left + 24;
-              const startY = top + 44;
-              const endX = 98 + (startX - 98) * 0.12;
-              const leaves = [0.25, 0.43].map((ratio, leafIndex) => {
-                const leafX = startX + (endX - startX) * ratio;
-                const leafY = startY + (204 - startY) * ratio;
-                const direction = (index + leafIndex) % 2 === 0 ? -1 : 1;
-                const tipX = leafX + direction * 16;
-                return (
-                  <path
-                    key={`${dot.key}-leaf-${leafIndex}`}
-                    d={`M ${leafX} ${leafY} Q ${leafX + direction * 8} ${leafY - 13} ${tipX} ${leafY - 10} Q ${tipX - direction * 1} ${leafY + 1} ${leafX} ${leafY + 4} Z`}
-                    fill={leafIndex === 0 ? '#78966C' : '#63835E'}
-                  />
-                );
-              });
-              return (
-                <g key={`${dot.key}-stem`}>
-                  <path
-                    d={`M ${startX} ${startY} C ${startX} ${startY + 46}, ${endX} 134, ${endX} 204`}
-                    fill="none"
-                    stroke="#527553"
-                    strokeLinecap="round"
-                    strokeWidth="4"
-                  />
-                  {leaves}
-                </g>
-              );
-            })}
-          </svg>
+        <div className="relative z-10 -mt-10 flex max-w-[116px] flex-wrap items-center justify-center gap-1.5">
           {bloomDots.length > 0 ? (
-            bloomDots.map((dot, index) => {
-              const position = BOUQUET_BLOOM_POSITIONS[index];
-              return (
-                <FlowerBloomIcon
-                  key={dot.key}
-                  name={dot.name}
-                  colorHex={dot.colorHex}
-                  accentHex={dot.accentHex}
-                  image={dot.image}
-                  position={position}
-                  compact
-                />
-              );
-            })
+            bloomDots.map((dot) => (
+              <span
+                key={dot.key}
+                title={dot.name}
+                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-black/15 shadow-sm transition-transform duration-200 hover:scale-110"
+                style={{ backgroundColor: dot.colorHex }}
+              >
+                <span className="h-2 w-2 rounded-full bg-white/60" />
+              </span>
+            ))
           ) : (
             <span className="rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-avelora-charcoal/60 shadow-sm">
               Pilih bunga dulu
@@ -200,9 +100,9 @@ function BouquetVisualPreview({ selectedStems, paper }) {
 
         {/* Front cone wrap */}
         <div
-          className="absolute bottom-6 z-20 flex h-20 w-32 items-end justify-center rounded-b-3xl border shadow-md transition-colors duration-300"
+          className="absolute bottom-2 z-20 flex h-24 w-24 items-end justify-center rounded-b-3xl border shadow-md transition-colors duration-300"
           style={{
-            backgroundColor: `${paper.colorHex}D9`,
+            backgroundColor: paper.colorHex,
             borderColor: paper.borderHex,
             clipPath: 'polygon(0% 0%, 100% 0%, 72% 100%, 28% 100%)',
           }}
@@ -211,10 +111,10 @@ function BouquetVisualPreview({ selectedStems, paper }) {
         </div>
 
         {/* Satin ribbon bow */}
-        <div className="absolute bottom-4 z-30 flex items-center">
-          <span className="h-4 w-6 -rotate-[28deg] rounded-full border border-white/50 bg-avelora-rose shadow-sm" />
-          <span className="-ml-2 h-4 w-6 rotate-[28deg] rounded-full border border-white/50 bg-avelora-rose shadow-sm" />
-          <span className="-ml-2 h-3 w-3 rounded-full bg-avelora-charcoal shadow-sm" />
+        <div className="absolute bottom-7 z-30 flex items-center gap-0.5">
+          <span className="h-2.5 w-3.5 rounded-full bg-avelora-rose shadow-sm" />
+          <span className="h-2.5 w-2.5 rounded-full bg-avelora-charcoal" />
+          <span className="h-2.5 w-3.5 rounded-full bg-avelora-rose shadow-sm" />
         </div>
       </div>
 
@@ -428,12 +328,7 @@ export default function BouquetBuilder({ onAddToCart, onGoToKasir }) {
                     }`}
                   >
                     <div className="flex items-start gap-3 text-left">
-                      <FlowerBloomIcon
-                        colorHex={flower.colorHex}
-                        accentHex={flower.accentHex}
-                        image={FLOWER_IMAGE_BY_ID[flower.id]}
-                        name={flower.name}
-                      />
+                      <FlowerBloomIcon colorHex={flower.colorHex} accentHex={flower.accentHex} />
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
                           <h4 className="text-sm font-bold text-avelora-charcoal">{flower.name}</h4>

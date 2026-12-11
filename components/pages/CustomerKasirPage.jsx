@@ -17,13 +17,27 @@ import {
   Store,
   Trash2,
 } from 'lucide-react';
-import { createSharedCustomerOrder } from '../../lib/aveloraStore';
+import { createSharedCustomerOrder, markOrderPaidAndProcessing } from '../../lib/aveloraStore';
+import { onBouquetImageError, resolveBouquetImage } from '../../lib/bouquetImages';
 import {
   DELIVERY_ZONES,
   GOJEK_DELIVERY_OPTIONS,
   OPEN_ORDER_SLOTS,
   STUDIO_INFO,
 } from '../../lib/data/floristData';
+
+const LOCAL_COURIERS = [
+  { id: 'lokal-sameday', name: 'Kurir Lokal / Same-Day', eta: 'Estimasi 2–4 jam', baseFee: 5000, perKm: 1000 },
+  { id: 'gosend-instant', name: 'GoSend / Grab Instant (Motor)', eta: 'Estimasi 30–60 menit', baseFee: 8000, perKm: 2000 },
+  { id: 'gocar-jumbo', name: 'GoCar / GrabCar (Mobil - Buket Jumbo)', eta: 'Aman & ber-AC', baseFee: 18000, perKm: 3000 },
+];
+
+const EXPEDITION_COURIERS = [
+  { id: 'jnt-express', name: 'J&T Express', eta: '2–3 hari', fee: 12000 },
+  { id: 'jne-reg', name: 'JNE Reguler', eta: '2–3 hari', fee: 14000 },
+  { id: 'sicepat-best', name: 'SiCepat BEST', eta: 'Besok sampai', fee: 18000 },
+  { id: 'paxel-nextday', name: 'Paxel Next-Day', eta: 'Next-Day', fee: 20000 },
+];
 import {
   buildWhatsAppOrderUrl,
   calculateGojekFee,
@@ -110,8 +124,12 @@ export default function CustomerKasirPage({
   const [customerName, setCustomerName] = useState(currentUser?.name || '');
   const [customerPhone, setCustomerPhone] = useState(currentUser?.whatsapp || '');
   const [customDate, setCustomDate] = useState('');
-  const [deliveryType, setDeliveryType] = useState('gojek'); // 'gojek' | 'pickup'
-  const [gojekServiceId, setGojekServiceId] = useState(GOJEK_DELIVERY_OPTIONS[0].id);
+  const [greetingCardNote, setGreetingCardNote] = useState('');
+  const [deliveryType, setDeliveryType] = useState('gojek'); // 'gojek' | 'expedition' | 'pickup'
+  const [gojekServiceId, setGojekServiceId] = useState(LOCAL_COURIERS[0].id);
+  const [expeditionId, setExpeditionId] = useState(EXPEDITION_COURIERS[0].id);
+  const [distanceKm, setDistanceKm] = useState(3);
+  const [destinationCity, setDestinationCity] = useState('Bandung, Jawa Barat');
   const [zoneId, setZoneId] = useState(DELIVERY_ZONES[0].id);
   const [address, setAddress] = useState('');
   const [pinNote, setPinNote] = useState('');
@@ -134,12 +152,18 @@ export default function CustomerKasirPage({
   const selectedZone =
     DELIVERY_ZONES.find((z) => z.id === zoneId) || DELIVERY_ZONES[0];
   const selectedService =
-    GOJEK_DELIVERY_OPTIONS.find((s) => s.id === gojekServiceId) || GOJEK_DELIVERY_OPTIONS[0];
+    LOCAL_COURIERS.find((s) => s.id === gojekServiceId) || LOCAL_COURIERS[0];
+  const selectedExpedition =
+    EXPEDITION_COURIERS.find((s) => s.id === expeditionId) || EXPEDITION_COURIERS[0];
 
   const shippingFee =
-    deliveryType === 'gojek' && items.length > 0
-      ? calculateGojekFee(selectedService, selectedZone.distanceKm)
-      : 0;
+    items.length === 0
+      ? 0
+      : deliveryType === 'gojek'
+        ? selectedService.baseFee + Math.max(0, Number(distanceKm || 0) - 2) * selectedService.perKm
+        : deliveryType === 'expedition'
+          ? selectedExpedition.fee
+          : 0;
   const grandTotal = subtotal + shippingFee;
 
   const formatTimer = (sec) => {
@@ -153,7 +177,11 @@ export default function CustomerKasirPage({
     if (items.length === 0) return;
 
     const deliveryLabel =
-      deliveryType === 'gojek' ? selectedService.name : 'Ambil di Studio';
+      deliveryType === 'gojek'
+        ? selectedService.name
+        : deliveryType === 'expedition'
+          ? `${selectedExpedition.name} (${destinationCity})`
+          : 'Ambil di Studio';
     const paymentMethodLabel =
       paymentMethod === 'qris' ? 'QRIS' : 'Transfer BCA';
 
@@ -216,6 +244,10 @@ export default function CustomerKasirPage({
 
   if (confirmedOrder) {
     const waUrl = buildWhatsAppOrderUrl(confirmedOrder);
+    const origin = typeof window !== 'undefined' ? window.location.origin : '';
+    const paymentSuccessHash = `#/payment-success?order=${encodeURIComponent(confirmedOrder.orderCode)}&total=${confirmedOrder.grandTotal}`;
+    const paymentSuccessUrl = `${origin}/${paymentSuccessHash}`;
+    const qrImageUrl = `https://api.qrserver.com/v1/create-qr-code/?size=200x200&data=${encodeURIComponent(paymentSuccessUrl)}`;
     return (
       <section className="mx-auto max-w-3xl px-4 py-10 sm:px-6 lg:px-8">
         <div className="rounded-3xl border border-avelora-charcoal/10 bg-white p-6 text-left shadow-xl sm:p-8">
@@ -248,9 +280,11 @@ export default function CustomerKasirPage({
                     <QrCode className="h-3.5 w-3.5" />
                     QRIS • {STUDIO_INFO.qris.merchantName}
                   </span>
-                  <div className="my-4">
-                    <QrisMatrixSvg
-                      seedText={`${confirmedOrder.orderCode}-${confirmedOrder.grandTotal}`}
+                  <div className="my-4 flex flex-col items-center">
+                    <img
+                      src={qrImageUrl}
+                      alt={`QRIS Pembayaran ${confirmedOrder.orderCode}`}
+                      className="h-44 w-44 rounded-xl bg-white p-2 shadow-inner"
                     />
                   </div>
                   <p className="text-xs font-semibold text-avelora-charcoal">
@@ -260,6 +294,16 @@ export default function CustomerKasirPage({
                   <p className="mt-1 text-[11px] text-avelora-charcoal/60">
                     NMID: {STUDIO_INFO.qris.nmid} • {STUDIO_INFO.qris.city}
                   </p>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      markOrderPaidAndProcessing(confirmedOrder.orderCode);
+                      window.location.hash = paymentSuccessHash;
+                    }}
+                    className="mt-3 rounded-full border border-[#1E3A8A]/30 bg-white px-4 py-2 text-[11px] font-bold text-[#1E3A8A] transition hover:bg-[#1E3A8A] hover:text-white"
+                  >
+                    Simulasi Pembayaran Berhasil (Demo)
+                  </button>
                 </>
               ) : (
                 <div className="space-y-3 text-left">
@@ -403,13 +447,23 @@ export default function CustomerKasirPage({
                     className="rounded-2xl border border-avelora-charcoal/10 bg-avelora-cream/40 p-4"
                   >
                     <div className="flex items-start justify-between gap-3">
-                      <div>
-                        <h3 className="text-sm font-bold text-avelora-charcoal">{item.title}</h3>
-                        {item.paper && (
-                          <p className="mt-0.5 text-xs text-avelora-charcoal/70">
-                            Kertas Korean Wrap: <strong>{item.paper.name}</strong>
-                          </p>
-                        )}
+                      <div className="flex items-start gap-3">
+                        <img
+                          src={resolveBouquetImage(item)}
+                          alt={item.title || item.name}
+                          onError={onBouquetImageError}
+                          className="h-14 w-14 shrink-0 rounded-xl object-cover"
+                        />
+                        <div>
+                          <h3 className="text-sm font-bold text-avelora-charcoal">
+                            {item.title || item.name}
+                          </h3>
+                          {item.paper && (
+                            <p className="mt-0.5 text-xs text-avelora-charcoal/70">
+                              Kertas Korean Wrap: <strong>{item.paper.name}</strong>
+                            </p>
+                          )}
+                        </div>
                       </div>
                       <button
                         type="button"
@@ -495,56 +549,90 @@ export default function CustomerKasirPage({
               </a>
             </div>
 
-            <div className="mt-4 grid grid-cols-2 gap-3">
+            <div className="mt-4 grid grid-cols-3 gap-2.5">
               <button
                 type="button"
                 onClick={() => setDeliveryType('gojek')}
-                className={`flex items-center justify-center gap-2 rounded-2xl border py-3 text-xs font-bold transition ${
+                className={`flex flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-3 text-center text-xs font-bold transition sm:flex-row sm:gap-2 ${
                   deliveryType === 'gojek'
                     ? 'border-avelora-sage bg-avelora-sage text-white shadow-sm'
                     : 'border-avelora-charcoal/15 bg-avelora-cream/50 text-avelora-charcoal'
                 }`}
               >
-                <Bike className="h-4 w-4" />
-                Kirim GoSend / GoCar
+                <Bike className="h-4 w-4 shrink-0" />
+                <span>Dalam Kota (Instan)</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => setDeliveryType('expedition')}
+                className={`flex flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-3 text-center text-xs font-bold transition sm:flex-row sm:gap-2 ${
+                  deliveryType === 'expedition'
+                    ? 'border-avelora-sage bg-avelora-sage text-white shadow-sm'
+                    : 'border-avelora-charcoal/15 bg-avelora-cream/50 text-avelora-charcoal'
+                }`}
+              >
+                <Navigation className="h-4 w-4 shrink-0" />
+                <span>Luar Kota (Ekspedisi)</span>
               </button>
               <button
                 type="button"
                 onClick={() => setDeliveryType('pickup')}
-                className={`flex items-center justify-center gap-2 rounded-2xl border py-3 text-xs font-bold transition ${
+                className={`flex flex-col items-center justify-center gap-1 rounded-2xl border px-2 py-3 text-center text-xs font-bold transition sm:flex-row sm:gap-2 ${
                   deliveryType === 'pickup'
                     ? 'border-avelora-sage bg-avelora-sage text-white shadow-sm'
                     : 'border-avelora-charcoal/15 bg-avelora-cream/50 text-avelora-charcoal'
                 }`}
               >
-                <Store className="h-4 w-4" />
-                Ambil di Studio (Gratis)
+                <Store className="h-4 w-4 shrink-0" />
+                <span>Ambil di Studio (Gratis)</span>
               </button>
             </div>
 
             {deliveryType === 'gojek' && (
               <div className="mt-4 space-y-3 text-xs">
-                <div>
-                  <label className="mb-1.5 block font-semibold text-avelora-charcoal/75">
-                    Pilih Area Tujuan (Estimasi Jarak dari Kemang):
-                  </label>
-                  <select
-                    value={zoneId}
-                    onChange={(e) => setZoneId(e.target.value)}
-                    className="w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3.5 py-2.5 text-sm font-medium outline-none focus:border-avelora-sage"
+                <div className="flex flex-wrap items-end gap-2.5">
+                  <div className="flex-1">
+                    <label className="mb-1 block font-semibold text-avelora-charcoal/75">
+                      Estimasi Jarak Pengiriman (km):
+                    </label>
+                    <input
+                      type="number"
+                      min="1"
+                      max="50"
+                      value={distanceKm}
+                      onChange={(e) => setDistanceKm(Math.max(1, Number(e.target.value) || 1))}
+                      className="w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3.5 py-2 text-sm font-medium outline-none focus:border-avelora-sage"
+                    />
+                  </div>
+                  <button
+                    type="button"
+                    onClick={() => {
+                      if (typeof navigator !== 'undefined' && navigator.geolocation) {
+                        navigator.geolocation.getCurrentPosition(
+                          () => {
+                            setDistanceKm(3);
+                            if (!address) setAddress('Lokasi terdeteksi via GPS perangkat');
+                          },
+                          () => {
+                            setDistanceKm(4);
+                          }
+                        );
+                      } else {
+                        setDistanceKm(3);
+                      }
+                    }}
+                    className="inline-flex items-center gap-1.5 rounded-xl border border-avelora-sage/40 bg-avelora-sage/10 px-3.5 py-2.5 text-xs font-bold text-avelora-sage hover:bg-avelora-sage hover:text-white"
                   >
-                    {DELIVERY_ZONES.map((z) => (
-                      <option key={z.id} value={z.id}>
-                        {z.label}
-                      </option>
-                    ))}
-                  </select>
+                    <MapPin className="h-3.5 w-3.5" />
+                    Gunakan Lokasi Saat Ini
+                  </button>
                 </div>
 
                 <div className="grid gap-2.5 sm:grid-cols-3">
-                  {GOJEK_DELIVERY_OPTIONS.map((service) => {
+                  {LOCAL_COURIERS.map((service) => {
                     const active = service.id === gojekServiceId;
-                    const fee = calculateGojekFee(service, selectedZone.distanceKm);
+                    const fee =
+                      service.baseFee + Math.max(0, Number(distanceKm || 0) - 2) * service.perKm;
                     return (
                       <button
                         key={service.id}
@@ -565,6 +653,62 @@ export default function CustomerKasirPage({
                 </div>
               </div>
             )}
+
+            {deliveryType === 'expedition' && (
+              <div className="mt-4 space-y-3 text-xs">
+                <div>
+                  <label className="mb-1 block font-semibold text-avelora-charcoal/75">
+                    Provinsi / Kota Tujuan:
+                  </label>
+                  <input
+                    type="text"
+                    value={destinationCity}
+                    onChange={(e) => setDestinationCity(e.target.value)}
+                    placeholder="Contoh: Surabaya, Jawa Timur"
+                    className="w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3.5 py-2.5 text-sm font-medium outline-none focus:border-avelora-sage"
+                  />
+                </div>
+
+                <div className="grid gap-2.5 sm:grid-cols-2">
+                  {EXPEDITION_COURIERS.map((exp) => {
+                    const active = exp.id === expeditionId;
+                    return (
+                      <button
+                        key={exp.id}
+                        type="button"
+                        onClick={() => setExpeditionId(exp.id)}
+                        className={`rounded-2xl border p-3 text-left transition ${
+                          active
+                            ? 'border-avelora-sage bg-avelora-sage/10 ring-1 ring-avelora-sage'
+                            : 'border-avelora-charcoal/10 bg-avelora-cream/40 hover:border-avelora-sage/40'
+                        }`}
+                      >
+                        <div className="flex items-center justify-between">
+                          <p className="font-bold text-avelora-charcoal">{exp.name}</p>
+                          <span className="font-bold text-avelora-sage">{formatIDR(exp.fee)}</span>
+                        </div>
+                        <p className="mt-0.5 text-[11px] text-avelora-charcoal/65">{exp.eta}</p>
+                      </button>
+                    );
+                  })}
+                </div>
+
+                <div className="rounded-xl border border-amber-200 bg-amber-50 p-3 text-[11px] leading-relaxed text-amber-900">
+                  Dikemas aman dengan kardus double-wall &amp; bubble wrap. Jika pesanan berisi bunga
+                  segar, otomatis disesuaikan ke bunga Artificial Premium agar tetap awet selama
+                  pengiriman luar kota.
+                </div>
+              </div>
+            )}
+
+            {deliveryType === 'pickup' && (
+              <div className="mt-4 rounded-2xl border border-avelora-charcoal/10 bg-avelora-cream/50 p-3.5 text-xs text-avelora-charcoal/80">
+                <p className="font-bold text-avelora-charcoal">
+                  Ambil Langsung di Studio AVELORA (Gratis Rp 0)
+                </p>
+                <p className="mt-1">{STUDIO_INFO.address}</p>
+              </div>
+            )}
           </div>
         </div>
 
@@ -576,10 +720,10 @@ export default function CustomerKasirPage({
           >
             <div className="border-b border-avelora-charcoal/10 pb-3">
               <p className="text-xs font-semibold uppercase tracking-wider text-avelora-sage">
-                Kasir &amp; Pembayaran
+                Detail Pemesan &amp; Penerima
               </p>
               <h2 className="font-display text-2xl font-bold text-avelora-charcoal">
-                Detail Pemesan &amp; QRIS Instan
+                Form Pengiriman &amp; Pembayaran
               </h2>
             </div>
 
@@ -624,18 +768,26 @@ export default function CustomerKasirPage({
                 </select>
               </div>
 
-              {selectedSlotId === 'jadwal-khusus' && (
-                <div>
-                  <label className="mb-1 block font-semibold">Tanggal Acara / Pengiriman</label>
-                  <input
-                    type="date"
-                    required
-                    value={customDate}
-                    onChange={(e) => setCustomDate(e.target.value)}
-                    className="w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage"
-                  />
-                </div>
-              )}
+              <div>
+                <label className="mb-1 block font-semibold">Tanggal Pengiriman / Ambil</label>
+                <input
+                  type="date"
+                  value={customDate}
+                  onChange={(e) => setCustomDate(e.target.value)}
+                  className="w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage focus:bg-white"
+                />
+              </div>
+
+              <div>
+                <label className="mb-1 block font-semibold">Isi Kartu Ucapan (Gratis)</label>
+                <textarea
+                  rows={2}
+                  value={greetingCardNote}
+                  onChange={(e) => setGreetingCardNote(e.target.value)}
+                  placeholder="Tulis pesan manis untuk penerima (opsional)..."
+                  className="w-full rounded-xl border border-avelora-charcoal/15 bg-avelora-cream/50 px-3 py-2 text-sm outline-none focus:border-avelora-sage focus:bg-white"
+                />
+              </div>
 
               {deliveryType === 'gojek' && (
                 <>
