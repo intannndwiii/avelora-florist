@@ -299,42 +299,25 @@ __turbopack_context__.s([
 ]);
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/jsx-dev-runtime.js [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/next/dist/compiled/react/index.js [app-client] (ecmascript)");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/arrow-right.mjs [app-client] (ecmascript) <export default as ArrowRight>");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/render/components/motion/proxy.mjs [app-client] (ecmascript)");
+var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__ = __turbopack_context__.i("[project]/node_modules/framer-motion/dist/es/components/AnimatePresence/index.mjs [app-client] (ecmascript)");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$bell$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Bell$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/bell.mjs [app-client] (ecmascript) <export default as Bell>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$door$2d$open$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__DoorOpen$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/door-open.mjs [app-client] (ecmascript) <export default as DoorOpen>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$eye$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Eye$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/eye.mjs [app-client] (ecmascript) <export default as Eye>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flower$2d$2$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Flower2$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/flower-2.mjs [app-client] (ecmascript) <export default as Flower2>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/moon.mjs [app-client] (ecmascript) <export default as Moon>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/shopping-bag.mjs [app-client] (ecmascript) <export default as ShoppingBag>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/sparkles.mjs [app-client] (ecmascript) <export default as Sparkles>");
-var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/sun.mjs [app-client] (ecmascript) <export default as Sun>");
 var __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__ = __turbopack_context__.i("[project]/node_modules/lucide-react/dist/esm/icons/x.mjs [app-client] (ecmascript) <export default as X>");
 ;
 var _s = __turbopack_context__.k.signature();
 'use client';
 ;
 ;
-const MENU_ITEMS = [
-    {
-        label: 'Flower Bouquet',
-        price: '135K – 365K'
-    },
-    {
-        label: 'Money Bouquet',
-        price: '150K – 285K'
-    },
-    {
-        label: 'Snack & Choco',
-        price: '135K – 289K'
-    },
-    {
-        label: 'Doll & Beauty',
-        price: '198K – 310K'
-    },
-    {
-        label: 'Custom Buket Studio',
-        price: 'Mulai 85K'
-    }
+;
+const CANDIDATE_BG_IMAGES = [
+    '/images/studio-blue.jpg',
+    '/images/studio-blue.png',
+    '/images/studio-bg.jpg'
 ];
 const ETALASE_CATEGORIES = [
     {
@@ -380,12 +363,6 @@ const ETALASE_CATEGORIES = [
         desc: 'Hadiah kecantikan dan parfum pilihan dalam balutan buket eksklusif.'
     }
 ];
-const LORA_TIPS = [
-    'Halo! Selamat datang di Avelora. Klik etalase untuk mengintip buket segar kami.',
-    'Mau rangkai buket sesuai budget? Klik pintu Workshop di sebelah kanan ya!',
-    'Coba klik tombol "Bunyikan Bel" di Meja Kasir untuk memanggil Kak Rani.',
-    'Semua pesanan bisa dibayar lewat QRIS, Transfer Bank, atau COD.'
-];
 function playBellChime() {
     if ("TURBOPACK compile-time falsy", 0) //TURBOPACK unreachable
     ;
@@ -406,1310 +383,590 @@ function playBellChime() {
         osc.start(now);
         osc.stop(now + 0.85);
     } catch  {
-    // Ignore audio errors if blocked
+    // Abaikan jika audio diblokir browser
     }
 }
 function AveloraStudio3D({ onNavigateZone }) {
     _s();
-    const [tipIndex, setTipIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
-    const [showLoraTip, setShowLoraTip] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [isWarmLight, setIsWarmLight] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [bellToast, setBellToast] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const sceneRef = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useRef"])(null);
+    const [bgIndex, setBgIndex] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [bubble, setBubble] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
     const [isShowcaseOpen, setIsShowcaseOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
     const [isAboutOpen, setIsAboutOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
-    const [selectedCategory, setSelectedCategory] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(null);
+    const [isDoorOpen, setIsDoorOpen] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(false);
+    const [kasirTapCount, setKasirTapCount] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [floristTapCount, setFloristTapCount] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])(0);
+    const [pointer, setPointer] = (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$index$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useState"])({
+        nx: 0,
+        ny: 0
+    });
+    const showBubble = (who, text)=>{
+        setBubble({
+            who,
+            text
+        });
+        setTimeout(()=>{
+            setBubble((prev)=>prev?.text === text ? null : prev);
+        }, 3500);
+    };
+    const handlePointerMove = (e)=>{
+        const rect = sceneRef.current?.getBoundingClientRect();
+        if (!rect || rect.width === 0 || rect.height === 0) return;
+        const relX = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+        const relY = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1);
+        setPointer({
+            nx: (relX - 0.5) * 2,
+            ny: (relY - 0.5) * 2
+        });
+    };
+    const handlePointerLeave = ()=>{
+        setPointer({
+            nx: 0,
+            ny: 0
+        });
+    };
     const handleRingBell = ()=>{
         playBellChime();
-        setBellToast(true);
-        setTimeout(()=>setBellToast(false), 3000);
+        setKasirTapCount((c)=>c + 1);
+        showBubble('kasir', 'Ting! Kak Rani siap di meja kasir. Mau pesan buket apa?');
+    };
+    const handleTapKasir = ()=>{
+        playBellChime();
+        setKasirTapCount((c)=>c + 1);
+        const replies = [
+            'Halo! Selamat datang di Avelora. Klik Kasir kalau mau langsung checkout!',
+            'Buket segar & money bouquet ready hari ini. Yuk intip etalase dulu!',
+            'Ciee kepencet lagi! Mau sekalian bunyikan bel kasir?'
+        ];
+        showBubble('kasir', replies[kasirTapCount % replies.length]);
+    };
+    const handleTapFlorist = ()=>{
+        setFloristTapCount((c)=>c + 1);
+        const replies = [
+            'Hai! Yuk rangkai buket custom mulai 85K di Custom Bouquet Studio!',
+            'Bisa request warna wrap biru, bunga segar, snack, sampai boneka lho!',
+            'Klik pintu studio di belakangku kalau mau langsung masuk ke ruang rangkai!'
+        ];
+        showBubble('florist', replies[floristTapCount % replies.length]);
     };
     const goCatalog = ()=>onNavigateZone?.('catalog');
-    const goBuilder = ()=>onNavigateZone?.('builder');
     const goKasir = ()=>onNavigateZone?.('kasir-checkout');
+    const handleOpenDoorAndEnter = ()=>{
+        if (isDoorOpen) return;
+        setIsDoorOpen(true);
+        showBubble('florist', 'Pintu studio terbuka... masuk ke Custom Bouquet Studio!');
+        setTimeout(()=>{
+            onNavigateZone?.('builder');
+        }, 750);
+    };
+    const currentBgSrc = CANDIDATE_BG_IMAGES[bgIndex];
     return /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("section", {
-        className: `relative flex min-h-screen flex-col justify-between overflow-x-hidden transition-colors duration-500 lg:h-screen lg:overflow-hidden ${isWarmLight ? 'bg-[#EFE2DC]' : 'bg-[#F6ECE8]'}`,
+        className: "relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#13264A] pt-14",
         children: [
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "relative mx-auto flex w-full max-w-7xl flex-1 flex-col justify-between px-4 pt-14 sm:px-6 lg:min-h-0",
+                ref: sceneRef,
+                onPointerMove: handlePointerMove,
+                onPointerLeave: handlePointerLeave,
                 style: {
-                    backgroundImage: 'repeating-linear-gradient(90deg, #F6ECE8 0px, #F6ECE8 48px, #EFE2DC 48px, #EFE2DC 96px)'
+                    perspective: '1400px'
                 },
+                className: "relative aspect-video w-full max-w-[1440px] overflow-hidden rounded-2xl border border-[#7FB3FF]/40 bg-[#1B3664] shadow-2xl",
                 children: [
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "pointer-events-none absolute left-[20%] top-8 h-48 w-48 rounded-full bg-[#FDE68A]/35 blur-3xl"
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                        src: currentBgSrc,
+                        alt: "AVELORA Florist & Gift Studio",
+                        onError: ()=>setBgIndex((prev)=>prev + 1 < CANDIDATE_BG_IMAGES.length ? prev + 1 : prev),
+                        className: "h-full w-full select-none object-cover"
                     }, void 0, false, {
                         fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                        lineNumber: 134,
+                        lineNumber: 166,
                         columnNumber: 9
                     }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "pointer-events-none absolute right-[20%] top-8 h-48 w-48 rounded-full bg-[#FDE68A]/35 blur-3xl"
-                    }, void 0, false, {
-                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                        lineNumber: 135,
-                        columnNumber: 9
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "pointer-events-none relative mb-1 h-7 shrink-0 overflow-hidden",
-                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                            viewBox: "0 0 1200 60",
-                            className: "h-full w-full",
-                            preserveAspectRatio: "none",
-                            "aria-hidden": "true",
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                    d: "M0,10 Q150,30 300,12 T600,15 T900,12 T1200,16",
-                                    fill: "none",
-                                    stroke: "#7A9A7E",
-                                    strokeWidth: "2"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 145,
-                                    columnNumber: 13
-                                }, this),
-                                [
-                                    60,
-                                    140,
-                                    220,
-                                    310,
-                                    410,
-                                    500,
-                                    610,
-                                    710,
-                                    810,
-                                    910,
-                                    1020,
-                                    1120
-                                ].map((x, idx)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("g", {
-                                        transform: `translate(${x}, ${idx % 2 === 0 ? 15 : 19})`,
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                                                cx: "-6",
-                                                cy: "4",
-                                                rx: "5.5",
-                                                ry: "3",
-                                                transform: "rotate(-30 -6 4)",
-                                                fill: "#96B59A"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 153,
-                                                columnNumber: 17
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                                                cx: "6",
-                                                cy: "5",
-                                                rx: "5.5",
-                                                ry: "3",
-                                                transform: "rotate(25 6 5)",
-                                                fill: "#7A9A7E"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 154,
-                                                columnNumber: 17
-                                            }, this),
-                                            idx % 3 === 0 && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                                cx: "0",
-                                                cy: "9",
-                                                r: "2.5",
-                                                fill: "#E8A598"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 155,
-                                                columnNumber: 35
-                                            }, this)
-                                        ]
-                                    }, x, true, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 152,
-                                        columnNumber: 15
-                                    }, this)),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
-                                    x1: "250",
-                                    y1: "0",
-                                    x2: "250",
-                                    y2: "28",
-                                    stroke: "#C8A98E",
-                                    strokeWidth: "2"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 158,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                    d: "M234,28 Q250,14 266,28 Z",
-                                    fill: "#C8A98E"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 159,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                    cx: "250",
-                                    cy: "31",
-                                    r: "3.5",
-                                    fill: "#FEF08A"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 160,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
-                                    x1: "950",
-                                    y1: "0",
-                                    x2: "950",
-                                    y2: "28",
-                                    stroke: "#C8A98E",
-                                    strokeWidth: "2"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 161,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                    d: "M934,28 Q950,14 966,28 Z",
-                                    fill: "#C8A98E"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 162,
-                                    columnNumber: 13
-                                }, this),
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                    cx: "950",
-                                    cy: "31",
-                                    r: "3.5",
-                                    fill: "#FEF08A"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 163,
-                                    columnNumber: 13
-                                }, this)
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
+                        animate: {
+                            x: [
+                                0,
+                                5,
+                                0,
+                                -5,
+                                0
+                            ],
+                            y: [
+                                0,
+                                -4,
+                                0,
+                                -2,
+                                0
+                            ],
+                            rotate: [
+                                -1.5,
+                                2,
+                                -1.5
                             ]
-                        }, void 0, true, {
+                        },
+                        transition: {
+                            repeat: Infinity,
+                            duration: 3.4,
+                            ease: 'easeInOut'
+                        },
+                        style: {
+                            clipPath: 'inset(55% 78% 24% 11% round 24px)',
+                            translateX: pointer.nx * 7,
+                            translateY: pointer.ny * 4,
+                            transformOrigin: '17% 72%'
+                        },
+                        className: "pointer-events-none absolute inset-0 will-change-transform",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].img, {
+                            src: currentBgSrc,
+                            alt: "",
+                            animate: kasirTapCount > 0 ? {
+                                y: [
+                                    -8,
+                                    0,
+                                    -4,
+                                    0
+                                ],
+                                scale: [
+                                    1,
+                                    1.05,
+                                    1
+                                ]
+                            } : {
+                                y: 0,
+                                scale: 1
+                            },
+                            transition: {
+                                duration: 0.45
+                            },
+                            className: "h-full w-full select-none object-cover"
+                        }, `kasir-${kasirTapCount}`, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 139,
+                            lineNumber: 195,
                             columnNumber: 11
                         }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                        lineNumber: 138,
+                        lineNumber: 176,
                         columnNumber: 9
                     }, this),
-                    bellToast && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "fixed left-1/2 top-20 z-50 -translate-x-1/2 rounded-full bg-white/95 px-5 py-2 text-xs font-semibold text-[#5A3D40] shadow-md",
-                        children: "🔔 Ting! Kak Rani siap membantu di Meja Kasir."
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
+                        animate: {
+                            x: [
+                                0,
+                                -6,
+                                0,
+                                6,
+                                0
+                            ],
+                            y: [
+                                0,
+                                -5,
+                                0,
+                                -3,
+                                0
+                            ],
+                            rotate: [
+                                1.5,
+                                -2,
+                                1.5
+                            ]
+                        },
+                        transition: {
+                            repeat: Infinity,
+                            duration: 3.1,
+                            ease: 'easeInOut'
+                        },
+                        style: {
+                            clipPath: 'inset(66% 14% 7% 71% round 24px)',
+                            translateX: pointer.nx * 8,
+                            translateY: pointer.ny * 5,
+                            transformOrigin: '78% 88%'
+                        },
+                        className: "pointer-events-none absolute inset-0 will-change-transform",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].img, {
+                            src: currentBgSrc,
+                            alt: "",
+                            animate: floristTapCount > 0 ? {
+                                y: [
+                                    -10,
+                                    0,
+                                    -5,
+                                    0
+                                ],
+                                scale: [
+                                    1,
+                                    1.06,
+                                    1
+                                ]
+                            } : {
+                                y: 0,
+                                scale: 1
+                            },
+                            transition: {
+                                duration: 0.45
+                            },
+                            className: "h-full w-full select-none object-cover"
+                        }, `florist-${floristTapCount}`, false, {
+                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                            lineNumber: 225,
+                            columnNumber: 11
+                        }, this)
                     }, void 0, false, {
                         fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                        lineNumber: 169,
-                        columnNumber: 11
-                    }, this),
-                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "grid flex-1 grid-cols-1 items-stretch gap-4 lg:min-h-0 lg:grid-cols-12",
-                        children: [
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-col justify-between lg:col-span-3",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mx-auto w-full max-w-[260px]",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "mx-auto flex w-28 justify-between px-3",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "h-2 w-0.5 bg-[#C8A98E]"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 181,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "h-2 w-0.5 bg-[#C8A98E]"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 182,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 180,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "rounded-2xl bg-[#6E474B] p-3 text-[#FAF6F0] shadow-md shadow-[#5A3D40]/15 ring-1 ring-[#C8A98E]/40",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "border-b border-[#C8A98E]/30 pb-1.5 text-center",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                className: "font-serif text-sm font-bold tracking-[0.22em] text-[#F5E6D3]",
-                                                                children: "PAPAN MENU"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 186,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                className: "text-[10px] text-[#E6D5CC]",
-                                                                children: "Avelora Florist · Pesan di sini"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 189,
-                                                                columnNumber: 19
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 185,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ul", {
-                                                        className: "mt-2 space-y-1 text-[11px]",
-                                                        children: MENU_ITEMS.map((item)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("li", {
-                                                                className: "flex items-center justify-between gap-2 border-b border-white/10 pb-1 last:border-none",
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "font-medium text-[#FAF6F0]",
-                                                                        children: item.label
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 200,
-                                                                        columnNumber: 23
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "font-semibold text-[#F5E6D3]",
-                                                                        children: item.price
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 201,
-                                                                        columnNumber: 23
-                                                                    }, this)
-                                                                ]
-                                                            }, item.label, true, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 196,
-                                                                columnNumber: 21
-                                                            }, this))
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 194,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                        type: "button",
-                                                        onClick: goCatalog,
-                                                        className: "mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#C87D7B] px-3 py-1.5 text-[11px] font-bold text-white shadow-xs transition hover:bg-[#B56A68]",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                children: "Lihat Katalog & Pesan"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 211,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$arrow$2d$right$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ArrowRight$3e$__["ArrowRight"], {
-                                                                className: "h-3.5 w-3.5"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 212,
-                                                                columnNumber: 19
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 206,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 184,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 179,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mx-auto mt-2 flex w-full max-w-[260px] flex-col items-center",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex w-full items-end justify-between px-2",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                                        viewBox: "0 0 90 85",
-                                                        className: "h-16 w-16 shrink-0",
-                                                        "aria-hidden": "true",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                                                d: "M22,52 Q22,16 45,16 Q68,16 68,52 L72,82 L18,82 Z",
-                                                                fill: "#F2D7D5"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 221,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                                                cx: "45",
-                                                                cy: "40",
-                                                                r: "13.5",
-                                                                fill: "#FDE6D8"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 222,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                                                cx: "40",
-                                                                cy: "39",
-                                                                r: "1.4",
-                                                                fill: "#5A3D40"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 223,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                                                cx: "50",
-                                                                cy: "39",
-                                                                r: "1.4",
-                                                                fill: "#5A3D40"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 224,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                                                d: "M41,45 Q45,48.5 49,45",
-                                                                fill: "none",
-                                                                stroke: "#C87D7B",
-                                                                strokeWidth: "1.5",
-                                                                strokeLinecap: "round"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 225,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                                                d: "M28,58 L62,58 L65,85 L25,85 Z",
-                                                                fill: "#6E474B"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 226,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                                                                x: "35",
-                                                                y: "66",
-                                                                width: "20",
-                                                                height: "8",
-                                                                rx: "2",
-                                                                fill: "#FAF6F0"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 227,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("text", {
-                                                                x: "45",
-                                                                y: "72",
-                                                                textAnchor: "middle",
-                                                                fontSize: "5.5",
-                                                                fontWeight: "bold",
-                                                                fill: "#5A3D40",
-                                                                children: "RANI"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 228,
-                                                                columnNumber: 19
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 220,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "mb-1 flex items-end gap-1.5",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "rounded-md bg-white/90 px-2 py-0.5 text-center shadow-xs",
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                        className: "mx-auto mb-0.5 h-3 w-3 rounded-xs bg-[#6E474B]/20"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 235,
-                                                                        columnNumber: 21
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        className: "block text-[7px] font-bold text-[#5A3D40]",
-                                                                        children: "QRIS"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 236,
-                                                                        columnNumber: 21
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 234,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                                type: "button",
-                                                                onClick: ()=>setIsWarmLight((v)=>!v),
-                                                                className: "flex flex-col items-center rounded-md bg-white/90 px-2 py-1 text-[8px] font-semibold text-[#5A3D40] shadow-xs transition hover:bg-white",
-                                                                children: [
-                                                                    isWarmLight ? /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$moon$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Moon$3e$__["Moon"], {
-                                                                        className: "mb-0.5 h-3 w-3 text-[#C8A98E]"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 244,
-                                                                        columnNumber: 23
-                                                                    }, this) : /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sun$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sun$3e$__["Sun"], {
-                                                                        className: "mb-0.5 h-3 w-3 text-[#C8A98E]"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 246,
-                                                                        columnNumber: 23
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        children: isWarmLight ? 'Malam' : 'Pagi Cerah'
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 248,
-                                                                        columnNumber: 21
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 238,
-                                                                columnNumber: 19
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 233,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 219,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "h-2 w-full rounded-t-md bg-[#FAF6F0] shadow-xs"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 254,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "w-full bg-[#6E474B] px-3.5 py-2.5 text-center text-[#FAF6F0] shadow-md shadow-[#5A3D40]/15",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "font-serif text-xs font-bold tracking-[0.22em] text-[#F5E6D3]",
-                                                        children: "MEJA KASIR"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 258,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "text-[10px] text-[#E6D5CC]",
-                                                        children: "QRIS · Transfer · COD"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 261,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "mt-2 flex flex-col gap-1.5",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                                type: "button",
-                                                                onClick: goKasir,
-                                                                className: "flex w-full items-center justify-center gap-1.5 rounded-xl bg-[#C87D7B] px-3 py-1.5 text-[11px] font-bold text-white transition hover:bg-[#B56A68]",
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__["ShoppingBag"], {
-                                                                        className: "h-3.5 w-3.5"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 269,
-                                                                        columnNumber: 21
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        children: "Kasir & Checkout"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 270,
-                                                                        columnNumber: 21
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 264,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                                type: "button",
-                                                                onClick: handleRingBell,
-                                                                className: "inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 py-1 text-[10px] font-medium text-[#FAF6F0] transition hover:bg-white/20",
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$bell$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Bell$3e$__["Bell"], {
-                                                                        className: "h-3 w-3 text-[#F5E6D3]"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 278,
-                                                                        columnNumber: 21
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        children: "Bunyikan Bel"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 279,
-                                                                        columnNumber: 21
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 273,
-                                                                columnNumber: 19
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 263,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 257,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 218,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                lineNumber: 177,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-col items-center justify-between lg:col-span-6",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "flex w-full items-center justify-center gap-3 pt-1",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "hidden h-14 w-11 flex-col items-center justify-center rounded-t-full bg-white/80 p-1 shadow-xs sm:flex",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flower$2d$2$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Flower2$3e$__["Flower2"], {
-                                                        className: "h-4 w-4 text-[#C87D7B]"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 291,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "mt-1 h-2.5 w-0.5 bg-[#7A9A7E]"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 292,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 290,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "rounded-2xl bg-[#FFFDF9]/95 px-7 py-2 text-center shadow-md shadow-[#5A3D40]/10 ring-1 ring-[#C8A98E]/40",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h1", {
-                                                        className: "font-serif text-lg font-bold tracking-[0.28em] text-[#5A3D40] sm:text-xl",
-                                                        children: "AVELORA"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 296,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                        className: "text-[9px] font-semibold tracking-[0.24em] text-[#8C7A6B]",
-                                                        children: "FLORIST & GIFT STUDIO"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 299,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                        type: "button",
-                                                        onClick: ()=>setIsAboutOpen(true),
-                                                        className: "mt-1 rounded-full bg-[#F6ECE8] px-3 py-0.5 text-[10px] font-semibold text-[#5A3D40] transition hover:bg-[#EFE2DC]",
-                                                        children: "Tentang Avelora"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 302,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 295,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "hidden h-14 w-11 flex-col items-center justify-center rounded-t-full bg-white/80 p-1 shadow-xs sm:flex",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
-                                                        className: "h-4 w-4 text-[#C8A98E]"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 312,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "mt-1 h-2.5 w-0.5 bg-[#7A9A7E]"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 313,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 311,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 289,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mt-2 flex w-full flex-col overflow-hidden rounded-t-[44px] bg-white/55 shadow-lg shadow-[#5A3D40]/10 ring-1 ring-[#C8A98E]/40 backdrop-blur-md",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex items-center justify-between bg-white/50 px-5 py-1.5",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "text-[11px] font-semibold text-[#5A3D40]",
-                                                        children: "Etalase Segar · 6 Kategori"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 321,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                        type: "button",
-                                                        onClick: ()=>{
-                                                            setSelectedCategory(null);
-                                                            setIsShowcaseOpen(true);
-                                                        },
-                                                        className: "inline-flex items-center gap-1.5 rounded-full bg-white/90 px-2.5 py-0.5 text-[10px] font-semibold text-[#5A3D40] shadow-xs transition hover:bg-white",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$eye$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Eye$3e$__["Eye"], {
-                                                                className: "h-3 w-3 text-[#C87D7B]"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 332,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                children: "Intip Etalase Dekat"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 333,
-                                                                columnNumber: 19
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 324,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 320,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "grid grid-cols-2 gap-x-5 gap-y-2.5 px-5 py-3 sm:grid-cols-3",
-                                                children: ETALASE_CATEGORIES.map((cat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                        type: "button",
-                                                        onClick: ()=>{
-                                                            setSelectedCategory(cat);
-                                                            setIsShowcaseOpen(true);
-                                                        },
-                                                        className: "group flex flex-col items-center text-center focus:outline-none",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "relative h-20 w-full overflow-hidden rounded-t-full bg-white/70 p-1 shadow-xs transition group-hover:-translate-y-0.5 group-hover:shadow-md xl:h-24",
-                                                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
-                                                                    src: cat.img,
-                                                                    alt: cat.name,
-                                                                    className: "h-full w-full rounded-t-full object-cover transition duration-300 group-hover:scale-105"
-                                                                }, void 0, false, {
-                                                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                    lineNumber: 350,
-                                                                    columnNumber: 23
-                                                                }, this)
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 349,
-                                                                columnNumber: 21
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                className: "mt-1 text-[11px] font-bold text-[#5A3D40] group-hover:text-[#C87D7B]",
-                                                                children: cat.name
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 356,
-                                                                columnNumber: 21
-                                                            }, this)
-                                                        ]
-                                                    }, cat.id, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 340,
-                                                        columnNumber: 19
-                                                    }, this))
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 338,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "flex items-center justify-between bg-[#6E474B] px-6 py-2 text-[#F5E6D3]",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "font-serif text-[10px] tracking-[0.25em]",
-                                                        children: "AVELORA"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 365,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                        className: "font-serif text-[10px] tracking-[0.3em]",
-                                                        children: "EST. 2022"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 366,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 364,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 318,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                lineNumber: 287,
-                                columnNumber: 11
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                className: "flex flex-col items-center justify-between lg:col-span-3",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "w-full max-w-[260px] rounded-2xl bg-[#FFFDF9]/95 px-4 py-2 text-center shadow-md shadow-[#5A3D40]/10 ring-1 ring-[#C8A98E]/40",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "font-serif text-xs font-bold tracking-[0.18em] text-[#5A3D40]",
-                                                children: "CUSTOM BOUQUET STUDIO"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 374,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                className: "mt-0.5 text-[10px] text-[#8C7A6B]",
-                                                children: "Rangkai Buket Sendiri · Mulai 85K"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 377,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 373,
-                                        columnNumber: 13
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                        className: "mt-2 flex w-full max-w-[260px] flex-1 flex-col justify-end",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "relative flex flex-1 flex-col items-center justify-between rounded-t-[110px] bg-[#6E474B] px-4 pb-4 pt-8 text-center text-[#FAF6F0] shadow-lg shadow-[#5A3D40]/15 ring-1 ring-[#C8A98E]/50",
-                                                children: [
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "w-full rounded-xl bg-[#FFFDF9]/95 px-3 py-2 text-[#5A3D40] shadow-xs",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                className: "font-serif text-[11px] font-bold tracking-[0.18em] text-[#C87D7B]",
-                                                                children: "WORKSHOP OPEN"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 386,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                                className: "text-[10px] font-medium text-[#8C7A6B]",
-                                                                children: "Buka · Rangkai Buket"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 389,
-                                                                columnNumber: 19
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 385,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "relative my-3 flex w-full items-center justify-center",
-                                                        children: [
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                                className: "absolute left-0 h-3 w-6 rounded-full bg-[#C8A98E]"
-                                                            }, void 0, false, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 396,
-                                                                columnNumber: 19
-                                                            }, this),
-                                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                                                type: "button",
-                                                                onClick: goBuilder,
-                                                                className: "inline-flex items-center justify-center gap-1.5 rounded-xl bg-[#C87D7B] px-4 py-2 text-[11px] font-bold text-white shadow-xs transition hover:bg-[#B56A68]",
-                                                                children: [
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$door$2d$open$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__DoorOpen$3e$__["DoorOpen"], {
-                                                                        className: "h-3.5 w-3.5"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 402,
-                                                                        columnNumber: 21
-                                                                    }, this),
-                                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                        children: "Masuk Studio"
-                                                                    }, void 0, false, {
-                                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                        lineNumber: 403,
-                                                                        columnNumber: 21
-                                                                    }, this)
-                                                                ]
-                                                            }, void 0, true, {
-                                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                lineNumber: 397,
-                                                                columnNumber: 19
-                                                            }, this)
-                                                        ]
-                                                    }, void 0, true, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 395,
-                                                        columnNumber: 17
-                                                    }, this),
-                                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                        className: "h-8 w-full rounded-lg bg-white/10"
-                                                    }, void 0, false, {
-                                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                        lineNumber: 407,
-                                                        columnNumber: 17
-                                                    }, this)
-                                                ]
-                                            }, void 0, true, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 384,
-                                                columnNumber: 15
-                                            }, this),
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                                className: "mx-auto w-full rounded-t-xs bg-[#C8A98E] py-0.5 text-center text-[8px] font-bold tracking-[0.25em] text-[#5A3D40]",
-                                                children: "SELAMAT DATANG"
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 411,
-                                                columnNumber: 15
-                                            }, this)
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 383,
-                                        columnNumber: 13
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                lineNumber: 372,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
-                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                        lineNumber: 175,
+                        lineNumber: 206,
                         columnNumber: 9
                     }, this),
                     /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                        className: "relative z-20 mt-2 flex flex-col items-center gap-1 lg:pointer-events-none lg:absolute lg:-bottom-3 lg:right-[21.5%] lg:mt-0",
-                        children: [
-                            showLoraTip && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                type: "button",
-                                onClick: ()=>setTipIndex((prev)=>(prev + 1) % LORA_TIPS.length),
-                                className: "pointer-events-auto max-w-[190px] rounded-2xl bg-white/95 p-2.5 text-left shadow-md ring-1 ring-[#C8A98E]/40 transition hover:bg-white",
-                                children: [
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                        className: "text-[10px] leading-snug text-[#5A3D40]",
-                                        children: [
-                                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                className: "font-bold text-[#C87D7B]",
-                                                children: "Lora: "
-                                            }, void 0, false, {
-                                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                lineNumber: 427,
-                                                columnNumber: 17
-                                            }, this),
-                                            LORA_TIPS[tipIndex]
-                                        ]
-                                    }, void 0, true, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 426,
-                                        columnNumber: 15
-                                    }, this),
-                                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                        className: "mt-0.5 block text-[9px] font-medium text-[#8C7A6B]",
-                                        children: "Klik untuk tips berikutnya"
-                                    }, void 0, false, {
-                                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                        lineNumber: 430,
-                                        columnNumber: 15
-                                    }, this)
-                                ]
-                            }, void 0, true, {
-                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                lineNumber: 421,
-                                columnNumber: 13
-                            }, this),
-                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
-                                type: "button",
-                                onClick: ()=>{
-                                    if (showLoraTip) setTipIndex((prev)=>(prev + 1) % LORA_TIPS.length);
-                                    setShowLoraTip((v)=>!v);
-                                },
-                                title: "Klik Lora untuk melihat tips",
-                                className: "pointer-events-auto flex flex-col items-center focus:outline-none",
-                                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("svg", {
-                                    viewBox: "0 0 80 120",
-                                    className: "h-32 w-20 shrink-0 drop-shadow-sm transition hover:scale-105",
-                                    "aria-hidden": "true",
-                                    children: [
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "40",
-                                            cy: "28",
-                                            r: "17",
-                                            fill: "#5A3D40"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 447,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "25",
-                                            cy: "34",
-                                            r: "6.5",
-                                            fill: "#5A3D40"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 448,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "55",
-                                            cy: "34",
-                                            r: "6.5",
-                                            fill: "#5A3D40"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 449,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "48",
-                                            cy: "13",
-                                            r: "4",
-                                            fill: "#C87D7B"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 451,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "40",
-                                            cy: "31",
-                                            r: "12.5",
-                                            fill: "#FDE6D8"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 453,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "35.5",
-                                            cy: "30",
-                                            r: "1.4",
-                                            fill: "#5A3D40"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 454,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "44.5",
-                                            cy: "30",
-                                            r: "1.4",
-                                            fill: "#5A3D40"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 455,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M36.5,35.5 Q40,39 43.5,35.5",
-                                            fill: "none",
-                                            stroke: "#C87D7B",
-                                            strokeWidth: "1.5",
-                                            strokeLinecap: "round"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 456,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M24,48 L56,48 L62,88 L18,88 Z",
-                                            fill: "#6E474B"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 458,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("path", {
-                                            d: "M30,52 L50,52 L52,82 L28,82 Z",
-                                            fill: "#FAF6F0"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 459,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                                            x: "33",
-                                            y: "88",
-                                            width: "4.5",
-                                            height: "22",
-                                            rx: "2",
-                                            fill: "#FDE6D8"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 461,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("rect", {
-                                            x: "42.5",
-                                            y: "88",
-                                            width: "4.5",
-                                            height: "22",
-                                            rx: "2",
-                                            fill: "#FDE6D8"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 462,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                                            cx: "35",
-                                            cy: "111",
-                                            rx: "5.5",
-                                            ry: "3",
-                                            fill: "#C87D7B"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 463,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("ellipse", {
-                                            cx: "45",
-                                            cy: "111",
-                                            rx: "5.5",
-                                            ry: "3",
-                                            fill: "#C87D7B"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 464,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("circle", {
-                                            cx: "20",
-                                            cy: "60",
-                                            r: "5",
-                                            fill: "#F9C5B5"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 466,
-                                            columnNumber: 15
-                                        }, this),
-                                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("line", {
-                                            x1: "20",
-                                            y1: "65",
-                                            x2: "20",
-                                            y2: "76",
-                                            stroke: "#7A9A7E",
-                                            strokeWidth: "2"
-                                        }, void 0, false, {
-                                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 467,
-                                            columnNumber: 15
-                                        }, this)
-                                    ]
-                                }, void 0, true, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 445,
-                                    columnNumber: 13
-                                }, this)
-                            }, void 0, false, {
-                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                lineNumber: 436,
-                                columnNumber: 11
-                            }, this)
-                        ]
-                    }, void 0, true, {
+                        style: {
+                            clipPath: 'inset(32% 8% 10% 72% round 90px 90px 0 0)',
+                            transformOrigin: '88% 60%',
+                            transform: isDoorOpen ? 'rotateY(68deg)' : 'rotateY(0deg)'
+                        },
+                        className: "pointer-events-none absolute inset-0 transition-transform duration-700 ease-out will-change-transform",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
+                            src: currentBgSrc,
+                            alt: "",
+                            className: "h-full w-full select-none object-cover"
+                        }, void 0, false, {
+                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                            lineNumber: 246,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
                         fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                        lineNumber: 419,
+                        lineNumber: 238,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$components$2f$AnimatePresence$2f$index$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["AnimatePresence"], {
+                        children: bubble && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$framer$2d$motion$2f$dist$2f$es$2f$render$2f$components$2f$motion$2f$proxy$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__["motion"].div, {
+                            initial: {
+                                opacity: 0,
+                                y: 12,
+                                scale: 0.9
+                            },
+                            animate: {
+                                opacity: 1,
+                                y: 0,
+                                scale: 1
+                            },
+                            exit: {
+                                opacity: 0,
+                                y: 8,
+                                scale: 0.92
+                            },
+                            className: `pointer-events-none absolute z-30 max-w-xs rounded-2xl border-2 border-[#E2C275] bg-[#15284B]/95 px-4 py-2.5 text-xs font-semibold text-[#FCE6A6] shadow-2xl ${bubble.who === 'kasir' ? 'bottom-[34%] left-[12%]' : 'bottom-[38%] right-[12%]'}`,
+                            children: bubble.text
+                        }, bubble.text, false, {
+                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                            lineNumber: 256,
+                            columnNumber: 13
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 254,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: handleTapKasir,
+                        "aria-label": "Pencet Karakter Kasir",
+                        className: "group absolute left-[11.5%] top-[55%] h-[21%] w-[10.5%] cursor-pointer rounded-2xl bg-transparent transition hover:bg-sky-300/15",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E2C275] bg-[#15284B]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#FCE6A6] opacity-0 shadow transition group-hover:opacity-100",
+                            children: "👋 Pencet Kak Rani"
+                        }, void 0, false, {
+                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                            lineNumber: 281,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 275,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: handleTapFlorist,
+                        "aria-label": "Pencet Karakter Florist",
+                        className: "group absolute left-[71.5%] top-[66%] h-[27%] w-[14.5%] cursor-pointer rounded-2xl bg-transparent transition hover:bg-sky-300/15",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E2C275] bg-[#15284B]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#FCE6A6] opacity-0 shadow transition group-hover:opacity-100",
+                            children: "💐 Pencet Florist"
+                        }, void 0, false, {
+                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                            lineNumber: 293,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 287,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: ()=>setIsAboutOpen(true),
+                        "aria-label": "Tentang Avelora",
+                        className: "absolute left-[45.5%] top-[21%] h-[5%] w-[9%] cursor-pointer rounded-full bg-transparent transition hover:bg-sky-300/20"
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 299,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: goCatalog,
+                        "aria-label": "Lihat Katalog dan Pesan",
+                        className: "absolute left-[11%] top-[39%] h-[6%] w-[16%] cursor-pointer rounded-full bg-transparent transition hover:bg-sky-300/20"
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 307,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: ()=>setIsShowcaseOpen(true),
+                        "aria-label": "Etalase Segar",
+                        className: "absolute left-[31%] top-[40%] h-[49%] w-[38%] cursor-pointer rounded-2xl bg-transparent transition hover:bg-sky-300/10"
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 315,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: goKasir,
+                        "aria-label": "Kasir dan Checkout",
+                        className: "absolute left-[11%] top-[81%] h-[5%] w-[16%] cursor-pointer rounded-lg bg-transparent transition hover:bg-sky-300/20"
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 323,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: handleRingBell,
+                        "aria-label": "Bunyikan Bel",
+                        className: "absolute left-[11%] top-[86.5%] h-[4.5%] w-[16%] cursor-pointer rounded-lg bg-transparent transition hover:bg-sky-300/20"
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 331,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: handleOpenDoorAndEnter,
+                        "aria-label": "Buka Pintu dan Masuk Studio",
+                        className: "group absolute left-[75%] top-[32%] h-[57%] w-[17%] cursor-pointer rounded-t-[90px] bg-transparent transition hover:bg-sky-300/10",
+                        children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                            className: "pointer-events-none absolute left-1/2 top-[56%] -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E2C275] bg-[#15284B]/95 px-3 py-1 text-[11px] font-bold text-[#FCE6A6] opacity-0 shadow transition group-hover:opacity-100",
+                            children: "Masuk Studio →"
+                        }, void 0, false, {
+                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                            lineNumber: 345,
+                            columnNumber: 11
+                        }, this)
+                    }, void 0, false, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 339,
                         columnNumber: 9
                     }, this)
                 ]
             }, void 0, true, {
                 fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                lineNumber: 126,
+                lineNumber: 158,
                 columnNumber: 7
             }, this),
             /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "h-6 w-full shrink-0 bg-[#D8C3B8]",
-                style: {
-                    backgroundImage: 'repeating-linear-gradient(90deg, rgba(110, 71, 75, 0.06) 0px, rgba(110, 71, 75, 0.06) 1px, transparent 1px, transparent 64px)'
-                }
-            }, void 0, false, {
+                className: "z-20 mt-3 flex flex-wrap items-center justify-center gap-2 px-4 pb-4",
+                children: [
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: goCatalog,
+                        className: "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/50 bg-[#2563EB] px-4 py-1.5 text-xs font-bold text-white shadow transition hover:bg-[#1D4ED8]",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flower$2d$2$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Flower2$3e$__["Flower2"], {
+                                className: "h-3.5 w-3.5"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 358,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: "Lihat Katalog"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 359,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 353,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: ()=>setIsShowcaseOpen(true),
+                        className: "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$eye$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Eye$3e$__["Eye"], {
+                                className: "h-3.5 w-3.5"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 367,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: "Intip Etalase"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 368,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 362,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: goKasir,
+                        className: "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$shopping$2d$bag$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__ShoppingBag$3e$__["ShoppingBag"], {
+                                className: "h-3.5 w-3.5"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 376,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: "Kasir & Checkout"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 377,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 371,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: handleRingBell,
+                        className: "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$bell$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Bell$3e$__["Bell"], {
+                                className: "h-3.5 w-3.5"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 385,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: "Bunyikan Bel"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 386,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 380,
+                        columnNumber: 9
+                    }, this),
+                    /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
+                        type: "button",
+                        onClick: handleOpenDoorAndEnter,
+                        className: "inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2C275] bg-[#E5C17B] px-4 py-1.5 text-xs font-bold text-[#15284B] shadow transition hover:bg-[#D8B467]",
+                        children: [
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$door$2d$open$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__DoorOpen$3e$__["DoorOpen"], {
+                                className: "h-3.5 w-3.5"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 394,
+                                columnNumber: 11
+                            }, this),
+                            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
+                                children: "Buka Pintu & Masuk Studio"
+                            }, void 0, false, {
+                                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                lineNumber: 395,
+                                columnNumber: 11
+                            }, this)
+                        ]
+                    }, void 0, true, {
+                        fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                        lineNumber: 389,
+                        columnNumber: 9
+                    }, this)
+                ]
+            }, void 0, true, {
                 fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                lineNumber: 474,
-                columnNumber: 7
-            }, this),
-            /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("footer", {
-                className: "relative z-10 bg-[#FFFDF9]/95 px-4 py-1.5 text-center text-[11px] text-[#5C5650]",
-                children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2",
-                    children: [
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            children: [
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                    className: "text-[#5A3D40]",
-                                    children: "AVELORA Florist & Gift Studio"
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 486,
-                                    columnNumber: 13
-                                }, this),
-                                " · Buka setiap hari 08.00–20.00 WIB · Same-day delivery siap 2 jam"
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 485,
-                            columnNumber: 11
-                        }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                            className: "text-[#8C7A6B]",
-                            children: [
-                                "Lampu: ",
-                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("strong", {
-                                    className: "text-[#5A3D40]",
-                                    children: isWarmLight ? 'Malam Hangat' : 'Pagi Cerah'
-                                }, void 0, false, {
-                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 489,
-                                    columnNumber: 20
-                                }, this)
-                            ]
-                        }, void 0, true, {
-                            fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 488,
-                            columnNumber: 11
-                        }, this)
-                    ]
-                }, void 0, true, {
-                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                    lineNumber: 484,
-                    columnNumber: 9
-                }, this)
-            }, void 0, false, {
-                fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                lineNumber: 483,
+                lineNumber: 352,
                 columnNumber: 7
             }, this),
             isShowcaseOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "fixed inset-0 z-50 flex items-center justify-center bg-[#5A3D40]/40 p-4 backdrop-blur-xs",
+                className: "fixed inset-0 z-50 flex items-center justify-center bg-[#0F1E3A]/70 p-4 backdrop-blur-xs",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl bg-[#FFFDF9] p-6 shadow-xl ring-1 ring-[#C8A98E]/50",
+                    className: "relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border-2 border-[#7FB3FF]/60 bg-[#F0F6FF] p-6 shadow-2xl",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                             type: "button",
                             onClick: ()=>setIsShowcaseOpen(false),
-                            className: "absolute right-4 top-4 rounded-full p-1.5 text-[#8C7A6B] hover:bg-[#F6ECE8] hover:text-[#5A3D40]",
+                            className: "absolute right-4 top-4 cursor-pointer rounded-full p-1.5 text-[#15284B]/70 hover:bg-sky-200/60 hover:text-[#15284B]",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
                                 className: "h-5 w-5"
                             }, void 0, false, {
                                 fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                lineNumber: 503,
+                                lineNumber: 408,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 498,
+                            lineNumber: 403,
                             columnNumber: 13
                         }, this),
-                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                            className: "font-serif text-xl font-bold text-[#5A3D40]",
-                            children: selectedCategory ? `Etalase ${selectedCategory.name}` : 'Etalase Segar Avelora'
-                        }, void 0, false, {
+                        /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                            className: "flex items-center gap-2",
+                            children: [
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$sparkles$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Sparkles$3e$__["Sparkles"], {
+                                    className: "h-5 w-5 text-[#2563EB]"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                    lineNumber: 412,
+                                    columnNumber: 15
+                                }, this),
+                                /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
+                                    className: "font-serif text-xl font-bold text-[#15284B]",
+                                    children: "Etalase Segar Avelora"
+                                }, void 0, false, {
+                                    fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
+                                    lineNumber: 413,
+                                    columnNumber: 15
+                                }, this)
+                            ]
+                        }, void 0, true, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 506,
+                            lineNumber: 411,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mt-1 text-xs text-[#8C7A6B]",
+                            className: "mt-1 text-xs text-slate-600",
                             children: "Pilih kategori buket untuk melihat koleksi lengkap di katalog kami."
                         }, void 0, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 509,
+                            lineNumber: 417,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
                             className: "mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2",
-                            children: (selectedCategory ? [
-                                selectedCategory
-                            ] : ETALASE_CATEGORIES).map((cat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                                    className: "flex gap-3 rounded-2xl bg-[#FAF6F0] p-3 ring-1 ring-[#C8A98E]/30",
+                            children: ETALASE_CATEGORIES.map((cat)=>/*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
+                                    className: "flex gap-3 rounded-2xl border border-sky-200 bg-white p-3 shadow-xs transition hover:border-sky-400",
                                     children: [
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("img", {
                                             src: cat.img,
@@ -1717,7 +974,7 @@ function AveloraStudio3D({ onNavigateZone }) {
                                             className: "h-20 w-20 rounded-xl object-cover"
                                         }, void 0, false, {
                                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 519,
+                                            lineNumber: 427,
                                             columnNumber: 19
                                         }, this),
                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1729,39 +986,39 @@ function AveloraStudio3D({ onNavigateZone }) {
                                                             className: "flex items-center justify-between",
                                                             children: [
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h3", {
-                                                                    className: "text-sm font-bold text-[#5A3D40]",
+                                                                    className: "text-sm font-bold text-[#15284B]",
                                                                     children: cat.name
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                    lineNumber: 527,
+                                                                    lineNumber: 435,
                                                                     columnNumber: 25
                                                                 }, this),
                                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("span", {
-                                                                    className: "text-[11px] font-semibold text-[#C87D7B]",
+                                                                    className: "text-[11px] font-semibold text-[#2563EB]",
                                                                     children: cat.price
                                                                 }, void 0, false, {
                                                                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                                    lineNumber: 528,
+                                                                    lineNumber: 436,
                                                                     columnNumber: 25
                                                                 }, this)
                                                             ]
                                                         }, void 0, true, {
                                                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                            lineNumber: 526,
+                                                            lineNumber: 434,
                                                             columnNumber: 23
                                                         }, this),
                                                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                                                            className: "mt-1 text-[11px] leading-snug text-[#5C5650]",
+                                                            className: "mt-1 text-[11px] leading-snug text-slate-600",
                                                             children: cat.desc
                                                         }, void 0, false, {
                                                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                            lineNumber: 532,
+                                                            lineNumber: 440,
                                                             columnNumber: 23
                                                         }, this)
                                                     ]
                                                 }, void 0, true, {
                                                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                    lineNumber: 525,
+                                                    lineNumber: 433,
                                                     columnNumber: 21
                                                 }, this),
                                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
@@ -1770,98 +1027,98 @@ function AveloraStudio3D({ onNavigateZone }) {
                                                         setIsShowcaseOpen(false);
                                                         goCatalog();
                                                     },
-                                                    className: "mt-2 self-start text-[11px] font-bold text-[#6E474B] underline hover:text-[#C87D7B]",
+                                                    className: "mt-2 cursor-pointer self-start text-[11px] font-bold text-[#1D4ED8] underline hover:text-[#15284B]",
                                                     children: "Lihat di Katalog →"
                                                 }, void 0, false, {
                                                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                                    lineNumber: 534,
+                                                    lineNumber: 442,
                                                     columnNumber: 21
                                                 }, this)
                                             ]
                                         }, void 0, true, {
                                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                            lineNumber: 524,
+                                            lineNumber: 432,
                                             columnNumber: 19
                                         }, this)
                                     ]
                                 }, cat.id, true, {
                                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 515,
+                                    lineNumber: 423,
                                     columnNumber: 17
                                 }, this))
                         }, void 0, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 513,
+                            lineNumber: 421,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                    lineNumber: 497,
+                    lineNumber: 402,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                lineNumber: 496,
+                lineNumber: 401,
                 columnNumber: 9
             }, this),
             isAboutOpen && /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                className: "fixed inset-0 z-50 flex items-center justify-center bg-[#5A3D40]/40 p-4 backdrop-blur-xs",
+                className: "fixed inset-0 z-50 flex items-center justify-center bg-[#0F1E3A]/70 p-4 backdrop-blur-xs",
                 children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                    className: "relative w-full max-w-md rounded-3xl bg-[#FFFDF9] p-6 text-center shadow-xl ring-1 ring-[#C8A98E]/50",
+                    className: "relative w-full max-w-md rounded-3xl border-2 border-[#7FB3FF]/60 bg-[#F0F6FF] p-6 text-center shadow-2xl",
                     children: [
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                             type: "button",
                             onClick: ()=>setIsAboutOpen(false),
-                            className: "absolute right-4 top-4 rounded-full p-1.5 text-[#8C7A6B] hover:bg-[#F6ECE8] hover:text-[#5A3D40]",
+                            className: "absolute right-4 top-4 cursor-pointer rounded-full p-1.5 text-[#15284B]/70 hover:bg-sky-200/60 hover:text-[#15284B]",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$x$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__X$3e$__["X"], {
                                 className: "h-5 w-5"
                             }, void 0, false, {
                                 fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                lineNumber: 561,
+                                lineNumber: 469,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 556,
+                            lineNumber: 464,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
-                            className: "mx-auto flex h-12 w-12 items-center justify-center rounded-full bg-[#6E474B] text-[#F5E6D3]",
+                            className: "mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#7FB3FF] bg-[#15284B] text-sky-200",
                             children: /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])(__TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$lucide$2d$react$2f$dist$2f$esm$2f$icons$2f$flower$2d$2$2e$mjs__$5b$app$2d$client$5d$__$28$ecmascript$29$__$3c$export__default__as__Flower2$3e$__["Flower2"], {
                                 className: "h-6 w-6"
                             }, void 0, false, {
                                 fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                lineNumber: 564,
+                                lineNumber: 472,
                                 columnNumber: 15
                             }, this)
                         }, void 0, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 563,
+                            lineNumber: 471,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("h2", {
-                            className: "mt-3 font-serif text-xl font-bold tracking-wider text-[#5A3D40]",
+                            className: "mt-3 font-serif text-xl font-bold tracking-wider text-[#15284B]",
                             children: "AVELORA"
                         }, void 0, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 566,
+                            lineNumber: 474,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "text-[11px] font-semibold tracking-widest text-[#8C7A6B]",
+                            className: "text-[11px] font-semibold tracking-widest text-[#2563EB]",
                             children: "FLORIST & GIFT STUDIO · EST. 2022"
                         }, void 0, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 569,
+                            lineNumber: 477,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("p", {
-                            className: "mt-4 text-xs leading-relaxed text-[#5C5650]",
+                            className: "mt-4 text-xs leading-relaxed text-slate-600",
                             children: "Avelora menghadirkan rangkaian buket bunga segar, buket uang, snack, cokelat, boneka, hingga hadiah kecantikan yang dirangkai penuh perhatian untuk setiap momen spesial Anda."
                         }, void 0, false, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 572,
+                            lineNumber: 480,
                             columnNumber: 13
                         }, this),
                         /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("div", {
@@ -1873,48 +1130,48 @@ function AveloraStudio3D({ onNavigateZone }) {
                                         setIsAboutOpen(false);
                                         goCatalog();
                                     },
-                                    className: "rounded-xl bg-[#C87D7B] px-4 py-2 text-xs font-bold text-white hover:bg-[#B56A68]",
+                                    className: "cursor-pointer rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white hover:bg-[#1D4ED8]",
                                     children: "Jelajahi Katalog"
                                 }, void 0, false, {
                                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 578,
+                                    lineNumber: 486,
                                     columnNumber: 15
                                 }, this),
                                 /*#__PURE__*/ (0, __TURBOPACK__imported__module__$5b$project$5d2f$node_modules$2f$next$2f$dist$2f$compiled$2f$react$2f$jsx$2d$dev$2d$runtime$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["jsxDEV"])("button", {
                                     type: "button",
                                     onClick: ()=>setIsAboutOpen(false),
-                                    className: "rounded-xl bg-[#F6ECE8] px-4 py-2 text-xs font-semibold text-[#5A3D40] hover:bg-[#EFE2DC]",
+                                    className: "cursor-pointer rounded-xl border border-sky-300 bg-white px-4 py-2 text-xs font-semibold text-[#15284B] hover:bg-sky-100",
                                     children: "Tutup"
                                 }, void 0, false, {
                                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                                    lineNumber: 588,
+                                    lineNumber: 496,
                                     columnNumber: 15
                                 }, this)
                             ]
                         }, void 0, true, {
                             fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                            lineNumber: 577,
+                            lineNumber: 485,
                             columnNumber: 13
                         }, this)
                     ]
                 }, void 0, true, {
                     fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                    lineNumber: 555,
+                    lineNumber: 463,
                     columnNumber: 11
                 }, this)
             }, void 0, false, {
                 fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-                lineNumber: 554,
+                lineNumber: 462,
                 columnNumber: 9
             }, this)
         ]
     }, void 0, true, {
         fileName: "[project]/components/studio3d/AveloraStudio3D.jsx",
-        lineNumber: 120,
+        lineNumber: 156,
         columnNumber: 5
     }, this);
 }
-_s(AveloraStudio3D, "dJkDOgosdO9+3Jj1vIMvh91Rjcc=");
+_s(AveloraStudio3D, "a43YkduGrTXFzAXTiDI32R9E/Dw=");
 _c = AveloraStudio3D;
 var _c;
 __turbopack_context__.k.register(_c, "AveloraStudio3D");
@@ -3575,7 +2832,7 @@ function BouquetBuilder({ onAddToCart, onGoToKasir }) {
         columnNumber: 5
     }, this);
 }
-_s1(BouquetBuilder, "XJqQ6KfnnLw49sBVTgYxI9rLNos=");
+_s1(BouquetBuilder, "BBReHAh+m/+86SNvMiKwjUIJ2C8=");
 _c2 = BouquetBuilder;
 var _c, _c1, _c2;
 __turbopack_context__.k.register(_c, "FlowerBloomIcon");

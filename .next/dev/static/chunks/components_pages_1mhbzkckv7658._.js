@@ -591,7 +591,7 @@ function AuthPage({ initialMode = 'login', onAuthSuccess, onBackStudio }) {
         columnNumber: 5
     }, this);
 }
-_s(AuthPage, "JlIL3AGvfCWjPpeT4QevkJiGdZ8=");
+_s(AuthPage, "UQK19upzkHV/W3ckGqpI6DNPC9s=");
 _c = AuthPage;
 var _c;
 __turbopack_context__.k.register(_c, "AuthPage");

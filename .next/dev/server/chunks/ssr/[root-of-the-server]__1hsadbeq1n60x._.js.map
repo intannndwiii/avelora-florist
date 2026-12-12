@@ -1,0 +1,7 @@
+{
+  "version": 3,
+  "sources": [],
+  "sections": [
+    {"offset": {"line": 3, "column": 0}, "map": {"version":3,"sources":["file:///C:/Users/User/Downloads/avelora-florist-main/avelora-florist/app/page.js"],"sourcesContent":["import HomePageClient from '@/components/HomePageClient';\r\n\r\nexport default function HomePage() {\r\n  return <HomePageClient />;\r\n}\r\n"],"names":["HomePage"],"mappings":";;;;;AAAA;;;AAEe,SAASA;IACtB,qBAAO,8OAAC,wIAAc;;;;;AACxB"}},
+    {"offset": {"line": 21, "column": 0}, "map": {"version":3,"sources":[],"names":[],"mappings":""}}]
+}

@@ -6877,7 +6877,7 @@ function AdminPromotionsPage() {
         columnNumber: 5
     }, this);
 }
-_s(AdminPromotionsPage, "rDCYoFRdcOP/h7IdSKFoatCY3p8=", false, function() {
+_s(AdminPromotionsPage, "dMWz4uiWXfnEa9N9hHoKRUo39Tk=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$admin$2f$context$2f$useAdminData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAdminData"]
     ];
@@ -9970,7 +9970,7 @@ function AdminSettingsPage({ adminUser }) {
         columnNumber: 5
     }, this);
 }
-_s(AdminSettingsPage, "mISMt/diBb46Nzr9trUAJYHFbXA=", false, function() {
+_s(AdminSettingsPage, "7PL90pt7vhazqB3hD0MkoZZBMv4=", false, function() {
     return [
         __TURBOPACK__imported__module__$5b$project$5d2f$components$2f$admin$2f$context$2f$useAdminData$2e$js__$5b$app$2d$client$5d$__$28$ecmascript$29$__["useAdminData"]
     ];
