@@ -213,7 +213,7 @@ export default function AveloraStudio3D({ onNavigateZone }) {
             className="h-full w-full select-none object-cover"
           />
         </div>
-      )}
+  
 
         {/* BALON DIALOG KARAKTER */}
         <AnimatePresence>
