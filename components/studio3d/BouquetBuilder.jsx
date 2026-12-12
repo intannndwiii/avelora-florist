@@ -1,5 +1,6 @@
 import { useMemo, useState } from 'react';
 import {
+  ArrowLeft,
   Check,
   Flower,
   MailOpen,
@@ -128,7 +129,12 @@ function BouquetVisualPreview({ selectedStems, paper }) {
   );
 }
 
-export default function BouquetBuilder({ onAddToCart, onGoToKasir }) {
+export default function BouquetBuilder({
+  onAddToCart,
+  onGoToKasir,
+  onBackStudio,
+  onOpenSpecialRoom,
+}) {
   const [activeCategory, setActiveCategory] = useState('all');
   const [stemCounts, setStemCounts] = useState({
     'rose-pink': 3,
@@ -242,26 +248,47 @@ export default function BouquetBuilder({ onAddToCart, onGoToKasir }) {
   };
 
   return (
-    <section id="builder" className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
-      <div className="flex flex-col justify-between gap-4 border-b border-avelora-charcoal/10 pb-6 md:flex-row md:items-end">
-        <div className="text-left">
-          <p className="text-xs font-semibold uppercase tracking-[0.2em] text-avelora-sage">
-            Custom Bouquet Studio
-          </p>
-          <h2 className="font-display mt-1 text-3xl font-bold text-avelora-charcoal sm:text-4xl">
-            Rangkai Sendiri &amp; Cek Harga Per Item
-          </h2>
-          <p className="mt-2 max-w-2xl text-sm text-avelora-charcoal/70">
-            Atur sendiri fresh flower, artificial flower, boneka, slot uang, kopi, atau bahan dapur,
-            pilih warna kertas bouket Korean style, lalu tulis kartu ucapan personal.
-          </p>
+    <section id="builder" className="mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 lg:px-8">
+      <div className="-mt-2 flex flex-col justify-between gap-4 rounded-b-2xl rounded-t-xl border border-t-0 border-slate-200/80 bg-white/95 px-5 py-5 shadow-xs lg:flex-row lg:items-center">
+        <div className="flex flex-wrap items-start gap-3 text-left sm:items-center">
+          {onBackStudio && (
+            <button
+              type="button"
+              onClick={onBackStudio}
+              className="inline-flex shrink-0 items-center gap-1.5 rounded-full border border-slate-200 bg-white px-4 py-2 text-xs font-bold text-[#1E3A8A] shadow-xs transition hover:border-[#1E3A8A] hover:bg-[#1E3A8A] hover:text-white"
+            >
+              <ArrowLeft className="h-3.5 w-3.5" />
+              Kembali ke Studio
+            </button>
+          )}
+          <div>
+            <p className="text-[11px] font-bold uppercase tracking-[0.18em] text-[#1E3A8A]">
+              Custom Bouquet Studio
+            </p>
+            <h1 className="font-display text-2xl font-bold text-[#0F172A] sm:text-3xl">
+              Rangkai Sendiri &amp; Cek Harga Per Item
+            </h1>
+            <p className="mt-0.5 max-w-2xl text-xs text-slate-600">
+              Atur sendiri fresh flower, artificial flower, boneka, slot uang, kopi, atau bahan dapur,
+              pilih warna kertas bouket Korean style, lalu tulis kartu ucapan personal.
+            </p>
+          </div>
         </div>
 
-        <div className="flex flex-wrap gap-2">
+        <div className="flex flex-wrap items-center gap-2 lg:shrink-0">
+          {onOpenSpecialRoom && (
+            <button
+              type="button"
+              onClick={onOpenSpecialRoom}
+              className="inline-flex items-center gap-1.5 rounded-full border border-[#1E3A8A]/25 bg-blue-50/50 px-3.5 py-2 text-xs font-bold text-[#1E3A8A] transition hover:bg-[#1E3A8A] hover:text-white"
+            >
+              Inspirasi Momen Spesial
+            </button>
+          )}
           <button
             type="button"
             onClick={applyRecommendedMix}
-            className="inline-flex items-center gap-1.5 rounded-full border border-avelora-sage/30 bg-avelora-sage/10 px-4 py-2 text-xs font-semibold text-avelora-sage transition hover:bg-avelora-sage hover:text-white"
+            className="inline-flex items-center gap-1.5 rounded-full border border-[#1E3A8A]/20 bg-white px-3.5 py-2 text-xs font-semibold text-[#1E3A8A] transition hover:bg-blue-50"
           >
             <Sparkles className="h-3.5 w-3.5" />
             Isi Racikan Populer
@@ -269,7 +296,7 @@ export default function BouquetBuilder({ onAddToCart, onGoToKasir }) {
           <button
             type="button"
             onClick={resetBuilder}
-            className="inline-flex items-center gap-1.5 rounded-full border border-avelora-charcoal/15 bg-white px-4 py-2 text-xs font-semibold text-avelora-charcoal/75 transition hover:border-avelora-charcoal/40"
+            className="inline-flex items-center gap-1.5 rounded-full border border-slate-200 bg-white px-3.5 py-2 text-xs font-semibold text-slate-600 transition hover:border-slate-300 hover:text-[#0F172A]"
           >
             <RotateCcw className="h-3.5 w-3.5" />
             Reset
@@ -282,7 +309,7 @@ export default function BouquetBuilder({ onAddToCart, onGoToKasir }) {
         <div className="space-y-8 lg:col-span-8">
           {/* Step 1: Flower selection & price per stem */}
           <div className="rounded-3xl border border-avelora-charcoal/10 bg-white p-5 shadow-sm sm:p-6">
-            <div className="flex flex-col justify-between gap-3 sm:flex-row sm:items-center">
+            <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5 text-left">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-avelora-sage text-xs font-bold text-white">
                   1
@@ -321,7 +348,7 @@ export default function BouquetBuilder({ onAddToCart, onGoToKasir }) {
                 return (
                   <div
                     key={flower.id}
-                    className={`flex items-center justify-between gap-3 rounded-2xl border p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
+                    className={`flex min-h-[120px] items-center justify-between gap-3 rounded-2xl border p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-md ${
                       qty > 0
                         ? 'border-avelora-sage bg-avelora-sage/[0.06] shadow-sm'
                         : 'border-avelora-charcoal/10 bg-avelora-cream/40 hover:border-avelora-rose/60 hover:bg-white'
