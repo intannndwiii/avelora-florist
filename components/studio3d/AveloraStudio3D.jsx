@@ -10,13 +10,49 @@ const CANDIDATE_BG_IMAGES = [
   '/images/studio-bg.jpg',
 ];
 
-const SHOWCASE_ITEMS = [
-  { id: 'flower', name: 'Flower', img: '/images/bouquets/Buket Bunga Nuansa Biru.jpg' },
-  { id: 'money', name: 'Money', img: '/images/bouquets/birthday-bouquet.jpg' },
-  { id: 'snack', name: 'Snack', img: '/images/bouquets/Buket bumbu dapur.jpg' },
-  { id: 'chocolate', name: 'Chocolate', img: '/images/bouquets/birthday-bouquet.jpg' },
-  { id: 'doll', name: 'Doll', img: '/images/bouquets/anniversary-bouquet.svg' },
-  { id: 'beauty', name: 'Beauty', img: '/images/bouquets/beauty-bouquet.jpg' },
+const ETALASE_CATEGORIES = [
+  {
+    id: 'flower',
+    name: 'Flower',
+    price: 'Mulai 135K',
+    img: '/images/bouquets/flower-bouquet.jpg',
+    desc: 'Rangkaian bunga segar pilihan dengan Korean wrap premium dan kartu ucapan.',
+  },
+  {
+    id: 'money',
+    name: 'Money',
+    price: 'Mulai 150K',
+    img: '/images/bouquets/money-bouquet.jpg',
+    desc: 'Susunan uang rapi dengan aksen bunga kering dan pita satin mewah.',
+  },
+  {
+    id: 'snack',
+    name: 'Snack',
+    price: 'Mulai 135K',
+    img: '/images/bouquets/snack-bouquet.jpg',
+    desc: 'Kombinasi camilan favorit yang dirangkai manis untuk segala momen.',
+  },
+  {
+    id: 'chocolate',
+    name: 'Chocolate',
+    price: 'Mulai 165K',
+    img: '/images/bouquets/chocolate-bouquet.jpg',
+    desc: 'Buket cokelat premium dengan sentuhan floral yang romantis.',
+  },
+  {
+    id: 'doll',
+    name: 'Doll',
+    price: 'Mulai 198K',
+    img: '/images/bouquets/flower-bouquet.jpg',
+    desc: 'Boneka beruang lembut dipadukan dengan bunga pastel yang manis.',
+  },
+  {
+    id: 'beauty',
+    name: 'Beauty',
+    price: 'Mulai 210K',
+    img: '/images/bouquets/beauty-bouquet.jpg',
+    desc: 'Hadiah kecantikan dan parfum pilihan dalam balutan buket eksklusif.',
+  },
 ];
 
 function playBellChime() {
@@ -213,7 +249,6 @@ export default function AveloraStudio3D({ onNavigateZone }) {
             className="h-full w-full select-none object-cover"
           />
         </div>
-  
 
         {/* BALON DIALOG KARAKTER */}
         <AnimatePresence>
@@ -415,19 +450,12 @@ export default function AveloraStudio3D({ onNavigateZone }) {
                       Lihat di Katalog →
                     </button>
                   </div>
-                  <span className="mt-1 text-[11px] font-bold text-[#0F172A] group-hover:text-[#1E3A8A]">
-                    {cat.name}
-                  </span>
-                </button>
+                </div>
               ))}
-            </div>
-
-            <div className="flex items-center justify-between bg-gradient-to-r from-[#1E3A8A] to-[#0F172A] px-6 py-2 text-[#EFF6FF]">
-              <span className="font-display text-[10px] tracking-[0.25em]">AVELORA</span>
-              <span className="font-display text-[10px] tracking-[0.3em]">EST. 2022</span>
             </div>
           </div>
         </div>
+      )}
 
       {/* MODAL: TENTANG AVELORA */}
       {isAboutOpen && (
@@ -470,31 +498,12 @@ export default function AveloraStudio3D({ onNavigateZone }) {
                 onClick={() => setIsAboutOpen(false)}
                 className="cursor-pointer rounded-xl border border-sky-300 bg-white px-4 py-2 text-xs font-semibold text-[#15284B] hover:bg-sky-100"
               >
-                <DoorOpen className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
-                <span className="transition-transform duration-300 group-hover:translate-x-0.5">
-                  Masuk Studio
-                </span>
+                Tutup
               </button>
-            </div>
-
-            <div className="mx-auto w-full rounded-t-xs bg-[#EFF6FF] py-0.5 text-center text-[8px] font-bold tracking-[0.25em] text-[#1E3A8A]">
-              SELAMAT DATANG
             </div>
           </div>
         </div>
-      </div>
-
-      {/* Compact Footer Info */}
-      <footer className="relative z-10 border-t border-slate-200/70 bg-white/95 px-4 py-1.5 text-center text-[11px] text-slate-600">
-        <div className="mx-auto flex max-w-7xl flex-wrap items-center justify-between gap-2">
-          <span>
-            <strong className="text-[#0F172A]">AVELORA Florist &amp; Gift Studio</strong> · Buka setiap hari 08.00–20.00 WIB · Same-day delivery siap 2 jam
-          </span>
-          <span className="text-slate-500">
-            Lampu: <strong className="text-[#0F172A]">{isWarmLight ? 'Malam Hangat' : 'Pagi Cerah'}</strong>
-          </span>
-        </div>
-      </footer>
+      )}
     </section>
   );
 }
