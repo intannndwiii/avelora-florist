@@ -1,24 +1,13 @@
 'use client';
 
-import { useState } from 'react';
-import {
-  ArrowRight,
-  Bell,
-  DoorOpen,
-  Eye,
-  Flower2,
-  Moon,
-  ShoppingBag,
-  Sparkles,
-  Sun,
-} from 'lucide-react';
+import { useRef, useState } from 'react';
+import { motion, AnimatePresence } from 'framer-motion';
+import { Bell, DoorOpen, Eye, Flower2, ShoppingBag, Sparkles, X } from 'lucide-react';
 
-const MENU_ITEMS = [
-  { label: 'Flower Bouquet', price: '135K – 365K' },
-  { label: 'Money Bouquet', price: '150K – 285K' },
-  { label: 'Snack & Choco', price: '135K – 289K' },
-  { label: 'Doll & Beauty', price: '198K – 310K' },
-  { label: 'Custom Buket Studio', price: 'Mulai 85K' },
+const CANDIDATE_BG_IMAGES = [
+  '/images/studio-blue.jpg',
+  '/images/studio-blue.png',
+  '/images/studio-bg.jpg',
 ];
 
 const SHOWCASE_ITEMS = [
@@ -30,197 +19,401 @@ const SHOWCASE_ITEMS = [
   { id: 'beauty', name: 'Beauty', img: '/images/bouquets/beauty-bouquet.jpg' },
 ];
 
+function playBellChime() {
+  if (typeof window === 'undefined') return;
+  try {
+    const AudioCtx = window.AudioContext || window.webkitAudioContext;
+    if (!AudioCtx) return;
+    const ctx = new AudioCtx();
+    const now = ctx.currentTime;
+    const osc = ctx.createOscillator();
+    const gain = ctx.createGain();
+    osc.type = 'sine';
+    osc.frequency.setValueAtTime(1046.5, now);
+    osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.08);
+    gain.gain.setValueAtTime(0.18, now);
+    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+    osc.connect(gain);
+    gain.connect(ctx.destination);
+    osc.start(now);
+    osc.stop(now + 0.85);
+  } catch {
+    // Abaikan jika audio diblokir browser
+  }
+}
+
 export default function AveloraStudio3D({ onNavigateZone }) {
-  const [isWarmLight, setIsWarmLight] = useState(false);
-  const [bellToast, setBellToast] = useState(false);
+  const sceneRef = useRef(null);
+  const [bgIndex, setBgIndex] = useState(0);
+  const [bubble, setBubble] = useState(null);
+  const [isShowcaseOpen, setIsShowcaseOpen] = useState(false);
+  const [isAboutOpen, setIsAboutOpen] = useState(false);
+  const [isDoorOpen, setIsDoorOpen] = useState(false);
+  const [kasirTapCount, setKasirTapCount] = useState(0);
+  const [floristTapCount, setFloristTapCount] = useState(0);
+  const [pointer, setPointer] = useState({ nx: 0, ny: 0 });
 
-  const goCatalog = () => onNavigateZone && onNavigateZone('catalog');
-  const goBuilder = () => onNavigateZone && onNavigateZone('builder');
-  const goKasir = () => onNavigateZone && onNavigateZone('cart');
-
-  const handleRingBell = () => {
-    setBellToast(true);
-    setTimeout(() => setBellToast(false), 2200);
+  const showBubble = (who, text) => {
+    setBubble({ who, text });
+    setTimeout(() => {
+      setBubble((prev) => (prev?.text === text ? null : prev));
+    }, 3500);
   };
 
+  const handlePointerMove = (e) => {
+    const rect = sceneRef.current?.getBoundingClientRect();
+    if (!rect || rect.width === 0 || rect.height === 0) return;
+    const relX = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
+    const relY = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1);
+    setPointer({
+      nx: (relX - 0.5) * 2,
+      ny: (relY - 0.5) * 2,
+    });
+  };
+
+  const handlePointerLeave = () => {
+    setPointer({ nx: 0, ny: 0 });
+  };
+
+  const handleRingBell = () => {
+    playBellChime();
+    setKasirTapCount((c) => c + 1);
+    showBubble('kasir', 'Ting! Kak Rani siap di meja kasir. Mau pesan buket apa?');
+  };
+
+  const handleTapKasir = () => {
+    playBellChime();
+    setKasirTapCount((c) => c + 1);
+    const replies = [
+      'Halo! Selamat datang di Avelora. Klik Kasir kalau mau langsung checkout!',
+      'Buket segar & money bouquet ready hari ini. Yuk intip etalase dulu!',
+      'Ciee kepencet lagi! Mau sekalian bunyikan bel kasir?',
+    ];
+    showBubble('kasir', replies[kasirTapCount % replies.length]);
+  };
+
+  const handleTapFlorist = () => {
+    setFloristTapCount((c) => c + 1);
+    const replies = [
+      'Hai! Yuk rangkai buket custom mulai 85K di Custom Bouquet Studio!',
+      'Bisa request warna wrap biru, bunga segar, snack, sampai boneka lho!',
+      'Klik pintu studio di belakangku kalau mau langsung masuk ke ruang rangkai!',
+    ];
+    showBubble('florist', replies[floristTapCount % replies.length]);
+  };
+
+  const goCatalog = () => onNavigateZone?.('catalog');
+  const goKasir = () => onNavigateZone?.('kasir-checkout');
+
+  const handleOpenDoorAndEnter = () => {
+    if (isDoorOpen) return;
+    setIsDoorOpen(true);
+    showBubble('florist', 'Pintu studio terbuka... masuk ke Custom Bouquet Studio!');
+    setTimeout(() => {
+      onNavigateZone?.('builder');
+    }, 750);
+  };
+
+  const currentBgSrc = CANDIDATE_BG_IMAGES[bgIndex];
+
   return (
-    <section
-      className="relative flex min-h-[calc(100vh-4rem)] w-full flex-col justify-between overflow-hidden pt-20 select-none"
-      style={{
-        backgroundImage: isWarmLight
-          ? 'repeating-linear-gradient(90deg, #F5EFE6 0px, #F5EFE6 48px, #EFE5D8 48px, #EFE5D8 96px)'
-          : 'repeating-linear-gradient(90deg, #FDFBF7 0px, #FDFBF7 48px, #F7F1E5 48px, #F7F1E5 96px)',
-      }}
-    >
-      {bellToast && (
-        <div className="fixed left-1/2 top-20 z-50 -translate-x-1/2 rounded-full bg-[#1E3A8A] px-4 py-1.5 text-xs font-bold text-white shadow-lg">
-          🔔 Ting! Florist siap membantu di Meja Kasir.
+    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#13264A] pt-14">
+      {/* SCENE UTAMA */}
+      <div
+        ref={sceneRef}
+        onPointerMove={handlePointerMove}
+        onPointerLeave={handlePointerLeave}
+        style={{ perspective: '1400px' }}
+        className="relative aspect-video w-full max-w-[1440px] overflow-hidden rounded-2xl border border-[#7FB3FF]/40 bg-[#1B3664] shadow-2xl"
+      >
+        {/* LAYER 1: BACKGROUND TOKO BIRU (DIAM) */}
+        <img
+          src={currentBgSrc}
+          alt="AVELORA Florist & Gift Studio"
+          onError={() =>
+            setBgIndex((prev) => (prev + 1 < CANDIDATE_BG_IMAGES.length ? prev + 1 : prev))
+          }
+          className="h-full w-full select-none object-cover"
+        />
+
+        {/* LAYER 2: KARAKTER KASIR DI LATAR (Gerak hidup + ngikut kursor + melompat saat diklik) */}
+        <motion.div
+          animate={{
+            x: [0, 5, 0, -5, 0],
+            y: [0, -4, 0, -2, 0],
+            rotate: [-1.5, 2, -1.5],
+          }}
+          transition={{
+            repeat: Infinity,
+            duration: 3.4,
+            ease: 'easeInOut',
+          }}
+          style={{
+            clipPath: 'inset(55% 78% 24% 11% round 24px)',
+            translateX: pointer.nx * 7,
+            translateY: pointer.ny * 4,
+            transformOrigin: '17% 72%',
+          }}
+          className="pointer-events-none absolute inset-0 will-change-transform"
+        >
+          <motion.img
+            key={`kasir-${kasirTapCount}`}
+            src={currentBgSrc}
+            alt=""
+            animate={kasirTapCount > 0 ? { y: [-8, 0, -4, 0], scale: [1, 1.05, 1] } : { y: 0, scale: 1 }}
+            transition={{ duration: 0.45 }}
+            className="h-full w-full select-none object-cover"
+          />
+        </motion.div>
+
+        {/* LAYER 3: KARAKTER FLORIST DI LATAR (Gerak hidup + ngikut kursor + melompat saat diklik) */}
+        <motion.div
+          animate={{
+            x: [0, -6, 0, 6, 0],
+            y: [0, -5, 0, -3, 0],
+            rotate: [1.5, -2, 1.5],
+          }}
+          transition={{
+            repeat: Infinity,
+            duration: 3.1,
+            ease: 'easeInOut',
+          }}
+          style={{
+            clipPath: 'inset(66% 14% 7% 71% round 24px)',
+            translateX: pointer.nx * 8,
+            translateY: pointer.ny * 5,
+            transformOrigin: '78% 88%',
+          }}
+          className="pointer-events-none absolute inset-0 will-change-transform"
+        >
+          <motion.img
+            key={`florist-${floristTapCount}`}
+            src={currentBgSrc}
+            alt=""
+            animate={
+              floristTapCount > 0 ? { y: [-10, 0, -5, 0], scale: [1, 1.06, 1] } : { y: 0, scale: 1 }
+            }
+            transition={{ duration: 0.45 }}
+            className="h-full w-full select-none object-cover"
+          />
+        </motion.div>
+
+        {/* LAYER 4: DAUN PINTU STUDIO KANAN (Terbuka 3D saat diklik) */}
+        <div
+          style={{
+            clipPath: 'inset(32% 8% 10% 72% round 90px 90px 0 0)',
+            transformOrigin: '88% 60%',
+            transform: isDoorOpen ? 'rotateY(68deg)' : 'rotateY(0deg)',
+          }}
+          className="pointer-events-none absolute inset-0 transition-transform duration-700 ease-out will-change-transform"
+        >
+          <img
+            src={currentBgSrc}
+            alt=""
+            className="h-full w-full select-none object-cover"
+          />
         </div>
       )}
 
-      {/* Main Boutique Interior Grid */}
-      <div className="relative z-10 mx-auto grid w-full max-w-7xl flex-1 grid-cols-1 items-end gap-5 px-4 pb-0 pt-4 sm:px-6 lg:grid-cols-12 lg:px-8">
-        {/* LEFT COLUMN: PAPAN MENU + LIVE ASSISTANT + MEJA KASIR */}
-        <div className="flex flex-col items-center justify-between gap-4 lg:col-span-3">
-          {/* Hanging Papan Menu */}
-          <div className="w-full max-w-[260px]">
-            <div className="rounded-2xl bg-gradient-to-br from-[#1E3A8A] to-[#0F172A] p-3.5 text-white shadow-lg ring-1 ring-white/20">
-              <div className="border-b border-white/15 pb-1.5 text-center">
-                <p className="font-display text-sm font-bold tracking-[0.22em] text-[#EFF6FF]">
-                  PAPAN MENU
-                </p>
-                <p className="text-[10px] text-blue-100/80">
-                  Avelora Florist · Pesan di sini
-                </p>
-              </div>
+        {/* BALON DIALOG KARAKTER */}
+        <AnimatePresence>
+          {bubble && (
+            <motion.div
+              key={bubble.text}
+              initial={{ opacity: 0, y: 12, scale: 0.9 }}
+              animate={{ opacity: 1, y: 0, scale: 1 }}
+              exit={{ opacity: 0, y: 8, scale: 0.92 }}
+              className={`pointer-events-none absolute z-30 max-w-xs rounded-2xl border-2 border-[#E2C275] bg-[#15284B]/95 px-4 py-2.5 text-xs font-semibold text-[#FCE6A6] shadow-2xl ${
+                bubble.who === 'kasir'
+                  ? 'bottom-[34%] left-[12%]'
+                  : 'bottom-[38%] right-[12%]'
+              }`}
+            >
+              {bubble.text}
+            </motion.div>
+          )}
+        </AnimatePresence>
 
-              <ul className="mt-2 space-y-1 text-[11px]">
-                {MENU_ITEMS.map((item) => (
-                  <li
-                    key={item.label}
-                    className="flex items-center justify-between gap-2 border-b border-white/10 pb-1 last:border-none"
-                  >
-                    <span className="font-medium text-white">{item.label}</span>
-                    <span className="font-semibold text-blue-100">{item.price}</span>
-                  </li>
-                ))}
-              </ul>
+        {/* ================= AREA KLIK / PENCET INTERAKTIF ================= */}
 
-              <button
-                type="button"
-                onClick={goCatalog}
-                className="mt-2.5 flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-[11px] font-bold text-[#1E3A8A] shadow-xs transition hover:bg-[#EFF6FF]"
-              >
-                <span>Lihat Katalog &amp; Pesan</span>
-                <ArrowRight className="h-3.5 w-3.5" />
-              </button>
+        {/* Pencet Karakter Kasir Kiri */}
+        <button
+          type="button"
+          onClick={handleTapKasir}
+          aria-label="Pencet Karakter Kasir"
+          className="group absolute left-[11.5%] top-[55%] h-[21%] w-[10.5%] cursor-pointer rounded-2xl bg-transparent transition hover:bg-sky-300/15"
+        >
+          <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E2C275] bg-[#15284B]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#FCE6A6] opacity-0 shadow transition group-hover:opacity-100">
+            👋 Pencet Kak Rani
+          </span>
+        </button>
+
+        {/* Pencet Karakter Florist Kanan */}
+        <button
+          type="button"
+          onClick={handleTapFlorist}
+          aria-label="Pencet Karakter Florist"
+          className="group absolute left-[71.5%] top-[66%] h-[27%] w-[14.5%] cursor-pointer rounded-2xl bg-transparent transition hover:bg-sky-300/15"
+        >
+          <span className="pointer-events-none absolute -top-7 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E2C275] bg-[#15284B]/95 px-2.5 py-0.5 text-[10px] font-bold text-[#FCE6A6] opacity-0 shadow transition group-hover:opacity-100">
+            💐 Pencet Florist
+          </span>
+        </button>
+
+        {/* Tentang Avelora */}
+        <button
+          type="button"
+          onClick={() => setIsAboutOpen(true)}
+          aria-label="Tentang Avelora"
+          className="absolute left-[45.5%] top-[21%] h-[5%] w-[9%] cursor-pointer rounded-full bg-transparent transition hover:bg-sky-300/20"
+        />
+
+        {/* Papan Menu -> Katalog */}
+        <button
+          type="button"
+          onClick={goCatalog}
+          aria-label="Lihat Katalog dan Pesan"
+          className="absolute left-[11%] top-[39%] h-[6%] w-[16%] cursor-pointer rounded-full bg-transparent transition hover:bg-sky-300/20"
+        />
+
+        {/* Etalase Segar -> Intip Detail */}
+        <button
+          type="button"
+          onClick={() => setIsShowcaseOpen(true)}
+          aria-label="Etalase Segar"
+          className="absolute left-[31%] top-[40%] h-[49%] w-[38%] cursor-pointer rounded-2xl bg-transparent transition hover:bg-sky-300/10"
+        />
+
+        {/* Meja Kasir -> Checkout */}
+        <button
+          type="button"
+          onClick={goKasir}
+          aria-label="Kasir dan Checkout"
+          className="absolute left-[11%] top-[81%] h-[5%] w-[16%] cursor-pointer rounded-lg bg-transparent transition hover:bg-sky-300/20"
+        />
+
+        {/* Bunyikan Bel */}
+        <button
+          type="button"
+          onClick={handleRingBell}
+          aria-label="Bunyikan Bel"
+          className="absolute left-[11%] top-[86.5%] h-[4.5%] w-[16%] cursor-pointer rounded-lg bg-transparent transition hover:bg-sky-300/20"
+        />
+
+        {/* Pintu Studio */}
+        <button
+          type="button"
+          onClick={handleOpenDoorAndEnter}
+          aria-label="Buka Pintu dan Masuk Studio"
+          className="group absolute left-[75%] top-[32%] h-[57%] w-[17%] cursor-pointer rounded-t-[90px] bg-transparent transition hover:bg-sky-300/10"
+        >
+          <span className="pointer-events-none absolute left-1/2 top-[56%] -translate-x-1/2 whitespace-nowrap rounded-full border border-[#E2C275] bg-[#15284B]/95 px-3 py-1 text-[11px] font-bold text-[#FCE6A6] opacity-0 shadow transition group-hover:opacity-100">
+            Masuk Studio →
+          </span>
+        </button>
+      </div>
+
+      {/* BAR TOMBOL CEPAT */}
+      <div className="z-20 mt-3 flex flex-wrap items-center justify-center gap-2 px-4 pb-4">
+        <button
+          type="button"
+          onClick={goCatalog}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/50 bg-[#2563EB] px-4 py-1.5 text-xs font-bold text-white shadow transition hover:bg-[#1D4ED8]"
+        >
+          <Flower2 className="h-3.5 w-3.5" />
+          <span>Lihat Katalog</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={() => setIsShowcaseOpen(true)}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]"
+        >
+          <Eye className="h-3.5 w-3.5" />
+          <span>Intip Etalase</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={goKasir}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]"
+        >
+          <ShoppingBag className="h-3.5 w-3.5" />
+          <span>Kasir & Checkout</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleRingBell}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]"
+        >
+          <Bell className="h-3.5 w-3.5" />
+          <span>Bunyikan Bel</span>
+        </button>
+
+        <button
+          type="button"
+          onClick={handleOpenDoorAndEnter}
+          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2C275] bg-[#E5C17B] px-4 py-1.5 text-xs font-bold text-[#15284B] shadow transition hover:bg-[#D8B467]"
+        >
+          <DoorOpen className="h-3.5 w-3.5" />
+          <span>Buka Pintu & Masuk Studio</span>
+        </button>
+      </div>
+
+      {/* MODAL: INTIP ETALASE DEKAT */}
+      {isShowcaseOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1E3A]/70 p-4 backdrop-blur-xs">
+          <div className="relative max-h-[90vh] w-full max-w-2xl overflow-y-auto rounded-3xl border-2 border-[#7FB3FF]/60 bg-[#F0F6FF] p-6 shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setIsShowcaseOpen(false)}
+              className="absolute right-4 top-4 cursor-pointer rounded-full p-1.5 text-[#15284B]/70 hover:bg-sky-200/60 hover:text-[#15284B]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+
+            <div className="flex items-center gap-2">
+              <Sparkles className="h-5 w-5 text-[#2563EB]" />
+              <h2 className="font-serif text-xl font-bold text-[#15284B]">
+                Etalase Segar Avelora
+              </h2>
             </div>
-          </div>
+            <p className="mt-1 text-xs text-slate-600">
+              Pilih kategori buket untuk melihat koleksi lengkap di katalog kami.
+            </p>
 
-          {/* Live Studio Assistant + Meja Kasir */}
-          <div className="w-full max-w-[260px]">
-            <div className="mb-1.5 flex w-full items-end justify-between gap-2 px-1">
-              <button
-                type="button"
-                onClick={goBuilder}
-                className="group flex items-center gap-2 text-left focus:outline-none"
-              >
-                <div className="relative shrink-0">
-                  <img
-                    src="/images/bouquets/Buket Bunga Nuansa Biru.jpg"
-                    alt="Live Studio Assistant"
-                    className="h-11 w-11 rounded-full border-2 border-white object-cover shadow-md"
-                  />
-                  <span className="absolute bottom-0 right-0 h-3 w-3 rounded-full border-2 border-white bg-emerald-500" />
-                </div>
-                <div className="rounded-2xl rounded-bl-xs border border-blue-100 bg-white px-2.5 py-1.5 text-[10px] font-semibold leading-tight text-[#1E3A8A] shadow-sm transition group-hover:bg-[#EFF6FF]">
-                  Halo! Mau dibantu pilih buket hari ini?
-                </div>
-              </button>
-
-              <button
-                type="button"
-                onClick={() => setIsWarmLight((v) => !v)}
-                className="flex shrink-0 flex-col items-center rounded-md bg-white/95 px-2 py-1 text-[8px] font-semibold text-[#1E3A8A] shadow-xs transition hover:bg-white"
-              >
-                {isWarmLight ? (
-                  <Moon className="mb-0.5 h-3 w-3 text-[#1E3A8A]" />
-                ) : (
-                  <Sun className="mb-0.5 h-3 w-3 text-[#1E3A8A]" />
-                )}
-                <span>{isWarmLight ? 'Malam' : 'Pagi'}</span>
-              </button>
-            </div>
-
-            <div className="h-2 w-full rounded-t-md bg-[#EFF6FF] shadow-xs" />
-            <div className="w-full bg-gradient-to-br from-[#1E3A8A] to-[#0F172A] px-3.5 py-2.5 text-center text-white shadow-md">
-              <p className="font-display text-xs font-bold tracking-[0.22em] text-[#EFF6FF]">
-                MEJA KASIR
-              </p>
-              <p className="text-[10px] text-blue-100/80">QRIS · Transfer · E-Wallet</p>
-
-              <div className="mt-2 flex flex-col gap-1.5">
-                <button
-                  type="button"
-                  onClick={goKasir}
-                  className="flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-3 py-1.5 text-[11px] font-bold text-[#1E3A8A] transition hover:bg-[#EFF6FF]"
-                >
-                  <ShoppingBag className="h-3.5 w-3.5" />
-                  <span>Kasir &amp; Checkout</span>
-                </button>
-                <button
-                  type="button"
-                  onClick={handleRingBell}
-                  className="inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-white/10 px-3 py-1 text-[10px] font-medium text-white transition hover:bg-white/20"
-                >
-                  <Bell className="h-3 w-3 text-blue-200" />
-                  <span>Bunyikan Bel</span>
-                </button>
-              </div>
-            </div>
-          </div>
-        </div>
-
-        {/* CENTER COLUMN: AVELORA SIGN + ARCHED GLASS ETALASE */}
-        <div className="flex flex-col items-center justify-between gap-4 lg:col-span-6">
-          <div className="flex w-full items-center justify-center gap-3 pt-1">
-            <div className="hidden h-14 w-11 flex-col items-center justify-center rounded-t-full bg-white/85 p-1 shadow-xs sm:flex">
-              <Flower2 className="h-4 w-4 text-[#1E3A8A]" />
-              <div className="mt-1 h-2.5 w-0.5 bg-emerald-600" />
-            </div>
-
-            <div className="rounded-2xl bg-white/95 px-7 py-2 text-center shadow-md ring-1 ring-slate-200">
-              <h1 className="font-display text-lg font-bold tracking-[0.28em] text-[#0F172A] sm:text-xl">
-                AVELORA
-              </h1>
-              <p className="text-[9px] font-semibold tracking-[0.24em] text-slate-500">
-                FLORIST &amp; GIFT STUDIO
-              </p>
-              <button
-                type="button"
-                onClick={goCatalog}
-                className="mt-1 rounded-full bg-[#EFF6FF] px-3 py-0.5 text-[10px] font-semibold text-[#1E3A8A] transition hover:bg-blue-100"
-              >
-                Tentang Avelora
-              </button>
-            </div>
-
-            <div className="hidden h-14 w-11 flex-col items-center justify-center rounded-t-full bg-white/85 p-1 shadow-xs sm:flex">
-              <Sparkles className="h-4 w-4 text-[#1E3A8A]" />
-              <div className="mt-1 h-2.5 w-0.5 bg-emerald-600" />
-            </div>
-          </div>
-
-          {/* Arched Glass Showcase */}
-          <div className="flex w-full flex-col overflow-hidden rounded-t-[44px] bg-white/65 shadow-lg ring-1 ring-slate-200/80 backdrop-blur-md">
-            <div className="flex items-center justify-between bg-white/70 px-5 py-1.5">
-              <span className="text-[11px] font-semibold text-[#0F172A]">
-                Etalase Segar · 6 Kategori
-              </span>
-              <button
-                type="button"
-                onClick={goCatalog}
-                className="inline-flex items-center gap-1.5 rounded-full bg-white/95 px-2.5 py-0.5 text-[10px] font-semibold text-[#1E3A8A] shadow-xs transition hover:bg-white"
-              >
-                <Eye className="h-3 w-3 text-[#1E3A8A]" />
-                <span>Intip Etalase Dekat</span>
-              </button>
-            </div>
-
-            <div className="grid grid-cols-2 gap-x-5 gap-y-2.5 px-5 py-3 sm:grid-cols-3">
-              {SHOWCASE_ITEMS.map((cat) => (
-                <button
+            <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2">
+              {ETALASE_CATEGORIES.map((cat) => (
+                <div
                   key={cat.id}
-                  type="button"
-                  onClick={goCatalog}
-                  className="group flex flex-col items-center text-center focus:outline-none"
+                  className="flex gap-3 rounded-2xl border border-sky-200 bg-white p-3 shadow-xs transition hover:border-sky-400"
                 >
-                  <div className="relative h-20 w-full overflow-hidden rounded-t-full bg-white/80 p-1 shadow-xs transition duration-300 group-hover:-translate-y-1.5 group-hover:shadow-[0_10px_25px_rgba(30,58,138,0.22)] xl:h-24">
-                    <img
-                      src={cat.img}
-                      alt={cat.name}
-                      className="h-full w-full rounded-t-full object-cover transition duration-300 group-hover:scale-105"
-                    />
+                  <img
+                    src={cat.img}
+                    alt={cat.name}
+                    className="h-20 w-20 rounded-xl object-cover"
+                  />
+                  <div className="flex flex-1 flex-col justify-between">
+                    <div>
+                      <div className="flex items-center justify-between">
+                        <h3 className="text-sm font-bold text-[#15284B]">{cat.name}</h3>
+                        <span className="text-[11px] font-semibold text-[#2563EB]">
+                          {cat.price}
+                        </span>
+                      </div>
+                      <p className="mt-1 text-[11px] leading-snug text-slate-600">{cat.desc}</p>
+                    </div>
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setIsShowcaseOpen(false);
+                        goCatalog();
+                      }}
+                      className="mt-2 cursor-pointer self-start text-[11px] font-bold text-[#1D4ED8] underline hover:text-[#15284B]"
+                    >
+                      Lihat di Katalog →
+                    </button>
                   </div>
                   <span className="mt-1 text-[11px] font-bold text-[#0F172A] group-hover:text-[#1E3A8A]">
                     {cat.name}
@@ -236,48 +429,46 @@ export default function AveloraStudio3D({ onNavigateZone }) {
           </div>
         </div>
 
-        {/* RIGHT COLUMN: CUSTOM BOUQUET STUDIO + ARCHED WORKSHOP DOOR */}
-        <div className="flex flex-col items-center justify-between gap-2 lg:col-span-3">
-          <div className="w-full max-w-[260px] rounded-2xl bg-white/95 px-4 py-2 text-center shadow-md ring-1 ring-slate-200">
-            <p className="font-display text-xs font-bold tracking-[0.18em] text-[#0F172A]">
-              CUSTOM BOUQUET STUDIO
+      {/* MODAL: TENTANG AVELORA */}
+      {isAboutOpen && (
+        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F1E3A]/70 p-4 backdrop-blur-xs">
+          <div className="relative w-full max-w-md rounded-3xl border-2 border-[#7FB3FF]/60 bg-[#F0F6FF] p-6 text-center shadow-2xl">
+            <button
+              type="button"
+              onClick={() => setIsAboutOpen(false)}
+              className="absolute right-4 top-4 cursor-pointer rounded-full p-1.5 text-[#15284B]/70 hover:bg-sky-200/60 hover:text-[#15284B]"
+            >
+              <X className="h-5 w-5" />
+            </button>
+            <div className="mx-auto flex h-12 w-12 items-center justify-center rounded-full border border-[#7FB3FF] bg-[#15284B] text-sky-200">
+              <Flower2 className="h-6 w-6" />
+            </div>
+            <h2 className="mt-3 font-serif text-xl font-bold tracking-wider text-[#15284B]">
+              AVELORA
+            </h2>
+            <p className="text-[11px] font-semibold tracking-widest text-[#2563EB]">
+              FLORIST & GIFT STUDIO · EST. 2022
             </p>
-            <p className="mt-0.5 text-[10px] text-slate-500">
-              Rangkai Buket Sendiri · Mulai 85K
+            <p className="mt-4 text-xs leading-relaxed text-slate-600">
+              Avelora menghadirkan rangkaian buket bunga segar, buket uang, snack, cokelat,
+              boneka, hingga hadiah kecantikan yang dirangkai penuh perhatian untuk setiap
+              momen spesial Anda.
             </p>
-          </div>
-
-          <div className="mt-1 flex w-full max-w-[260px] flex-1 flex-col justify-end">
-            <div className="relative flex flex-col items-center justify-between rounded-t-[110px] bg-gradient-to-b from-[#1E3A8A] to-[#0F172A] px-4 pb-4 pt-8 text-center text-white shadow-lg ring-1 ring-white/20">
-              <div className="w-full rounded-xl bg-white/95 px-3 py-2 text-[#0F172A] shadow-xs">
-                <p className="font-display text-[11px] font-bold tracking-[0.18em] text-[#1E3A8A]">
-                  WORKSHOP OPEN
-                </p>
-                <p className="text-[10px] font-medium text-slate-500">
-                  Buka · Rangkai Buket
-                </p>
-              </div>
-
-              <div className="relative my-3 h-24 w-full overflow-hidden rounded-2xl border border-white/20 shadow-inner">
-                <img
-                  src="/images/bouquets/Buket Bunga Nuansa Biru.jpg"
-                  alt="Florist merangkai buket"
-                  className="h-full w-full object-cover"
-                />
-                <div className="absolute inset-0 bg-gradient-to-t from-[#0F172A]/75 via-transparent to-transparent" />
-                <div className="absolute bottom-2 left-2 right-2 flex items-center justify-center gap-1.5 rounded-full bg-white/90 px-2.5 py-1 text-[9px] font-bold text-[#0F172A] shadow-xs">
-                  <span className="relative flex h-2 w-2">
-                    <span className="absolute inline-flex h-full w-full animate-ping rounded-full bg-emerald-400 opacity-75" />
-                    <span className="relative inline-flex h-2 w-2 rounded-full bg-emerald-500" />
-                  </span>
-                  <span>Florist Ready • Siap Rangkai</span>
-                </div>
-              </div>
-
+            <div className="mt-5 flex justify-center gap-2">
               <button
                 type="button"
-                onClick={goBuilder}
-                className="group inline-flex w-full items-center justify-center gap-1.5 rounded-xl bg-white px-4 py-2 text-[11px] font-bold text-[#1E3A8A] shadow-xs transition hover:bg-[#EFF6FF]"
+                onClick={() => {
+                  setIsAboutOpen(false);
+                  goCatalog();
+                }}
+                className="cursor-pointer rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white hover:bg-[#1D4ED8]"
+              >
+                Jelajahi Katalog
+              </button>
+              <button
+                type="button"
+                onClick={() => setIsAboutOpen(false)}
+                className="cursor-pointer rounded-xl border border-sky-300 bg-white px-4 py-2 text-xs font-semibold text-[#15284B] hover:bg-sky-100"
               >
                 <DoorOpen className="h-3.5 w-3.5 transition-transform duration-300 group-hover:translate-x-0.5" />
                 <span className="transition-transform duration-300 group-hover:translate-x-0.5">

@@ -5,6 +5,7 @@ import { Clock, Flower2, MapPin, MessageCircle, ShoppingBag } from 'lucide-react
 import AuthPage from './pages/AuthPage';
 import AveloraStudio3D from './studio3d/AveloraStudio3D';
 import AveloraStoryVideo from './studio3d/AveloraStoryVideo';
+import StorefrontPage from './storefront/StorefrontPage';
 import BackToStudioBar from './common/BackToStudioBar';
 import BouquetBuilder from './studio3d/BouquetBuilder';
 import CartDrawer from './checkout/CartDrawer';
@@ -15,7 +16,6 @@ import CustomerOrdersHelpPage from './pages/CustomerOrdersHelpPage';
 import Navbar from './common/Navbar';
 import SignatureCatalog from './storefront/SignatureCatalog';
 import SpecialOccasionModal from './checkout/SpecialOccasionModal';
-import StorefrontPage from './storefront/StorefrontPage';
 import dynamic from 'next/dynamic';
 import StoryAndProcessSections from './storefront/StoryAndProcessSections';
 const StudioLocationSection = dynamic(() => import('./storefront/StudioLocationSection'), { ssr: false });
@@ -50,7 +50,7 @@ export default function App() {
     isKasirRoute: false,
     path: '/',
   });
-  const [currentPage, setCurrentPage] = useState('storefront'); // 'storefront' | 'studio' | 'catalog' | 'builder' | 'kasir-checkout' | 'auth'
+  const [currentPage, setCurrentPage] = useState('storefront');
   const [authMode, setAuthMode] = useState('login');
 
   const [cartItems, setCartItems] = useState(() => {
@@ -252,10 +252,12 @@ export default function App() {
   const handleNavigateZone = (zone) => {
     if (zone === 'catalog') {
       navigateToPage('catalog');
-    } else if (zone === 'cart') {
+    } else if (zone === 'cart' || zone === 'kasir-checkout') {
       navigateToPage('kasir-checkout');
     } else if (zone === 'custom-room' || zone === 'builder') {
       navigateToPage('builder');
+    } else if (zone === 'studio') {
+      navigateToPage('studio');
     }
   };
 
@@ -271,31 +273,27 @@ export default function App() {
     0
   );
 
-  // AREA KHUSUS KASIR STAF (/kasir/login, /kasir/pos, /kasir/payments, /kasir/history)
   if (adminRoute.isKasirRoute) {
     return <KasirApp kasirPath={adminRoute.adminPath} />;
   }
 
-  // AREA KHUSUS ADMIN (/admin/*)
   if (adminRoute.isAdminRoute) {
     return <AdminApp adminPath={adminRoute.adminPath} />;
   }
 
-  // HALAMAN DEPAN TOKO (EXTERIOR STOREFRONT: / atau #/depan)
   if (currentPage === 'storefront') {
-    return (
-      <div className="animate-page-enter">
-        <StorefrontPage
-          onEnterStudio={() => navigateToPage('studio')}
-          onOpenAuth={(mode) => handleOpenAuth(mode, false)}
-          currentUser={currentUser}
-          cartCount={cartCount}
-        />
-      </div>
-    );
-  }
+  return (
+    <div className="animate-page-enter">
+      <StorefrontPage
+        onEnterStudio={() => navigateToPage('studio')}
+        onOpenAuth={(mode) => handleOpenAuth(mode, false)}
+        currentUser={currentUser}
+        cartCount={cartCount}
+      />
+    </div>
+  );
+}
 
-  // HALAMAN LOGIN & DAFTAR AKUN (#/login, #/register)
   if (currentPage === 'auth') {
     return (
       <div className="animate-page-enter">
@@ -317,7 +315,7 @@ export default function App() {
   }
 
   return (
-    <div className="flex min-h-screen flex-col bg-[#F8FAFC] text-[#0F172A]">
+    <div className="flex min-h-screen flex-col bg-[#EFF6FF] text-[#13264A]">
       <Navbar
         currentPage={currentPage}
         onNavigatePage={navigateToPage}
@@ -330,7 +328,6 @@ export default function App() {
       />
 
       <main key={currentPage} className="animate-page-enter flex-1">
-        {/* HALAMAN DALAM STUDIO (#/studio): Dalam Studio + Kartu Harapan + 4 Langkah + Testimoni + Lokasi */}
         {currentPage === 'studio' && (
           <>
             <AveloraStudio3D
@@ -348,7 +345,6 @@ export default function App() {
           </>
         )}
 
-        {/* HALAMAN KHUSUS KATALOG (#/katalog) */}
         {currentPage === 'catalog' && (
           <>
             <BackToStudioBar
@@ -365,7 +361,6 @@ export default function App() {
           </>
         )}
 
-        {/* HALAMAN KHUSUS RANGKAI BUKET (#/rangkai) */}
         {currentPage === 'builder' && (
           <BouquetBuilder
             onAddToCart={handleAddToCart}
@@ -375,7 +370,6 @@ export default function App() {
           />
         )}
 
-        {/* HALAMAN LACAK PESANAN, STRUK & BUTUH BANTUAN (#/pesanan, #/bantuan) */}
         {(currentPage === 'orders' || currentPage === 'help') && (
           <>
             <BackToStudioBar
@@ -392,7 +386,6 @@ export default function App() {
           </>
         )}
 
-        {/* HALAMAN KHUSUS KASIR & PENGIRIMAN (#/kasir) */}
         {currentPage === 'kasir-checkout' && (
           <>
             <BackToStudioBar
@@ -416,27 +409,26 @@ export default function App() {
         )}
       </main>
 
-      {/* Boutique Sage & Warm Cream 4-Column Footer */}
-      <footer className="border-t border-[#0F172A]/10 bg-[#0F172A] text-[#FFFFFF]">
+      <footer className="border-t border-sky-900/20 bg-[#15284B] text-white">
         <div className="mx-auto grid max-w-7xl gap-8 px-4 py-12 text-left sm:grid-cols-2 sm:px-6 lg:grid-cols-4 lg:px-8">
           <div>
             <div className="flex items-center gap-2">
-              <Flower2 className="h-5 w-5 text-[#F43F5E]" />
+              <Flower2 className="h-5 w-5 text-[#7FB3FF]" />
               <span className="font-display text-2xl font-bold tracking-wide text-white">
                 AVELORA
               </span>
             </div>
-            <p className="mt-2 text-xs leading-relaxed text-[#FFFFFF]/75">
+            <p className="mt-2 text-xs leading-relaxed text-sky-100/75">
               {STUDIO_INFO.tagline}. Custom buket bunga segar, artificial, uang, boneka, kopi, dan
               bahan dapur.
             </p>
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F43F5E]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
               Halaman Studio
             </p>
-            <ul className="mt-3 space-y-2 text-xs text-[#FFFFFF]/85">
+            <ul className="mt-3 space-y-2 text-xs text-sky-100/85">
               <li>
                 <button
                   type="button"
@@ -477,26 +469,26 @@ export default function App() {
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F43F5E]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
               Studio &amp; Maps
             </p>
-            <div className="mt-3 space-y-2 text-xs text-[#FFFFFF]/85">
+            <div className="mt-3 space-y-2 text-xs text-sky-100/85">
               <p className="flex items-start gap-2">
-                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#F43F5E]" />
+                <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-[#7FB3FF]" />
                 <span>{STUDIO_INFO.address}</span>
               </p>
               <p className="flex items-start gap-2">
-                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#F43F5E]" />
+                <Clock className="mt-0.5 h-4 w-4 shrink-0 text-[#7FB3FF]" />
                 <span>{STUDIO_INFO.operatingHours}</span>
               </p>
             </div>
           </div>
 
           <div>
-            <p className="text-xs font-bold uppercase tracking-wider text-[#F43F5E]">
+            <p className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
               GoSend, QRIS &amp; Kontak
             </p>
-            <p className="mt-3 text-xs leading-relaxed text-[#FFFFFF]/80">
+            <p className="mt-3 text-xs leading-relaxed text-sky-100/80">
               Menerima pembayaran instan <strong>QRIS</strong> dan pengiriman{' '}
               <strong>GoSend Instant / Same-Day / GoCar</strong>.
             </p>
@@ -504,15 +496,15 @@ export default function App() {
               href={`https://wa.me/${STUDIO_INFO.whatsappNumber}`}
               target="_blank"
               rel="noopener noreferrer"
-              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#1E3A8A] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#93C5FD] hover:text-[#0F172A]"
+              className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#93C5FD] hover:text-[#15284B]"
             >
-              <MessageCircle className="h-3.5 w-3.5 text-[#F43F5E]" />
+              <MessageCircle className="h-3.5 w-3.5 text-sky-200" />
               Chat WhatsApp Studio
             </a>
           </div>
         </div>
 
-        <div className="border-t border-white/10 px-4 py-4 text-center text-[11px] text-[#FFFFFF]/60">
+        <div className="border-t border-white/10 px-4 py-4 text-center text-[11px] text-sky-100/60">
           © 2026 {STUDIO_INFO.name} • {STUDIO_INFO.instagram}
         </div>
       </footer>
@@ -522,10 +514,10 @@ export default function App() {
           <button
             type="button"
             onClick={() => navigateToPage('kasir-checkout')}
-            className="flex w-full items-center justify-between rounded-full bg-[#0F172A] px-5 py-3.5 text-sm font-bold text-[#FFFFFF] shadow-xl"
+            className="flex w-full items-center justify-between rounded-full bg-[#15284B] px-5 py-3.5 text-sm font-bold text-white shadow-xl"
           >
             <span className="inline-flex items-center gap-2">
-              <ShoppingBag className="h-4 w-4 text-[#F43F5E]" />
+              <ShoppingBag className="h-4 w-4 text-[#7FB3FF]" />
               {cartCount} Item di Keranjang
             </span>
             <span>{formatIDR(cartSubtotal)} • Ke Kasir</span>
@@ -534,7 +526,7 @@ export default function App() {
       )}
 
       {toastMessage && (
-        <div className="fixed bottom-6 right-6 z-50 rounded-full bg-[#1E3A8A] px-5 py-2.5 text-xs font-bold text-white shadow-lg">
+        <div className="fixed bottom-6 right-6 z-50 rounded-full bg-[#2563EB] px-5 py-2.5 text-xs font-bold text-white shadow-lg">
           {toastMessage}
         </div>
       )}
