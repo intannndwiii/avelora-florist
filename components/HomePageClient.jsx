@@ -10,6 +10,7 @@ import BouquetBuilder from './studio3d/BouquetBuilder';
 import CartDrawer from './checkout/CartDrawer';
 import CheckoutModal from './checkout/CheckoutModal';
 import CustomerKasirPage from './pages/CustomerKasirPage';
+import AccountPage from './pages/AccountPage';
 import CustomerOrdersHelpPage from './pages/CustomerOrdersHelpPage';
 import Navbar from './common/Navbar';
 import SignatureCatalog from './storefront/SignatureCatalog';
@@ -25,7 +26,7 @@ import { parseAdminLocation } from './admin/routes/adminRoutes';
 import { OPEN_ORDER_SLOTS, STUDIO_INFO } from '../lib/data/floristData';
 import { formatIDR } from '../lib/formatters';
 
-const CART_STORAGE_KEY = 'avelora_open_order_cart_v1';
+const CART_STORAGE_KEY = 'avelora_cart_v2';
 const SESSION_STORAGE_KEY = 'avelora_session_v1';
 
 function resolveCustomerRoute() {
@@ -37,6 +38,7 @@ function resolveCustomerRoute() {
   if (hash === '#/katalog' || hash === '#koleksi') return { page: 'catalog', authMode: 'login' };
   if (hash === '#/rangkai' || hash === '#builder') return { page: 'builder', authMode: 'login' };
   if (hash === '#/kasir') return { page: 'kasir-checkout', authMode: 'login' };
+  if (hash === '#/akun') return { page: 'akun', authMode: 'login' };
   if (hash === '#/pesanan') return { page: 'orders', authMode: 'login' };
   if (hash === '#/bantuan') return { page: 'help', authMode: 'login' };
   return { page: 'storefront', authMode: 'login' };
@@ -133,6 +135,9 @@ export default function App() {
     } else if (page === 'kasir-checkout') {
       setCurrentPage('kasir-checkout');
       window.location.hash = '#/kasir';
+    } else if (page === 'akun') {
+      setCurrentPage('akun');
+      window.location.hash = '#/akun';
     } else if (page === 'orders') {
       setCurrentPage('orders');
       window.location.hash = '#/pesanan';
@@ -152,8 +157,31 @@ export default function App() {
   };
 
   const handleAddToCart = (item) => {
-    setCartItems((prev) => [...prev, item]);
-    showToast(`${item.title} masuk ke keranjang`);
+    const itemTitle = item?.title || item?.name || item?.nama || 'Buket Avelora';
+    const itemPrice = Number(item?.unitPrice ?? item?.price ?? item?.harga ?? 0);
+    const addQty = Number(item?.quantity ?? item?.qty ?? 1);
+    const normalizedItem = {
+      ...item,
+      title: itemTitle,
+      name: itemTitle,
+      unitPrice: itemPrice,
+      price: itemPrice,
+      quantity: addQty,
+      qty: addQty,
+    };
+
+    setCartItems((prev) => {
+      const existingIndex = prev.findIndex((p) => p.id === normalizedItem.id);
+      if (existingIndex >= 0) {
+        return prev.map((p, idx) => {
+          if (idx !== existingIndex) return p;
+          const nextQty = Number(p.quantity ?? p.qty ?? 1) + addQty;
+          return { ...p, quantity: nextQty, qty: nextQty };
+        });
+      }
+      return [...prev, normalizedItem];
+    });
+    showToast(`${itemTitle} masuk ke keranjang`);
   };
 
   const handleUpdateQty = (itemId, nextQty) => {
@@ -162,7 +190,9 @@ export default function App() {
       return;
     }
     setCartItems((prev) =>
-      prev.map((item) => (item.id === itemId ? { ...item, quantity: nextQty } : item))
+      prev.map((item) =>
+        item.id === itemId ? { ...item, quantity: nextQty, qty: nextQty } : item
+      )
     );
   };
 
@@ -181,21 +211,32 @@ export default function App() {
     navigateToPage('auth', mode);
   };
 
-  const handleAuthSuccess = (user, persistSession) => {
+  const handleAuthSuccess = (user, persistSession = true) => {
     setCurrentUser(user);
-    if (persistSession) {
+    if (persistSession && user?.remember !== false) {
       try {
         localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(user));
       } catch {
         // Ignore storage errors
       }
     }
-    navigateToPage('studio');
     showToast(`Selamat datang, ${user.name}!`);
     if (returnToCheckout) {
       setReturnToCheckout(false);
       navigateToPage('kasir-checkout');
+    } else {
+      navigateToPage('akun');
     }
+  };
+
+  const handleUpdateUser = (updatedUser) => {
+    setCurrentUser(updatedUser);
+    try {
+      localStorage.setItem(SESSION_STORAGE_KEY, JSON.stringify(updatedUser));
+    } catch {
+      // Ignore storage errors
+    }
+    showToast('Profil akun berhasil diperbarui');
   };
 
   const handleLogout = () => {
@@ -218,8 +259,17 @@ export default function App() {
     }
   };
 
-  const cartCount = cartItems.reduce((sum, item) => sum + item.quantity, 0);
-  const cartSubtotal = cartItems.reduce((sum, item) => sum + item.unitPrice * item.quantity, 0);
+  const cartCount = cartItems.reduce(
+    (sum, item) => sum + (Number(item?.quantity ?? item?.qty ?? 0) || 0),
+    0
+  );
+  const cartSubtotal = cartItems.reduce(
+    (sum, item) =>
+      sum +
+      (Number(item?.unitPrice ?? item?.price ?? 0) || 0) *
+        (Number(item?.quantity ?? item?.qty ?? 0) || 0),
+    0
+  );
 
   // AREA KHUSUS KASIR STAF (/kasir/login, /kasir/pos, /kasir/payments, /kasir/history)
   if (adminRoute.isKasirRoute) {
@@ -317,27 +367,12 @@ export default function App() {
 
         {/* HALAMAN KHUSUS RANGKAI BUKET (#/rangkai) */}
         {currentPage === 'builder' && (
-          <>
-            <BackToStudioBar
-              onBackStudio={() => navigateToPage('studio')}
-              badgeText="Custom Bouquet & Gift"
-              title="Rangkai Sendiri & Cek Harga Per Tangkai"
-              subtitle="Pilih tangkai bunga, uang, sayuran, kopi, 7 warna kertas Korean wrap & kartu ucapan"
-              rightSlot={
-                <button
-                  type="button"
-                  onClick={() => setIsSpecialRoomOpen(true)}
-                  className="rounded-full border border-[#F43F5E]/60 bg-[#FAF4F6] px-4 py-2 text-xs font-bold text-[#1E3A8A] transition hover:bg-[#F43F5E]/25"
-                >
-                  Inspirasi Momen Spesial
-                </button>
-              }
-            />
-            <BouquetBuilder
-              onAddToCart={handleAddToCart}
-              onGoToKasir={() => navigateToPage('kasir-checkout')}
-            />
-          </>
+          <BouquetBuilder
+            onAddToCart={handleAddToCart}
+            onGoToKasir={() => navigateToPage('kasir-checkout')}
+            onBackStudio={() => navigateToPage('studio')}
+            onOpenSpecialRoom={() => setIsSpecialRoomOpen(true)}
+          />
         )}
 
         {/* HALAMAN LACAK PESANAN, STRUK & BUTUH BANTUAN (#/pesanan, #/bantuan) */}

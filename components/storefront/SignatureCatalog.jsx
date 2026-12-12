@@ -82,7 +82,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-16 pt-24 sm:px-6 lg:px-8">
+    <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
         {/* LEFT STICKY PREVIEW CARD (Cravely Split-Screen Style) */}
         <div className="lg:col-span-4">
@@ -98,7 +98,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                 <span className="absolute left-4 top-4 rounded-full bg-[#0F172A]/85 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#F8FAFC] backdrop-blur-xs">
                   Pratinjau Buket Terpilih
                 </span>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/90 via-[#0F172A]/40 to-transparent p-5">
+                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 pt-14">
                   <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide text-white">
                     {activePreview.name}
                   </h2>
@@ -143,15 +143,6 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
 
         {/* RIGHT PANEL: SEARCH, PILLS & 3-COLUMN COMPACT CARDS */}
         <div className="space-y-5 lg:col-span-8">
-          <div>
-            <h1 className="font-display text-3xl font-extrabold text-[#0F172A] sm:text-4xl">
-              Katalog Kami
-            </h1>
-            <p className="mt-1 text-xs text-[#0F172A]/70">
-              Pilih buket favoritmu atau klik kartu untuk melihat pratinjau detail di panel kiri.
-            </p>
-          </div>
-
           {/* Search & Sort */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
@@ -182,7 +173,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
           </div>
 
           {/* Category Pill Filters */}
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-nowrap gap-2 overflow-x-auto pb-1 [scrollbar-width:none] [-ms-overflow-style:none] [&::-webkit-scrollbar]:hidden">
             {categoryPills.map((cat) => {
               const active = selectedCategory === cat;
               return (
@@ -190,7 +181,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition ${
                     active
                       ? 'bg-[#1E3A8A] text-white shadow-xs'
                       : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#1E3A8A]'
@@ -210,13 +201,13 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                 <div
                   key={product.id}
                   onClick={() => setSelectedProduct(product)}
-                  className={`flex cursor-pointer flex-col justify-between rounded-2xl border bg-white p-3.5 shadow-xs transition ${
+                  className={`flex h-full cursor-pointer flex-col rounded-2xl border bg-white p-3.5 shadow-xs transition ${
                     isSelected
                       ? 'border-[#1E3A8A] ring-2 ring-[#1E3A8A]/20'
                       : 'border-[#E2E8F0] hover:border-[#F43F5E]'
                   }`}
                 >
-                  <div className="flex gap-3">
+                  <div className="mb-3 flex gap-3">
                     <img
                       src={resolveBouquetImage(product)}
                       alt={product.name}
@@ -236,7 +227,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                     </div>
                   </div>
 
-                  <div className="mt-3 flex items-center justify-between border-t border-[#F1F5F9] pt-2.5">
+                  <div className="mt-auto flex items-center justify-between border-t border-[#F1F5F9] pt-2.5">
                     <div>
                       <span className="block text-[9px] text-[#0F172A]/60">Harga</span>
                       <strong className="text-xs font-extrabold text-[#0F172A]">

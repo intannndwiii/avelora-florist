@@ -8,7 +8,7 @@ export default function BackToStudioBar({
   rightSlot = null,
 }) {
   return (
-    <div className="border-b border-[#343B34]/10 bg-white/90 backdrop-blur-sm">
+    <div className="border-b border-[#343B34]/10 bg-white/90 pt-24 backdrop-blur-sm">
       <div className="mx-auto flex max-w-7xl flex-col gap-3 px-4 py-4 sm:flex-row sm:items-center sm:justify-between sm:px-6 lg:px-8">
         <div className="flex flex-wrap items-center gap-3 text-left">
           <button
