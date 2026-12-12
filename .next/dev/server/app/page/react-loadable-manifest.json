@@ -1,9 +1,0 @@
-{
-  "[project]/components/storefront/StudioLocationSection.jsx [app-client] (ecmascript, next/dynamic entry)": {
-    "id": "[project]/components/storefront/StudioLocationSection.jsx [app-client] (ecmascript, next/dynamic entry)",
-    "files": [
-      "static/chunks/node_modules_leaflet_dist_leaflet-src_12ie3ghkoq3o4.js",
-      "static/chunks/components_storefront_StudioLocationSection_jsx_0hn134-ghw4nt._.js"
-    ]
-  }
-}
