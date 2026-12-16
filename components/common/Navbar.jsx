@@ -69,9 +69,15 @@ export default function Navbar({
 
   const firstName = currentUser?.name ? currentUser.name.split(' ')[0] : '';
   const safeCartCount = Number.isFinite(Number(cartCount)) ? Number(cartCount) : 0;
+  const isStaffOrAdmin = ['ADMIN', 'KASIR', 'PETUGAS', 'STAFF', 'STAF'].includes(
+    String(currentUser?.role || '').toUpperCase()
+  );
+  const visibleNavPages = isStaffOrAdmin
+    ? NAV_PAGES
+    : NAV_PAGES.filter((item) => item.page !== 'kasir');
 
   const currentTabObj =
-    NAV_PAGES.find((item) => item.page === currentPage) || NAV_PAGES[0];
+    visibleNavPages.find((item) => item.page === currentPage) || visibleNavPages[0];
 
   useEffect(() => {
     if (currentTabObj?.submenus?.length > 0) {
@@ -125,7 +131,7 @@ export default function Navbar({
             aria-label="Navigasi Utama"
             className="hidden h-full items-end gap-1 pt-2.5 md:flex"
           >
-            {NAV_PAGES.map((item, idx) => {
+            {visibleNavPages.map((item, idx) => {
               const active = currentPage === item.page;
               return (
                 <div key={item.page} className="flex h-full items-end">
@@ -146,8 +152,8 @@ export default function Navbar({
 
                   {/* Garis pemisah tipis antar tab tidak aktif */}
                   {!active &&
-                    idx < NAV_PAGES.length - 1 &&
-                    NAV_PAGES[idx + 1].page !== currentPage && (
+                    idx < visibleNavPages.length - 1 &&
+                    visibleNavPages[idx + 1].page !== currentPage && (
                       <span className="mb-4 h-3.5 w-[1px] bg-white/20" />
                     )}
                 </div>
@@ -192,17 +198,19 @@ export default function Navbar({
                         {currentUser.email}
                       </p>
                     </div>
-                    <button
-                      type="button"
-                      onClick={() => {
-                        setUserMenuOpen(false);
-                        handleSelectPage('kasir');
-                      }}
-                      className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
-                    >
-                      <ReceiptText className="h-3.5 w-3.5 text-[#1E3A8A]" />
-                      Ke Halaman Kasir
-                    </button>
+                    {isStaffOrAdmin && (
+                      <button
+                        type="button"
+                        onClick={() => {
+                          setUserMenuOpen(false);
+                          handleSelectPage('kasir');
+                        }}
+                        className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                      >
+                        <ReceiptText className="h-3.5 w-3.5 text-[#1E3A8A]" />
+                        Ke Halaman Kasir
+                      </button>
+                    )}
                     <button
                       type="button"
                       onClick={() => {
@@ -271,7 +279,7 @@ export default function Navbar({
         {mobileMenuOpen && (
           <div className="mt-2 rounded-2xl border border-slate-200 bg-white p-3 shadow-xl md:hidden">
             <div className="flex flex-col gap-1">
-              {NAV_PAGES.map((item) => {
+              {visibleNavPages.map((item) => {
                 const active = currentPage === item.page;
                 return (
                   <button
