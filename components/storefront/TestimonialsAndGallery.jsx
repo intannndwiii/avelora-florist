@@ -1,268 +1,250 @@
+'use client';
+
 import { useState } from 'react';
-import { Flower2, Quote, Sparkles, Star, X } from 'lucide-react';
-import RevealOnScroll from '../common/RevealOnScroll';
+import { motion } from 'framer-motion';
+import { Award, Flower2, Quote, Sparkles, Star } from 'lucide-react';
 
 const TESTIMONIALS = [
   {
-    initials: 'NS',
-    name: 'Nadia Salsabila',
-    meta: 'Kemang • Custom 7 Tangkai',
-    quote:
-      'Suka banget bisa atur sendiri harga per tangkainya! Aku padukan Mawar Pink sama Tulip Peach pakai kertas Dusty Rose, hasilnya rapi banget.',
-  },
-  {
-    initials: 'RP',
-    name: 'Raka Pratama',
-    meta: 'SCBD • GoSend Instant',
-    quote:
-      'Bayarnya tinggal scan QRIS, terus Gojek jemput dari Kemang ke kantor dalam 45 menit. Bunganya masih segar dan kartu ucapannya cantik.',
-  },
-  {
-    initials: 'AM',
-    name: 'Alya Maharani',
-    meta: 'Senopati • Hadiah Wisuda',
-    quote:
-      'Fitur cek rute Maps & estimasi ongkir Gojek sebelum checkout ngebantu banget, jadi langsung tau total biayanya dari awal.',
-  },
-  {
-    initials: 'CW',
+    id: 'clara',
     name: 'Clara Wijaya',
-    meta: 'Dharmawangsa • Buket Sayuran',
+    initials: 'CW',
+    role: 'Buket Sayuran',
+    place: 'Dharmawangsa',
     quote:
-      'Unik banget pesen buket bahan dapur & sayuran pakai Kraft Vintage wrap, dikemas rapi dan langsung jadi pusat perhatian pas housewarming.',
+      'Unik banget pesan buket bahan dapur & sayuran pakai Kraft Vintage wrap, dikemas rapi dan langsung jadi pusat perhatian pas housewarming.',
   },
   {
-    initials: 'BS',
+    id: 'bimo',
     name: 'Bimo Santoso',
-    meta: 'Kemang Timur • Buket Uang',
+    initials: 'BS',
+    role: 'Buket Uang',
+    place: 'Kemang Timur',
     quote:
       'Slot rangkai uangnya rapi banget tanpa melipat uang kertasnya, dipadukan Sage Olive wrap kelihatan mewah untuk hadiah ulang tahun Mama.',
   },
   {
-    initials: 'TL',
+    id: 'tania',
     name: 'Tania Larasati',
-    meta: 'Depok • Buket Kopi & Boneka',
+    initials: 'TL',
+    role: 'Buket Kopi & Boneka',
+    place: 'Depok',
     quote:
-      'Kartu ucapan wax seal-nya elegan banget! Pilihan 7 warna kertas Korean wrap-nya bikin gampang menyesuaikan sama tema acara.',
+      'Kartu ucapan wax seal-nya elegan banget! Pilihan 7 warna kertas korean wrap-nya bikin gampang menyesuaikan sama tema acara.',
+  },
+  {
+    id: 'nadia',
+    name: 'Nadia Salsabila',
+    initials: 'NS',
+    role: 'Custom 7 Tangkai',
+    place: 'Kemang',
+    quote:
+      'Suka banget bisa atur sendiri harga per tangkainya! Aku padukan Mawar Pink sama Tulip Peach pakai kertas Dusty Rose, hasilnya rapi banget.',
+  },
+  {
+    id: 'raka',
+    name: 'Raka Pratama',
+    initials: 'RP',
+    role: 'GoSend Instant',
+    place: 'SCBD',
+    quote:
+      'Bayarnya tinggal scan QRIS, terus Gojek jemput dari Kemang ke kantor dalam 45 menit. Bunganya masih segar dan kartu ucapannya cantik.',
+  },
+  {
+    id: 'alya',
+    name: 'Alya Maharani',
+    initials: 'AM',
+    role: 'Hadiah Spesial',
+    place: 'Senopati',
+    quote:
+      'Fitur cek rute Maps & estimasi ongkir sebelum checkout ngebantu banget ngatur bujet dan waktu kirim biar pas sampai di hari istimewa.',
   },
 ];
 
-const STUDIO_HIGHLIGHTS = [
+const GALLERY_ITEMS = [
   {
-    id: 'hl-stems',
-    title: 'Etalase Tangkai Segar',
-    caption: 'Bunga dipilah setiap pagi di chiller agar mekar tahan lama hingga 5–7 hari.',
-    badge: 'Fresh Chiller',
-    palette: ['#B83344', '#F2A382', '#8FB3D9'],
+    id: 'g1',
+    title: 'Buket Bunga Nuansa Biru',
+    category: 'Signature Fresh',
+    img: '/images/bouquets/Buket Bunga Nuansa Biru.jpg',
   },
   {
-    id: 'hl-paper',
-    title: '7 Warna Kertas Korea',
-    caption: 'Cellophane matte, linen, hingga kraft artisan dipadukan pita satin senada.',
-    badge: 'Korean Wrap',
-    palette: ['#D4A39B', '#2C2C2C', '#C5B4D9'],
+    id: 'g2',
+    title: 'Birthday Bouquet Edition',
+    category: 'Celebration',
+    img: '/images/bouquets/birthday-bouquet.jpg',
   },
   {
-    id: 'hl-card',
-    title: 'Kartu Ucapan Wax Seal',
-    caption: 'Pesan personal Anda dicetak rapi di kertas bertekstur atau tulis tangan.',
-    badge: 'Free Card',
-    palette: ['#FAF7F0', '#C8A878', '#1E3A8A'],
+    id: 'g3',
+    title: 'Beauty & Gift Bouquet',
+    category: 'Gift Set',
+    img: '/images/bouquets/beauty-bouquet.jpg',
   },
   {
-    id: 'hl-delivery',
-    title: 'QRIS & Pengiriman GoSend',
-    caption: 'Pembayaran instan QRIS terverifikasi cepat dan siap meluncur lewat Gojek.',
-    badge: 'Same-Day',
-    palette: ['#1E3A8A', '#E8A825', '#FAF6EE'],
+    id: 'g4',
+    title: 'Kitchen & Fresh Craft',
+    category: 'Custom Unique',
+    img: '/images/bouquets/Buket bumbu dapur.jpg',
   },
 ];
+
+function TestimonialCharacterCard({ item }) {
+  return (
+    <div className="group relative flex w-[310px] shrink-0 flex-col justify-between rounded-tl-[38px] rounded-tr-[16px] rounded-bl-[16px] rounded-br-[38px] border border-[#7FB3FF]/80 bg-gradient-to-b from-white via-[#F8FBFF] to-[#EBF4FF] p-5 shadow-[0_10px_28px_-10px_rgba(37,99,235,0.22)] transition-all duration-300 hover:-translate-y-1.5 hover:border-[#2563EB] hover:shadow-[0_18px_36px_-10px_rgba(29,78,216,0.32)] sm:w-[340px]">
+      {/* AKSEN PITA BIRU DI POJOK ATAS */}
+      <div className="pointer-events-none absolute right-5 top-0 h-2.5 w-14 rounded-b-full bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1E3A8A] opacity-85 transition-all duration-300 group-hover:w-20" />
+
+      <div>
+        <div className="flex items-center justify-between gap-2">
+          <div className="inline-flex items-center gap-2">
+            <span className="flex h-8 w-8 items-center justify-center rounded-tl-2xl rounded-br-2xl rounded-tr-md rounded-bl-md bg-gradient-to-br from-[#2563EB] to-[#1E3A8A] text-white shadow-xs">
+              <Quote className="h-3.5 w-3.5" />
+            </span>
+            <span className="rounded-full border border-sky-200 bg-sky-50/90 px-2.5 py-0.5 text-[10px] font-bold text-[#1D4ED8]">
+              {item.role}
+            </span>
+          </div>
+
+          <div className="flex items-center gap-0.5 text-amber-400">
+            {Array.from({ length: 5 }).map((_, sIdx) => (
+              <Star key={sIdx} className="h-3.5 w-3.5 fill-amber-400 text-amber-400" />
+            ))}
+          </div>
+        </div>
+
+        <p className="mt-4 line-clamp-4 text-xs leading-relaxed text-slate-600">
+          &ldquo;{item.quote}&rdquo;
+        </p>
+      </div>
+
+      {/* KARAKTER BADGE NAMA & KOTA DI BAGIAN BAWAH */}
+      <div className="mt-5 flex items-center justify-between gap-2 border-t border-sky-200/70 pt-3.5">
+        <div className="flex min-w-0 items-center gap-3">
+          <div className="flex h-10 w-10 shrink-0 items-center justify-center rounded-tl-2xl rounded-br-2xl rounded-tr-lg rounded-bl-lg bg-gradient-to-br from-[#1D4ED8] via-[#2563EB] to-[#15284B] text-xs font-extrabold text-white shadow-sm ring-2 ring-sky-200">
+            {item.initials}
+          </div>
+          <div className="min-w-0">
+            <p className="truncate text-xs font-bold text-[#15284B]">{item.name}</p>
+            <p className="truncate text-[11px] font-medium text-[#2563EB]">{item.place}</p>
+          </div>
+        </div>
+
+        <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-sky-100/80 px-2 py-1 text-[10px] font-semibold text-[#15284B]">
+          <Flower2 className="h-3 w-3 text-[#2563EB]" />
+          <span>Verified</span>
+        </span>
+      </div>
+    </div>
+  );
+}
 
 export default function TestimonialsAndGallery() {
-  const [activeCard, setActiveCard] = useState(null);
-  const dynamicReviews = (() => {
-    try {
-      const raw = localStorage.getItem('avelora_admin_store_v2');
-      if (!raw) return [];
-      const parsed = JSON.parse(raw);
-      return (parsed.reviews || [])
-        .filter((r) => r.status === 'Ditampilkan')
-        .map((r) => ({
-          id: r.id,
-          name: r.customerName,
-          role: r.productName,
-          quote: r.reply ? `${r.comment} — Balasan AVELORA: "${r.reply}"` : r.comment,
-          rating: r.rating || 5,
-        }));
-    } catch {
-      return [];
-    }
-  })();
-  const combined = [...dynamicReviews, ...TESTIMONIALS];
-  const marqueeItems = [...combined, ...combined];
+  const [isPaused, setIsPaused] = useState(false);
+  const loopedTestimonials = [...TESTIMONIALS, ...TESTIMONIALS];
 
   return (
-    <>
-      {/* SECTION 1: Warm Cream Boutique Showcase */}
-      <section className="relative overflow-hidden bg-[#EFE7DC] py-16 text-[#1B2432]">
-        <div
-          className="pointer-events-none absolute -right-28 -top-28 h-80 w-80 rounded-full bg-[#C87D7B]/15 blur-3xl"
-          aria-hidden="true"
-        />
-        <div
-          className="pointer-events-none absolute -bottom-24 -left-24 h-72 w-72 rounded-full bg-[#C8A96A]/15 blur-3xl"
-          aria-hidden="true"
-        />
+    <div className="w-full overflow-hidden bg-gradient-to-b from-[#EBF4FF] via-[#F5FAFF] to-[#E2EEFF] text-[#13264A]">
+      <style jsx>{`
+        @keyframes aveloraMarquee {
+          0% {
+            transform: translateX(0%);
+          }
+          100% {
+            transform: translateX(-50%);
+          }
+        }
+        .avelora-marquee-track {
+          display: flex;
+          width: max-content;
+          animation: aveloraMarquee 34s linear infinite;
+        }
+        .avelora-marquee-track.is-paused {
+          animation-play-state: paused;
+        }
+      `}</style>
 
-        <div className="relative mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealOnScroll>
-            <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
-              <div className="text-left">
-                <p className="text-xs font-semibold uppercase tracking-[0.22em] text-[#C87D7B]">
-                  Atelier Showcase
-                </p>
-                <h2 className="font-display mt-1 text-3xl font-bold text-[#1B2432] sm:text-4xl">
-                  Detail Kualitas Studio AVELORA
-                </h2>
+      {/* SECTION TESTIMONI BERJALAN */}
+      <section className="py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-3 md:flex-row md:items-end">
+            <div>
+              <div className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white px-3 py-1 text-[10px] font-bold uppercase tracking-[0.22em] text-[#2563EB] shadow-2xs">
+                <Sparkles className="h-3 w-3" />
+                <span>CERITA PELANGGAN AVELORA</span>
               </div>
-              <p className="text-xs text-[#5C5650]">
-                Klik kartu untuk melihat standar pengerjaan &amp; layanan studio kami
-              </p>
+              <h2 className="mt-2.5 font-serif text-3xl font-bold text-[#15284B] sm:text-4xl">
+                Testimoni Pelanggan
+              </h2>
             </div>
-          </RevealOnScroll>
 
-          <div className="mt-7 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {STUDIO_HIGHLIGHTS.map((card, idx) => (
-              <RevealOnScroll key={card.id} delayMs={idx * 90}>
-                <button
-                  type="button"
-                  onClick={() => setActiveCard(card)}
-                  className="group flex h-full w-full flex-col justify-between rounded-2xl border border-[#D8CBB8] bg-[#FFFDF9] p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-1.5 hover:border-[#C87D7B] hover:shadow-lg"
-                >
-                  <div className="flex items-center justify-between">
-                    <div className="flex items-center gap-1.5">
-                      {card.palette.map((hex, i) => (
-                        <span
-                          key={`${card.id}-${i}`}
-                          className="h-4 w-4 rounded-full border border-slate-200 shadow-xs"
-                          style={{ backgroundColor: hex }}
-                        />
-                      ))}
-                    </div>
-                    <span className="inline-flex items-center gap-1 rounded-full bg-[#F7F3EE] px-2.5 py-0.5 text-[10px] font-semibold text-[#C87D7B]">
-                      <Sparkles className="h-3 w-3" />
-                      {card.badge}
-                    </span>
-                  </div>
+            <p className="text-xs font-medium text-sky-900/75">
+              Arahkan kursor ke kartu testimoni untuk menjeda aliran
+            </p>
+          </div>
+        </div>
 
-                  <div className="mt-7">
-                    <h3 className="font-display text-2xl font-bold text-[#1B2432] transition-colors group-hover:text-[#C87D7B]">
-                      {card.title}
-                    </h3>
-                    <p className="mt-1.5 text-xs leading-relaxed text-[#5C5650]">
-                      {card.caption}
-                    </p>
-                  </div>
-                </button>
-              </RevealOnScroll>
+        {/* JALUR BERJALAN */}
+        <div
+          className="relative mt-8 w-full overflow-hidden py-3"
+          onMouseEnter={() => setIsPaused(true)}
+          onMouseLeave={() => setIsPaused(false)}
+        >
+          <div className="pointer-events-none absolute inset-y-0 left-0 z-10 w-10 bg-gradient-to-r from-[#EFF6FF] to-transparent sm:w-20" />
+          <div className="pointer-events-none absolute inset-y-0 right-0 z-10 w-10 bg-gradient-to-l from-[#EFF6FF] to-transparent sm:w-20" />
+
+          <div className={`avelora-marquee-track gap-4 px-2 ${isPaused ? 'is-paused' : ''}`}>
+            {loopedTestimonials.map((item, idx) => (
+              <TestimonialCharacterCard key={`${item.id}-${idx}`} item={item} />
             ))}
           </div>
         </div>
       </section>
 
-      {/* SECTION 2: Horizontal Marquee Customer Testimonials */}
-      <section className="overflow-hidden border-y border-[#0F172A]/10 bg-[#FFFFFF] py-14">
+      {/* SECTION GALERI RANGKAIAN BIRU */}
+      <section className="border-t border-sky-200/80 bg-gradient-to-b from-[#DCEBFF] to-[#CFE3FF] py-12">
         <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
-          <RevealOnScroll>
-            <div className="flex flex-col justify-between gap-2 text-left sm:flex-row sm:items-end">
-              <div>
-                <p className="text-xs font-semibold uppercase tracking-[0.2em] text-[#1E3A8A]">
-                  Cerita Pelanggan AVELORA
-                </p>
-                <h2 className="font-display mt-1 text-3xl font-bold text-[#0F172A] sm:text-4xl">
-                  Testimoni Pelanggan
-                </h2>
-              </div>
-              <p className="text-xs text-[#0F172A]/65">
-                Arahkan kursor pada kartu ulasan untuk menjeda aliran testimoni
-              </p>
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <span className="inline-flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-[0.2em] text-[#1D4ED8]">
+                <Award className="h-3.5 w-3.5 text-[#2563EB]" />
+                <span>GALERI STUDIO</span>
+              </span>
+              <h3 className="mt-1 font-serif text-2xl font-bold text-[#15284B]">
+                Koleksi Pilihan Avelora
+              </h3>
             </div>
-          </RevealOnScroll>
-        </div>
+            <p className="text-xs text-sky-900/75">
+              Sentuhan wrap biru lembut &amp; komposisi rapi untuk setiap momen
+            </p>
+          </div>
 
-        <div className="marquee-wrapper mt-7 overflow-hidden">
-          <div className="animate-marquee gap-5 px-4">
-            {marqueeItems.map((item, idx) => (
-              <article
-                key={`${item.name}-${idx}`}
-                className="flex w-[310px] shrink-0 flex-col justify-between rounded-2xl border border-[#0F172A]/10 bg-white p-5 text-left shadow-sm transition-all duration-300 hover:-translate-y-1 hover:border-[#93C5FD] hover:shadow-lg sm:w-[350px]"
+          <div className="mt-6 grid grid-cols-2 gap-4 lg:grid-cols-4">
+            {GALLERY_ITEMS.map((gal) => (
+              <motion.div
+                key={gal.id}
+                whileHover={{ y: -4 }}
+                className="group overflow-hidden rounded-tl-[28px] rounded-tr-[14px] rounded-bl-[14px] rounded-br-[28px] border border-sky-200 bg-white shadow-sm transition hover:border-[#2563EB] hover:shadow-lg"
               >
-                <div>
-                  <div className="flex items-center justify-between">
-                    <Quote className="h-5 w-5 text-[#F43F5E]" />
-                    <div className="flex items-center gap-0.5 text-amber-400">
-                      {[0, 1, 2, 3, 4].map((star) => (
-                        <Star key={star} className="h-3.5 w-3.5 fill-current" />
-                      ))}
-                    </div>
-                  </div>
-                  <p className="mt-3 text-xs leading-relaxed text-[#0F172A]/80">
-                    “{item.quote}”
+                <div className="aspect-square w-full overflow-hidden bg-sky-50">
+                  <img
+                    src={gal.img}
+                    alt={gal.title}
+                    className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                  />
+                </div>
+                <div className="p-3">
+                  <span className="rounded-full bg-sky-100 px-2.5 py-0.5 text-[10px] font-bold text-[#1D4ED8]">
+                    {gal.category}
+                  </span>
+                  <p className="mt-1.5 line-clamp-1 text-xs font-bold text-[#15284B]">
+                    {gal.title}
                   </p>
                 </div>
-
-                <div className="mt-4 flex items-center gap-3 border-t border-[#0F172A]/10 pt-3">
-                  <span className="flex h-9 w-9 shrink-0 items-center justify-center rounded-full bg-[#93C5FD]/25 text-xs font-bold text-[#1E3A8A]">
-                    {item.initials}
-                  </span>
-                  <div>
-                    <h4 className="text-xs font-bold text-[#0F172A]">{item.name}</h4>
-                    <p className="text-[11px] text-[#0F172A]/60">{item.meta}</p>
-                  </div>
-                </div>
-              </article>
+              </motion.div>
             ))}
           </div>
         </div>
       </section>
-
-      {activeCard && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/65 p-4 backdrop-blur-sm">
-          <div className="relative w-full max-w-lg overflow-hidden rounded-3xl bg-white shadow-2xl">
-            <button
-              type="button"
-              onClick={() => setActiveCard(null)}
-              aria-label="Tutup pratinjau"
-              className="absolute right-4 top-4 z-10 flex h-9 w-9 items-center justify-center rounded-full bg-white/95 text-[#0F172A] shadow-md hover:bg-[#FFFFFF]"
-            >
-              <X className="h-4 w-4" />
-            </button>
-
-            <div className="flex h-52 flex-col items-center justify-center bg-gradient-to-br from-[#1E3A8A] to-[#93C5FD] p-6">
-              <div className="flex items-center gap-3">
-                {activeCard.palette.map((hex, idx) => (
-                  <span
-                    key={`modal-${idx}`}
-                    className="h-10 w-10 rounded-full border-2 border-white shadow-md"
-                    style={{ backgroundColor: hex }}
-                  />
-                ))}
-              </div>
-              <Flower2 className="mt-4 h-10 w-10 text-[#FFFFFF]" />
-            </div>
-
-            <div className="p-6 text-left">
-              <span className="inline-block rounded-full bg-[#FFFFFF] px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-[#1E3A8A]">
-                {activeCard.badge}
-              </span>
-              <h3 className="font-display mt-2 text-2xl font-bold text-[#0F172A]">
-                {activeCard.title}
-              </h3>
-              <p className="mt-1.5 text-sm text-[#0F172A]/75">{activeCard.caption}</p>
-            </div>
-          </div>
-        </div>
-      )}
-    </>
+    </div>
   );
 }

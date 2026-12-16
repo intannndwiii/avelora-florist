@@ -1,189 +1,199 @@
-import { Flower2, Heart, Sparkles } from 'lucide-react';
+'use client';
+
+import { motion } from 'framer-motion';
+import { Award, Flower2, Gift, PackageCheck, ShieldCheck, Sparkles, Truck } from 'lucide-react';
 
 const PROCESS_STEPS = [
   {
-    no: '01',
+    step: '01',
     title: 'Pilih Bahan',
     desc: 'Bunga segar harian, uang pelindung rapi, snack, cokelat, boneka, hingga skincare pilihan.',
-    img: '/images/bouquets/flower-bouquet.jpg',
+    img: '/images/bouquets/Buket Bunga Nuansa Biru.jpg',
+    Icon: Flower2,
   },
   {
-    no: '02',
+    step: '02',
     title: 'Rangkai & Padukan',
     desc: 'Dirangkai langsung oleh florist berpengalaman dengan komposisi warna harmonis.',
-    img: '/images/bouquets/money-bouquet.jpg',
+    img: '/images/bouquets/birthday-bouquet.jpg',
+    Icon: Sparkles,
   },
   {
-    no: '03',
+    step: '03',
     title: 'Wrap & Pita',
     desc: 'Dibalut Korean matte wrap premium dengan pita satin serta kartu ucapan personal.',
-    img: '/images/bouquets/graduation-bouquet.jpg',
+    img: '/images/bouquets/beauty-bouquet.jpg',
+    Icon: Gift,
   },
   {
-    no: '04',
+    step: '04',
     title: 'Kirim Hangat',
     desc: 'Dikemas aman dan dikirim cepat via GoSend Instant / Same-Day ke tangan penerima.',
-    img: '/images/bouquets/birthday-bouquet.jpg',
+    img: '/images/bouquets/Buket bumbu dapur.jpg',
+    Icon: Truck,
+  },
+];
+
+const QUALITY_CARDS = [
+  {
+    id: 'chiller',
+    badge: 'Fresh Chiller',
+    title: 'Etalase Tangkai Segar',
+    desc: 'Bunga dipilah setiap pagi di chiller agar mekar tahan lama hingga 5–7 hari.',
+    dots: ['bg-[#1E3A8A]', 'bg-[#2563EB]', 'bg-[#93C5FD]'],
+    accent: 'from-[#2563EB] to-[#60A5FA]',
+    targetPage: 'catalog',
+    Icon: Flower2,
+  },
+  {
+    id: 'wrap',
+    badge: 'Korean Wrap',
+    title: '7 Warna Kertas Korea',
+    desc: 'Cellophane matte, linen, hingga kraft artisan dipadukan pita satin senada.',
+    dots: ['bg-[#15284B]', 'bg-[#3B82F6]', 'bg-[#BAE6FD]'],
+    accent: 'from-[#1D4ED8] to-[#38BDF8]',
+    targetPage: 'builder',
+    Icon: PackageCheck,
+  },
+  {
+    id: 'card',
+    badge: 'Free Card',
+    title: 'Kartu Ucapan Wax Seal',
+    desc: 'Pesan personal Anda dicetak rapi di kertas bertekstur atau tulis tangan.',
+    dots: ['bg-[#60A5FA]', 'bg-[#1E40AF]', 'bg-[#E0F2FE]'],
+    accent: 'from-[#3B82F6] to-[#1E3A8A]',
+    targetPage: 'builder',
+    Icon: Award,
+  },
+  {
+    id: 'gosend',
+    badge: 'Same-Day',
+    title: 'QRIS & Pengiriman GoSend',
+    desc: 'Pembayaran instan QRIS terverifikasi cepat dan siap meluncur lewat Gojek.',
+    dots: ['bg-[#1E3A8A]', 'bg-[#0284C7]', 'bg-[#DBEAFE]'],
+    accent: 'from-[#0284C7] to-[#2563EB]',
+    targetPage: 'kasir-checkout',
+    Icon: ShieldCheck,
   },
 ];
 
 export default function StoryAndProcessSections({ onNavigatePage }) {
   return (
-    <>
-      {/* SECTION 2: Full-Bleed Brand Story Banner + 4 Stats */}
-      <section className="relative overflow-hidden bg-[#0F172A] text-white">
-        <img
-          src="/images/bouquets/flower-bouquet.jpg"
-          alt="AVELORA Studio"
-          className="absolute inset-0 h-full w-full object-cover opacity-30"
-        />
-        <div className="relative mx-auto max-w-5xl px-4 py-20 text-center sm:px-6">
-          <p className="font-display text-xl italic text-[#E2E8F0]">Avelora</p>
-          <h2 className="font-display mt-2 text-3xl font-extrabold leading-tight sm:text-5xl">
-            Setiap Rangkaian Merajut Cerita Istimewa
+    <div className="w-full bg-gradient-to-b from-[#F4F9FF] via-[#EBF4FF] to-[#E0EEFF] text-[#13264A]">
+      {/* BAGIAN 1: PROSES KAMI */}
+      <section className="mx-auto max-w-7xl px-4 py-14 sm:px-6 lg:px-8">
+        <div className="mx-auto max-w-2xl text-center">
+          <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-200 bg-white/90 px-3.5 py-1 text-[11px] font-bold uppercase tracking-widest text-[#1D4ED8] shadow-2xs">
+            <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
+            <span>Standar Perangkaian</span>
+          </span>
+          <h2 className="mt-3 font-serif text-3xl font-bold tracking-wide text-[#15284B] sm:text-4xl">
+            PROSES KAMI
           </h2>
-          <p className="mx-auto mt-4 max-w-2xl text-xs leading-relaxed text-white/85 sm:text-sm">
-            Dari studio kami di Kemang, Jakarta Selatan, kami memadukan bunga segar pilihan dengan
-            beragam gift kreatif—mulai dari uang, snack, boneka, hingga skincare.
+          <p className="mt-1.5 text-xs text-slate-600 sm:text-sm">
+            Dari bahan pilihan hingga buket istimewa di tangan orang tersayang.
           </p>
-          <div className="mt-7 flex flex-wrap justify-center gap-3">
-            <button
-              type="button"
-              onClick={() => onNavigatePage('catalog')}
-              className="rounded-full bg-[#F8FAFC] px-6 py-2.5 text-xs font-extrabold text-[#0F172A] shadow-md transition hover:bg-[#F43F5E]"
-            >
-              Lihat Katalog
-            </button>
-            <button
-              type="button"
-              onClick={() => onNavigatePage('builder')}
-              className="rounded-full bg-[#1E3A8A] px-6 py-2.5 text-xs font-extrabold text-white shadow-md transition hover:bg-[#2563EB]"
-            >
-              Rangkai Custom 3D
-            </button>
-          </div>
         </div>
 
-        {/* 4 Stats Strip */}
-        <div className="relative border-t border-white/15 bg-[#F8FAFC] text-[#0F172A]">
-          <div className="mx-auto grid max-w-5xl grid-cols-2 divide-x divide-[#E2E8F0] py-8 text-center sm:grid-cols-4">
-            {[
-              { val: '10+', label: 'Kategori Buket' },
-              { val: '100%', label: 'Bunga & Bahan Segar' },
-              { val: '12K+', label: 'Buket Terkirim', highlight: true },
-              { val: '2022', label: 'Berdiri di Jakarta' },
-            ].map((st) => (
-              <div key={st.label} className="px-4 py-2">
-                <p
-                  className={`font-display text-3xl font-extrabold ${
-                    st.highlight ? 'text-[#1E3A8A]' : 'text-[#0F172A]'
-                  }`}
-                >
-                  {st.val}
-                </p>
-                <p className="mt-1 text-[11px] font-semibold text-[#0F172A]/70">{st.label}</p>
-              </div>
-            ))}
-          </div>
+        <div className="mt-10 grid grid-cols-1 gap-7 sm:grid-cols-2 lg:grid-cols-4">
+          {PROCESS_STEPS.map((item, idx) => {
+            const StepIcon = item.Icon;
+            return (
+              <motion.div
+                key={item.step}
+                initial={{ opacity: 0, y: 14 }}
+                whileInView={{ opacity: 1, y: 0 }}
+                viewport={{ once: true, amount: 0.25 }}
+                transition={{ duration: 0.35, delay: idx * 0.06 }}
+                whileHover={{ y: -5 }}
+                className="group flex flex-col items-center rounded-3xl border border-sky-200/90 bg-white/90 p-5 text-center shadow-sm transition hover:border-[#2563EB]/60 hover:shadow-xl"
+              >
+                <div className="relative">
+                  <div className="h-28 w-28 overflow-hidden rounded-full border-4 border-[#93C5FD]/80 bg-sky-50 shadow-md transition duration-300 group-hover:scale-105 group-hover:border-[#2563EB]">
+                    <img
+                      src={item.img}
+                      alt={item.title}
+                      className="h-full w-full object-cover"
+                    />
+                  </div>
+                  <span className="absolute -bottom-1 -right-1 flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-gradient-to-br from-[#2563EB] to-[#15284B] text-[11px] font-extrabold text-white shadow">
+                    {item.step}
+                  </span>
+                </div>
+
+                <div className="mt-4 inline-flex items-center gap-1.5 text-[#1D4ED8]">
+                  <StepIcon className="h-4 w-4" />
+                  <h3 className="text-sm font-bold text-[#15284B]">{item.title}</h3>
+                </div>
+
+                <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{item.desc}</p>
+              </motion.div>
+            );
+          })}
         </div>
       </section>
 
-      {/* SECTION 3: Cerita Kami Collage + Value Cards */}
-      <section className="bg-[#F8FAFC] py-16 text-center text-[#0F172A]">
-        <div className="mx-auto max-w-5xl px-4 sm:px-6">
-          <p className="text-[11px] font-extrabold uppercase tracking-[0.22em] text-[#1E3A8A]">
-            KISAH STUDIO AVELORA
-          </p>
-          <h2 className="font-display mt-1 text-3xl font-extrabold sm:text-4xl">
-            Selamat Datang di <span className="italic text-[#1E3A8A]">Cerita Kami</span>
-          </h2>
-
-          <div className="mt-8 grid grid-cols-1 gap-4 sm:grid-cols-3">
-            {[
-              '/images/bouquets/flower-bouquet.jpg',
-              '/images/bouquets/beauty-bouquet.jpg',
-              '/images/bouquets/chocolate-bouquet.jpg',
-            ].map((img, idx) => (
-              <img
-                key={img}
-                src={img}
-                alt={`Studio AVELORA ${idx + 1}`}
-                className={`h-52 w-full rounded-2xl border-4 border-white object-cover shadow-lg ${
-                  idx === 0 ? 'sm:-rotate-2' : idx === 2 ? 'sm:rotate-2' : ''
-                }`}
-              />
-            ))}
+      {/* BAGIAN 2: DETAIL KUALITAS STUDIO AVELORA */}
+      <section className="border-t border-sky-200/80 bg-gradient-to-br from-[#DCEBFF] via-[#EAF3FF] to-[#CFE3FF] py-14">
+        <div className="mx-auto max-w-7xl px-4 sm:px-6 lg:px-8">
+          <div className="flex flex-col justify-between gap-2 sm:flex-row sm:items-end">
+            <div>
+              <p className="text-[11px] font-bold uppercase tracking-[0.22em] text-[#2563EB]">
+                ATELIER SHOWCASE
+              </p>
+              <h2 className="mt-1 font-serif text-2xl font-bold text-[#15284B] sm:text-3xl">
+                Detail Kualitas Studio AVELORA
+              </h2>
+            </div>
+            <p className="text-xs font-medium text-sky-900/75">
+              Klik kartu untuk melihat standar pengerjaan &amp; layanan studio kami
+            </p>
           </div>
 
-          <p className="mx-auto mt-8 max-w-2xl text-sm leading-relaxed text-[#0F172A]/85">
-            Lahir dari keyakinan bahwa <strong>“Semua Bisa Dibuketkan”</strong>, AVELORA
-            menghadirkan hadiah personal yang memadukan estetika floral modern dengan item favorit
-            penerima.
-          </p>
-
-          <div className="mt-10 grid grid-cols-1 gap-4 text-center sm:grid-cols-3">
-            {[
-              { icon: Flower2, title: '100% Bahan Segar', desc: 'Sortir harian untuk bunga segar dan material wrap premium.' },
-              { icon: Sparkles, title: 'Dirangkai Tiap Hari', desc: 'Setiap buket dirangkai sesuai pesanan agar tiba dalam kondisi terbaik.' },
-              { icon: Heart, title: 'Pelayanan Hangat', desc: 'Tersedia konsultasi desain custom & pengiriman GoSend Same-Day.' },
-            ].map((v) => {
-              const Icon = v.icon;
+          <div className="mt-7 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+            {QUALITY_CARDS.map((card) => {
+              const CardIcon = card.Icon;
               return (
-                <div
-                  key={v.title}
-                  className="rounded-3xl border border-[#E2E8F0] bg-[#F1F5F9]/70 p-6"
+                <motion.button
+                  key={card.id}
+                  type="button"
+                  whileHover={{ y: -4 }}
+                  whileTap={{ scale: 0.98 }}
+                  onClick={() => onNavigatePage?.(card.targetPage)}
+                  className="group relative flex cursor-pointer flex-col justify-between overflow-hidden rounded-2xl border border-sky-200/90 bg-white/95 p-5 text-left shadow-sm transition hover:border-[#2563EB] hover:shadow-lg"
                 >
-                  <div className="mx-auto flex h-10 w-10 items-center justify-center rounded-full bg-[#1E3A8A]/10 text-[#1E3A8A]">
-                    <Icon className="h-5 w-5" />
+                  <div
+                    className={`absolute inset-x-0 top-0 h-1 bg-gradient-to-r ${card.accent}`}
+                  />
+
+                  <div>
+                    <div className="flex items-center justify-between gap-2">
+                      <div className="flex items-center gap-1.5">
+                        {card.dots.map((dotClass, i) => (
+                          <span key={i} className={`h-2.5 w-2.5 rounded-full ${dotClass}`} />
+                        ))}
+                      </div>
+                      <span className="inline-flex items-center gap-1 rounded-full border border-sky-200 bg-sky-50 px-2.5 py-0.5 text-[10px] font-bold text-[#1D4ED8] transition group-hover:bg-[#2563EB] group-hover:text-white">
+                        <CardIcon className="h-3 w-3" />
+                        <span>{card.badge}</span>
+                      </span>
+                    </div>
+
+                    <h3 className="mt-5 text-base font-bold text-[#15284B] transition group-hover:text-[#1D4ED8]">
+                      {card.title}
+                    </h3>
+                    <p className="mt-1.5 text-xs leading-relaxed text-slate-600">{card.desc}</p>
                   </div>
-                  <h3 className="mt-3 text-sm font-extrabold text-[#0F172A]">{v.title}</h3>
-                  <p className="mt-1.5 text-xs leading-relaxed text-[#0F172A]/70">{v.desc}</p>
-                </div>
+
+                  <span className="mt-4 inline-flex items-center text-[11px] font-bold text-[#2563EB] group-hover:underline">
+                    Lihat detail →
+                  </span>
+                </motion.button>
               );
             })}
           </div>
         </div>
       </section>
-
-      {/* SECTION 4: PROSES KAMI (Warm Cream #F7F3EE) */}
-      <section
-        className="bg-[#F7F3EE] py-16 text-center text-[#1B2432]"
-        style={{
-          backgroundImage:
-            'radial-gradient(rgba(180, 155, 130, 0.12) 1px, transparent 1px)',
-          backgroundSize: '20px 20px',
-        }}
-      >
-        <div className="mx-auto max-w-6xl px-4 sm:px-6">
-          <h2 className="font-display text-3xl font-extrabold tracking-wide text-[#1B2432] sm:text-4xl">
-            PROSES KAMI
-          </h2>
-          <p className="mt-2 text-xs text-[#5C5650]">
-            Dari bahan pilihan hingga buket istimewa di tangan orang tersayang.
-          </p>
-
-          <div className="mt-10 grid grid-cols-1 gap-8 sm:grid-cols-2 lg:grid-cols-4">
-            {PROCESS_STEPS.map((st) => (
-              <div key={st.no} className="flex flex-col items-center">
-                <div className="relative">
-                  <img
-                    src={st.img}
-                    alt={st.title}
-                    className="h-32 w-32 rounded-full border-4 border-[#C87D7B] object-cover shadow-md"
-                  />
-                  <span className="absolute -bottom-1 right-1 flex h-8 w-8 items-center justify-center rounded-full bg-[#C87D7B] text-xs font-extrabold text-white ring-2 ring-[#F7F3EE]">
-                    {st.no}
-                  </span>
-                </div>
-                <h3 className="mt-4 text-sm font-extrabold text-[#1B2432]">{st.title}</h3>
-                <p className="mt-1.5 max-w-xs text-xs leading-relaxed text-[#5C5650]">
-                  {st.desc}
-                </p>
-              </div>
-            ))}
-          </div>
-        </div>
-      </section>
-    </>
+    </div>
   );
 }

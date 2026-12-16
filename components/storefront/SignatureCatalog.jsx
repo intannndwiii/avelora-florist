@@ -1,5 +1,8 @@
+'use client';
+
 import { useEffect, useMemo, useState } from 'react';
-import { Eye, Search, ShoppingBag } from 'lucide-react';
+import { motion } from 'framer-motion';
+import { Eye, Search, ShoppingBag, Sparkles } from 'lucide-react';
 import { loadAveloraStore, STORE_UPDATED_EVENT } from '../../lib/aveloraStore';
 import { onBouquetImageError, resolveBouquetImage } from '../../lib/bouquetImages';
 import { formatIDR } from '../../lib/formatters';
@@ -82,40 +85,52 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
   };
 
   return (
-    <section className="mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
+    <section className="relative mx-auto max-w-7xl px-4 pb-16 pt-8 sm:px-6 lg:px-8">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-12">
-        {/* LEFT STICKY PREVIEW CARD (Cravely Split-Screen Style) */}
+        {/* LEFT STICKY PREVIEW CARD: ATELIER GLASS SHOWCASE BIRU */}
         <div className="lg:col-span-4">
           {activePreview && (
-            <div className="overflow-hidden rounded-3xl border border-[#F43F5E]/40 bg-[#1E3A8A] text-[#F8FAFC] shadow-2xl lg:sticky lg:top-24">
-              <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#0F172A]">
-                <img
-                  src={resolveBouquetImage(activePreview)}
-                  alt={activePreview.name}
-                  onError={onBouquetImageError}
-                  className="h-full w-full object-cover"
-                />
-                <span className="absolute left-4 top-4 rounded-full bg-[#0F172A]/85 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-[#F8FAFC] backdrop-blur-xs">
-                  Pratinjau Buket Terpilih
-                </span>
-                <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/85 via-black/45 to-transparent p-5 pt-14">
-                  <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide text-white">
-                    {activePreview.name}
-                  </h2>
-                  <p className="text-xs italic text-[#E2E8F0]">{activePreview.category}</p>
+            <motion.div
+              key={activePreview.id}
+              initial={{ opacity: 0.85, y: 8 }}
+              animate={{ opacity: 1, y: 0 }}
+              transition={{ duration: 0.3 }}
+              className="relative overflow-hidden rounded-3xl border border-[#93C5FD]/60 bg-gradient-to-b from-[#1D4ED8] via-[#1E3A8A] to-[#0F172A] text-[#F8FAFC] shadow-[0_20px_50px_-15px_rgba(29,78,216,0.45)] lg:sticky lg:top-24"
+            >
+              {/* Cahaya Spotlight Halus */}
+              <div className="pointer-events-none absolute -top-16 left-1/2 h-48 w-64 -translate-x-1/2 rounded-full bg-[#60A5FA]/30 blur-3xl animate-[spotlightDrift_7s_ease-in-out_infinite_alternate]" />
+
+              <div className="relative aspect-[4/4.2] w-full overflow-hidden bg-[#0F172A]/80 p-3 pb-0">
+                <div className="relative h-full w-full overflow-hidden rounded-2xl border border-sky-300/25 shadow-inner">
+                  <img
+                    src={resolveBouquetImage(activePreview)}
+                    alt={activePreview.name}
+                    onError={onBouquetImageError}
+                    className="h-full w-full object-cover transition duration-500 hover:scale-105"
+                  />
+                  <span className="absolute left-3.5 top-3.5 inline-flex items-center gap-1.5 rounded-full border border-sky-200/30 bg-[#0F172A]/80 px-3 py-1 text-[10px] font-extrabold uppercase tracking-wider text-sky-100 backdrop-blur-xs">
+                    <Sparkles className="h-3 w-3 text-sky-300" />
+                    <span>Pratinjau Buket Terpilih</span>
+                  </span>
+                  <div className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-[#0F172A]/95 via-[#0F172A]/55 to-transparent p-5 pt-14">
+                    <h2 className="font-display text-2xl font-extrabold uppercase tracking-wide text-white">
+                      {activePreview.name}
+                    </h2>
+                    <p className="text-xs font-medium text-sky-200">{activePreview.category}</p>
+                  </div>
                 </div>
               </div>
 
-              <div className="p-5">
+              <div className="relative z-10 p-5">
                 <div className="flex items-baseline justify-between gap-2">
-                  <span className="text-[11px] font-extrabold uppercase tracking-wider text-[#E2E8F0]">
+                  <span className="rounded-full border border-sky-300/25 bg-sky-400/15 px-2.5 py-0.5 text-[10px] font-extrabold uppercase tracking-wider text-sky-100">
                     {activePreview.category}
                   </span>
                   <span className="font-display text-2xl font-extrabold text-white">
                     {formatIDR(activePreview.price)}
                   </span>
                 </div>
-                <p className="mt-1.5 line-clamp-2 text-xs text-white/80">
+                <p className="mt-2 line-clamp-2 text-xs leading-relaxed text-sky-100/85">
                   {activePreview.description}
                 </p>
 
@@ -123,7 +138,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                   <button
                     type="button"
                     onClick={() => handleAdd(activePreview)}
-                    className="inline-flex flex-1 items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-[#1E3A8A] shadow-sm transition hover:bg-[#F8FAFC]"
+                    className="inline-flex flex-1 cursor-pointer items-center justify-center gap-1.5 rounded-full bg-white px-4 py-2.5 text-xs font-extrabold text-[#1D4ED8] shadow-md transition hover:-translate-y-0.5 hover:bg-sky-50"
                   >
                     <ShoppingBag className="h-3.5 w-3.5" />
                     + Masukkan Keranjang
@@ -131,28 +146,28 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                   <button
                     type="button"
                     onClick={onGoToBuilder}
-                    className="rounded-full border border-white/40 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-white/15"
+                    className="cursor-pointer rounded-full border border-sky-200/45 bg-sky-400/10 px-4 py-2.5 text-xs font-bold text-white transition hover:bg-sky-400/25"
                   >
                     Custom →
                   </button>
                 </div>
               </div>
-            </div>
+            </motion.div>
           )}
         </div>
 
-        {/* RIGHT PANEL: SEARCH, PILLS & 3-COLUMN COMPACT CARDS */}
+        {/* RIGHT PANEL: SEARCH, PILLS & 3-COLUMN FROSTED BLUE DISPLAY CARDS */}
         <div className="space-y-5 lg:col-span-8">
           {/* Search & Sort */}
           <div className="flex flex-col gap-3 sm:flex-row sm:items-center">
             <div className="relative flex-1">
-              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#0F172A]/50" />
+              <Search className="pointer-events-none absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-[#2563EB]" />
               <input
                 type="text"
                 value={searchTerm}
                 onChange={(e) => setSearchTerm(e.target.value)}
                 placeholder="Cari buket, bunga, uang, snack..."
-                className="w-full rounded-full border border-[#E2E8F0] bg-white py-2.5 pl-10 pr-4 text-xs font-medium text-[#0F172A] outline-none focus:border-[#1E3A8A]"
+                className="w-full rounded-full border border-sky-200 bg-white/95 py-2.5 pl-10 pr-4 text-xs font-medium text-[#15284B] shadow-2xs outline-none transition focus:border-[#2563EB] focus:ring-2 focus:ring-sky-200"
               />
             </div>
 
@@ -160,13 +175,13 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
               <select
                 value={sortBy}
                 onChange={(e) => setSortBy(e.target.value)}
-                className="rounded-full border border-[#E2E8F0] bg-white px-4 py-2.5 text-xs font-bold text-[#0F172A]"
+                className="cursor-pointer rounded-full border border-sky-200 bg-white/95 px-4 py-2.5 text-xs font-bold text-[#15284B] shadow-2xs outline-none transition focus:border-[#2563EB]"
               >
                 <option value="newest">Terbaru</option>
                 <option value="price-asc">Harga Terendah</option>
                 <option value="price-desc">Harga Tertinggi</option>
               </select>
-              <span className="rounded-full border border-[#E2E8F0] bg-white px-3.5 py-2.5 text-xs font-bold text-[#1E3A8A]">
+              <span className="rounded-full border border-sky-200 bg-gradient-to-r from-[#EFF6FF] to-[#DBEAFE] px-3.5 py-2.5 text-xs font-extrabold text-[#1D4ED8] shadow-2xs">
                 {filtered.length} Buket
               </span>
             </div>
@@ -181,10 +196,10 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                   key={cat}
                   type="button"
                   onClick={() => setSelectedCategory(cat)}
-                  className={`shrink-0 whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition ${
+                  className={`shrink-0 cursor-pointer whitespace-nowrap rounded-full px-4 py-1.5 text-xs font-bold transition ${
                     active
-                      ? 'bg-[#1E3A8A] text-white shadow-xs'
-                      : 'border border-[#E2E8F0] bg-white text-[#0F172A] hover:border-[#1E3A8A]'
+                      ? 'bg-gradient-to-r from-[#2563EB] to-[#1E3A8A] text-white shadow-sm'
+                      : 'border border-sky-200 bg-white/90 text-[#15284B] hover:border-[#2563EB] hover:bg-sky-50'
                   }`}
                 >
                   {cat}
@@ -193,7 +208,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
             })}
           </div>
 
-          {/* 3-Column Compact Product Grid */}
+          {/* 3-Column Frosted Glass Display Grid */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 xl:grid-cols-3">
             {filtered.map((product) => {
               const isSelected = activePreview?.id === product.id;
@@ -201,36 +216,45 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                 <div
                   key={product.id}
                   onClick={() => setSelectedProduct(product)}
-                  className={`flex h-full cursor-pointer flex-col rounded-2xl border bg-white p-3.5 shadow-xs transition ${
+                  className={`group relative flex h-full cursor-pointer flex-col overflow-hidden rounded-2xl border bg-gradient-to-b from-white via-[#F9FCFF] to-[#EBF4FF]/85 p-3.5 transition-all duration-300 hover:-translate-y-1 hover:shadow-[0_14px_28px_-10px_rgba(37,99,235,0.28)] ${
                     isSelected
-                      ? 'border-[#1E3A8A] ring-2 ring-[#1E3A8A]/20'
-                      : 'border-[#E2E8F0] hover:border-[#F43F5E]'
+                      ? 'border-[#2563EB] ring-2 ring-[#3B82F6]/30 shadow-md'
+                      : 'border-sky-200/90 hover:border-[#2563EB]'
                   }`}
                 >
+                  {/* Garis Aksen Biru Halus di Atas Kartu */}
+                  <div
+                    className={`pointer-events-none absolute inset-x-0 top-0 h-1 bg-gradient-to-r from-[#3B82F6] via-[#2563EB] to-[#1E3A8A] transition-opacity duration-300 ${
+                      isSelected ? 'opacity-100' : 'opacity-0 group-hover:opacity-100'
+                    }`}
+                  />
+
                   <div className="mb-3 flex gap-3">
-                    <img
-                      src={resolveBouquetImage(product)}
-                      alt={product.name}
-                      onError={onBouquetImageError}
-                      className="h-20 w-20 shrink-0 rounded-xl object-cover"
-                    />
+                    <div className="h-20 w-20 shrink-0 overflow-hidden rounded-xl border border-sky-200/80 bg-sky-50 shadow-2xs">
+                      <img
+                        src={resolveBouquetImage(product)}
+                        alt={product.name}
+                        onError={onBouquetImageError}
+                        className="h-full w-full object-cover transition duration-500 group-hover:scale-105"
+                      />
+                    </div>
                     <div className="min-w-0 flex-1">
-                      <span className="text-[9px] font-extrabold uppercase tracking-wider text-[#1E3A8A]">
+                      <span className="inline-block rounded-full bg-sky-100/90 px-2 py-0.5 text-[9px] font-extrabold uppercase tracking-wider text-[#1D4ED8]">
                         {product.category}
                       </span>
-                      <h3 className="mt-0.5 line-clamp-2 text-xs font-extrabold text-[#0F172A]">
+                      <h3 className="mt-1 line-clamp-2 text-xs font-extrabold text-[#15284B] transition group-hover:text-[#1D4ED8]">
                         {product.name}
                       </h3>
-                      <p className="mt-1 line-clamp-2 text-[10px] text-[#0F172A]/65">
+                      <p className="mt-1 line-clamp-2 text-[10px] leading-relaxed text-slate-600">
                         {product.description}
                       </p>
                     </div>
                   </div>
 
-                  <div className="mt-auto flex items-center justify-between border-t border-[#F1F5F9] pt-2.5">
+                  <div className="mt-auto flex items-center justify-between border-t border-sky-100 pt-2.5">
                     <div>
-                      <span className="block text-[9px] text-[#0F172A]/60">Harga</span>
-                      <strong className="text-xs font-extrabold text-[#0F172A]">
+                      <span className="block text-[9px] font-medium text-slate-400">Harga</span>
+                      <strong className="text-xs font-extrabold text-[#15284B]">
                         {formatIDR(product.price)}
                       </strong>
                     </div>
@@ -242,7 +266,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                           e.stopPropagation();
                           setSelectedProduct(product);
                         }}
-                        className="flex h-8 w-8 items-center justify-center rounded-full border border-[#E2E8F0] text-[#1E3A8A] hover:bg-[#F8FAFC]"
+                        className="flex h-8 w-8 cursor-pointer items-center justify-center rounded-full border border-sky-200 bg-white text-[#2563EB] transition hover:border-[#2563EB] hover:bg-sky-50"
                         aria-label="Pratinjau"
                       >
                         <Eye className="h-3.5 w-3.5" />
@@ -253,7 +277,7 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
                           e.stopPropagation();
                           handleAdd(product);
                         }}
-                        className="inline-flex items-center gap-1 rounded-full bg-[#1E3A8A] px-3 py-1.5 text-[11px] font-bold text-white hover:bg-[#0F172A]"
+                        className="inline-flex cursor-pointer items-center gap-1 rounded-full bg-gradient-to-r from-[#2563EB] to-[#1E3A8A] px-3 py-1.5 text-[11px] font-bold text-white shadow-2xs transition hover:brightness-110"
                       >
                         <ShoppingBag className="h-3 w-3" />
                         Tambah
@@ -266,6 +290,17 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
           </div>
         </div>
       </div>
+
+      <style jsx>{`
+        @keyframes spotlightDrift {
+          0% {
+            transform: translateX(-55%) scale(0.95);
+          }
+          100% {
+            transform: translateX(-45%) scale(1.08);
+          }
+        }
+      `}</style>
     </section>
   );
 }
