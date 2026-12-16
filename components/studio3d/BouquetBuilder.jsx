@@ -20,41 +20,223 @@ import {
 } from '../../lib/data/floristData';
 import { formatIDR } from '../../lib/formatters';
 
-function FlowerBloomIcon({ colorHex, accentHex }) {
+function FlowerArtwork({ flower }) {
+  const { id, colorHex } = flower;
+  const isTulip = id.includes('tulip');
+  const isSunflower = id.includes('sunflower');
+  const isHydrangea = id.includes('hydrangea');
+  const isRose = id.includes('rose');
+  const isBabyBreath = id === 'babys-breath';
+  const isEucalyptus = id === 'eucalyptus';
+
+  if (id === 'addon-plushie') {
+    return (
+      <g>
+        <circle cx="19" cy="21" r="9" fill="#A87962" />
+        <circle cx="45" cy="21" r="9" fill="#A87962" />
+        <circle cx="32" cy="35" r="20" fill="#C99A7D" />
+        <ellipse cx="32" cy="41" rx="12" ry="9" fill="#F4E3D5" />
+        <circle cx="26" cy="33" r="2" fill="#49352F" />
+        <circle cx="38" cy="33" r="2" fill="#49352F" />
+        <ellipse cx="32" cy="39" rx="3" ry="2" fill="#74514A" />
+        <path d="M29 44 Q32 47 35 44" fill="none" stroke="#74514A" strokeWidth="1.5" strokeLinecap="round" />
+      </g>
+    );
+  }
+
+  if (id === 'addon-money-slot') {
+    return (
+      <g>
+        <rect x="9" y="17" width="46" height="30" rx="4" fill="#6E9E78" stroke="#477253" strokeWidth="2" />
+        <rect x="14" y="22" width="36" height="20" rx="2" fill="none" stroke="#D8E9CC" strokeWidth="1.5" />
+        <circle cx="32" cy="32" r="8" fill="#D8E9CC" />
+        <path d="M32 25 V39 M35 28 Q32 25 29 28 Q27 31 32 32 Q37 33 35 37 Q32 40 29 37" fill="none" stroke="#477253" strokeWidth="1.6" strokeLinecap="round" />
+      </g>
+    );
+  }
+
+  if (id === 'addon-coffee') {
+    return (
+      <g>
+        <path d="M15 27 H45 L42 49 Q30 55 18 49 Z" fill="#C9875D" stroke="#80523A" strokeWidth="2" />
+        <path d="M45 31 H50 Q58 31 54 40 Q52 44 43 43" fill="none" stroke="#80523A" strokeWidth="3" />
+        <path d="M23 18 C19 13 27 12 23 7 M33 18 C29 13 37 12 33 7 M41 18 C37 13 45 12 41 7" fill="none" stroke="#A9A19A" strokeWidth="2" strokeLinecap="round" />
+        <path d="M18 29 H43" stroke="#F0D8B8" strokeWidth="2" />
+      </g>
+    );
+  }
+
+  if (id === 'addon-kitchen') {
+    return (
+      <g>
+        <path d="M31 19 C22 15 20 9 22 6 C28 8 31 12 32 17 C34 10 40 7 45 8 C44 15 39 19 33 21" fill="#6F946B" stroke="#4F7656" strokeWidth="1.5" />
+        <path d="M28 20 Q20 25 23 34 L32 53 L41 34 Q44 25 36 20 Z" fill="#E99257" stroke="#B7663E" strokeWidth="2" />
+        <path d="M29 29 L34 31 M27 37 L35 39 M30 45 L34 46" stroke="#F8C08A" strokeWidth="1.5" strokeLinecap="round" />
+      </g>
+    );
+  }
+
+  if (isTulip) {
+    return (
+      <g>
+        <path d="M32 50 C19 43 18 29 22 17 C27 18 31 24 32 32 C34 23 39 17 44 16 C51 31 45 44 32 50 Z" fill={colorHex} stroke="#9D5F55" strokeWidth="1" />
+        <path d="M32 43 C28 33 25 24 22 18 M32 43 C38 31 41 23 44 17" fill="none" stroke="#FFFFFF" strokeOpacity="0.55" strokeWidth="1.6" />
+        <path d="M32 48 C30 54 30 58 31 62" fill="none" stroke="#55785D" strokeWidth="2" />
+      </g>
+    );
+  }
+
+  if (isSunflower) {
+    return (
+      <g>
+        {Array.from({ length: 12 }).map((_, index) => (
+          <ellipse key={index} cx="32" cy="14" rx="5.5" ry="13" fill={colorHex} transform={`rotate(${index * 30} 32 32)`} />
+        ))}
+        <circle cx="32" cy="32" r="12" fill="#79582F" />
+        <circle cx="27" cy="28" r="1.7" fill="#D2AC67" />
+        <circle cx="36" cy="29" r="1.6" fill="#D2AC67" />
+        <circle cx="31" cy="35" r="1.7" fill="#D2AC67" />
+        <circle cx="38" cy="36" r="1.4" fill="#D2AC67" />
+      </g>
+    );
+  }
+
+  if (isHydrangea) {
+    return (
+      <g>
+        {[
+          [22, 21], [32, 16], [42, 21], [17, 31], [27, 29], [38, 29], [48, 32],
+          [22, 41], [33, 40], [43, 42],
+        ].map(([cx, cy]) => (
+          <g key={`${cx}-${cy}`}>
+            <circle cx={cx} cy={cy} r="7" fill={colorHex} />
+            <circle cx={cx - 1} cy={cy - 2} r="2" fill="#FFFFFF" opacity="0.55" />
+          </g>
+        ))}
+      </g>
+    );
+  }
+
+  if (isBabyBreath) {
+    return (
+      <g>
+        <path d="M32 60 C31 45 20 33 15 18 M31 45 C39 35 44 25 47 14 M30 51 C22 46 19 42 17 36 M36 39 C43 37 48 33 52 28" fill="none" stroke="#6F8A75" strokeWidth="1.5" strokeLinecap="round" />
+        {[
+          [15, 17], [20, 29], [16, 36], [24, 42], [47, 13], [43, 25], [51, 28],
+          [45, 35], [31, 31], [34, 20],
+        ].map(([cx, cy], index) => (
+          <g key={`${cx}-${cy}`}>
+            <circle cx={cx} cy={cy} r={index % 3 === 0 ? 4.5 : 3.5} fill="#FFFDF8" stroke="#D6D6C9" strokeWidth="0.8" />
+            <circle cx={cx} cy={cy} r="1.2" fill="#E6D69B" />
+          </g>
+        ))}
+      </g>
+    );
+  }
+
+  if (isEucalyptus) {
+    return (
+      <g>
+        <path d="M31 59 C32 44 28 31 32 12 M31 44 C23 39 18 33 15 25 M31 35 C39 31 43 25 47 18 M32 52 C39 49 44 44 48 38" fill="none" stroke="#5C765F" strokeWidth="1.8" strokeLinecap="round" />
+        <ellipse cx="20" cy="31" rx="8" ry="5" transform="rotate(35 20 31)" fill={colorHex} />
+        <ellipse cx="27" cy="42" rx="8" ry="5" transform="rotate(30 27 42)" fill={colorHex} />
+        <ellipse cx="41" cy="27" rx="8" ry="5" transform="rotate(-35 41 27)" fill={colorHex} />
+        <ellipse cx="42" cy="45" rx="8" ry="5" transform="rotate(-30 42 45)" fill={colorHex} />
+        <ellipse cx="31" cy="19" rx="7" ry="4.5" fill={colorHex} />
+      </g>
+    );
+  }
+
+  if (isRose) {
+    return (
+      <g>
+        <path d="M32 51 C16 49 11 36 17 25 C20 18 27 17 32 22 C30 11 42 8 49 18 C58 31 49 47 32 51 Z" fill={colorHex} />
+        <path d="M32 44 C23 42 21 34 26 29 C29 26 34 28 35 32 C40 24 48 30 44 37 C42 42 37 44 32 44 Z" fill={flower.accentHex} opacity="0.82" />
+        <path d="M31 37 C28 33 32 29 36 32 C40 35 36 40 32 40" fill="none" stroke="#A94C56" strokeWidth="2" strokeLinecap="round" />
+      </g>
+    );
+  }
+
+  return (
+    <g>
+      <path d="M32 60 C31 49 31 43 32 36" fill="none" stroke="#55785D" strokeWidth="2" strokeLinecap="round" />
+      <path d="M31 50 C25 45 20 47 20 51 C24 54 28 53 31 50 Z" fill="#78947A" />
+      <ellipse cx="32" cy="20" rx="7" ry="12" fill={colorHex} />
+      <ellipse cx="22" cy="27" rx="7" ry="11" transform="rotate(-50 22 27)" fill={colorHex} />
+      <ellipse cx="42" cy="27" rx="7" ry="11" transform="rotate(50 42 27)" fill={colorHex} />
+      <ellipse cx="26" cy="37" rx="7" ry="10" transform="rotate(-28 26 37)" fill={colorHex} />
+      <ellipse cx="38" cy="37" rx="7" ry="10" transform="rotate(28 38 37)" fill={colorHex} />
+      <circle cx="32" cy="30" r="5" fill={flower.accentHex} />
+    </g>
+  );
+}
+
+function FlowerBloomIcon({ flower }) {
   return (
     <div
       className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-avelora-charcoal/10 shadow-inner"
-      style={{ backgroundColor: accentHex }}
+      style={{ backgroundColor: flower.accentHex }}
     >
-      <svg viewBox="0 0 40 40" className="h-8 w-8" aria-hidden="true">
-        <path d="M20 21 L20 36" stroke="#4A5D4E" strokeWidth="2.4" strokeLinecap="round" />
-        <path d="M20 29 C16 26, 13 27, 13 30 C16 31, 19 30, 20 29 Z" fill="#6F8A75" />
-        <circle cx="20" cy="11" r="5" fill={colorHex} opacity="0.9" />
-        <circle cx="14" cy="15" r="5" fill={colorHex} opacity="0.85" />
-        <circle cx="26" cy="15" r="5" fill={colorHex} opacity="0.85" />
-        <circle cx="16" cy="20" r="4.6" fill={colorHex} opacity="0.95" />
-        <circle cx="24" cy="20" r="4.6" fill={colorHex} opacity="0.95" />
-        <circle cx="20" cy="16" r="3.8" fill="#FAF8F5" opacity="0.7" />
+      <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
+        <FlowerArtwork flower={flower} />
+      </svg>
+    </div>
+  );
+}
+
+function LiveBouquetFlower({ stem, position }) {
+  return (
+    <div
+      className="absolute z-10 transition-all duration-500"
+      title={stem.name}
+      style={{
+        left: `${position.left}%`,
+        top: `${position.top}%`,
+        transform: `translate(-50%, -50%) rotate(${position.rotate}deg) scale(${position.scale})`,
+      }}
+    >
+      <svg viewBox="0 0 64 64" className="h-12 w-12 drop-shadow-md sm:h-14 sm:w-14" aria-hidden="true">
+        <FlowerArtwork flower={stem} />
       </svg>
     </div>
   );
 }
 
 function BouquetVisualPreview({ selectedStems, paper }) {
-  const bloomDots = useMemo(() => {
-    const dots = [];
+  const bouquetBlooms = useMemo(() => {
+    const blooms = [];
     selectedStems.forEach((stem) => {
       const count = Math.min(stem.qty, 6);
       for (let i = 0; i < count; i += 1) {
-        dots.push({
+        blooms.push({
           key: `${stem.id}-${i}`,
-          colorHex: stem.colorHex,
-          name: stem.name,
+          stem,
         });
       }
     });
-    return dots.slice(0, 18);
+    return blooms.slice(0, 18);
   }, [selectedStems]);
+
+  const bloomPositions = [
+    { left: 27, top: 17, rotate: -20, scale: 0.92 },
+    { left: 42, top: 12, rotate: -8, scale: 1.04 },
+    { left: 58, top: 12, rotate: 8, scale: 1.02 },
+    { left: 73, top: 18, rotate: 18, scale: 0.94 },
+    { left: 20, top: 31, rotate: -28, scale: 0.86 },
+    { left: 36, top: 27, rotate: -12, scale: 1.08 },
+    { left: 51, top: 25, rotate: 0, scale: 1.12 },
+    { left: 65, top: 28, rotate: 12, scale: 1.05 },
+    { left: 82, top: 33, rotate: 25, scale: 0.86 },
+    { left: 31, top: 41, rotate: -18, scale: 0.9 },
+    { left: 46, top: 39, rotate: -5, scale: 1 },
+    { left: 61, top: 41, rotate: 8, scale: 0.98 },
+    { left: 75, top: 41, rotate: 20, scale: 0.82 },
+    { left: 23, top: 42, rotate: -22, scale: 0.78 },
+    { left: 40, top: 43, rotate: -10, scale: 0.82 },
+    { left: 55, top: 42, rotate: 5, scale: 0.88 },
+    { left: 68, top: 43, rotate: 15, scale: 0.78 },
+    { left: 50, top: 44, rotate: 0, scale: 0.72 },
+  ];
 
   return (
     <div className="relative flex flex-col items-center justify-center overflow-hidden rounded-2xl border border-[#343B34]/10 bg-gradient-to-b from-[#FFFFFF] to-[#E8D6C5]/60 px-4 py-6">
@@ -63,60 +245,94 @@ function BouquetVisualPreview({ selectedStems, paper }) {
       </div>
 
       <div className="relative flex h-44 w-44 items-center justify-center">
-        {/* Back wrapping paper wing */}
-        <div
-          className="absolute bottom-5 h-32 w-28 rotate-[-12deg] rounded-t-3xl rounded-b-xl border shadow-sm transition-colors duration-300"
-          style={{
-            backgroundColor: paper.innerHex,
-            borderColor: paper.borderHex,
-          }}
-        />
-        <div
-          className="absolute bottom-5 h-32 w-28 rotate-[12deg] rounded-t-3xl rounded-b-xl border shadow-sm transition-colors duration-300"
-          style={{
-            backgroundColor: paper.innerHex,
-            borderColor: paper.borderHex,
-          }}
-        />
+        {/* Live assembled flower cluster */}
+        {bouquetBlooms.length > 0 ? (
+          <div className="absolute left-1/2 top-[18px] z-10 h-[142px] w-[170px] -translate-x-1/2">
+            <svg
+              viewBox="0 0 170 142"
+              className="absolute inset-0 z-[5] h-full w-full overflow-visible"
+              aria-hidden="true"
+            >
+              <path
+                d="M 14 5 Q 85 25 156 5 L 111 88 Q 101 108 85 136 Q 69 108 59 88 Z"
+                fill={paper.innerHex}
+                fillOpacity="0.22"
+                stroke="white"
+                strokeOpacity="0.9"
+                strokeWidth="2.5"
+                strokeLinejoin="round"
+              />
+              <path
+                d="M 14 5 Q 39 52 59 88 M 156 5 Q 131 52 111 88"
+                fill="none"
+                stroke="white"
+                strokeOpacity="0.85"
+                strokeWidth="2"
+                strokeLinecap="round"
+              />
+              <path
+                d="M 14 5 Q 85 25 156 5"
+                fill="none"
+                stroke="white"
+                strokeOpacity="0.95"
+                strokeWidth="3"
+                strokeLinecap="round"
+              />
+              {bouquetBlooms.map((bloom, index) => {
+                const position = bloomPositions[index];
+                const x = (position.left / 100) * 170;
+                const y = (position.top / 100) * 142 + 12;
+                const tieX = 85 + (index % 3 - 1) * 3;
+                return (
+                  <path
+                    key={`stem-${bloom.key}`}
+                    d={`M ${x} ${y} C ${x + (tieX - x) * 0.15} ${y + 22}, ${tieX} 93, ${tieX} 123`}
+                    fill="none"
+                    stroke={bloom.stem.category === 'filler' ? '#78947A' : '#55785D'}
+                    strokeWidth={bloom.stem.category === 'filler' ? 1.4 : 2}
+                    strokeLinecap="round"
+                  />
+                );
+              })}
+              <path
+                d="M 84 119 C 70 108 64 116 75 122 C 65 127 72 133 84 125 C 97 133 105 127 95 122 C 106 116 99 108 86 119 Z"
+                fill="#D87991"
+                stroke="white"
+                strokeOpacity="0.8"
+                strokeWidth="1.2"
+              />
+              <path
+                d="M 79 124 L 77 136 L 85 131 L 92 137 L 90 124"
+                fill="#C96F88"
+                stroke="#B85E78"
+                strokeWidth="0.8"
+                strokeLinejoin="round"
+              />
+              <circle cx="85" cy="122" r="3.2" fill="#B85E78" />
+              <path
+                d="M 17 30 Q 85 45 153 30 L 111 88 Q 101 108 85 136 Q 69 108 59 88 Z"
+                fill={paper.colorHex}
+                fillOpacity="0.09"
+                stroke="white"
+                strokeOpacity="0.58"
+                strokeWidth="1.5"
+                strokeLinejoin="round"
+              />
+            </svg>
+            {bouquetBlooms.map((bloom, index) => (
+              <LiveBouquetFlower
+                key={bloom.key}
+                stem={bloom.stem}
+                position={bloomPositions[index]}
+              />
+            ))}
+          </div>
+        ) : (
+          <span className="absolute z-10 rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-avelora-charcoal/60 shadow-sm">
+            Pilih bunga dulu
+          </span>
+        )}
 
-        {/* Flower blooms cluster */}
-        <div className="relative z-10 -mt-10 flex max-w-[116px] flex-wrap items-center justify-center gap-1.5">
-          {bloomDots.length > 0 ? (
-            bloomDots.map((dot) => (
-              <span
-                key={dot.key}
-                title={dot.name}
-                className="inline-flex h-6 w-6 items-center justify-center rounded-full border border-black/15 shadow-sm transition-transform duration-200 hover:scale-110"
-                style={{ backgroundColor: dot.colorHex }}
-              >
-                <span className="h-2 w-2 rounded-full bg-white/60" />
-              </span>
-            ))
-          ) : (
-            <span className="rounded-full bg-white/85 px-3 py-1 text-xs font-medium text-avelora-charcoal/60 shadow-sm">
-              Pilih bunga dulu
-            </span>
-          )}
-        </div>
-
-        {/* Front cone wrap */}
-        <div
-          className="absolute bottom-2 z-20 flex h-24 w-24 items-end justify-center rounded-b-3xl border shadow-md transition-colors duration-300"
-          style={{
-            backgroundColor: paper.colorHex,
-            borderColor: paper.borderHex,
-            clipPath: 'polygon(0% 0%, 100% 0%, 72% 100%, 28% 100%)',
-          }}
-        >
-          <div className="mb-3 h-2 w-12 rounded-full bg-white/40" />
-        </div>
-
-        {/* Satin ribbon bow */}
-        <div className="absolute bottom-7 z-30 flex items-center gap-0.5">
-          <span className="h-2.5 w-3.5 rounded-full bg-avelora-rose shadow-sm" />
-          <span className="h-2.5 w-2.5 rounded-full bg-avelora-charcoal" />
-          <span className="h-2.5 w-3.5 rounded-full bg-avelora-rose shadow-sm" />
-        </div>
       </div>
 
       <div className="mt-2 text-center">
@@ -355,7 +571,7 @@ export default function BouquetBuilder({
                     }`}
                   >
                     <div className="flex items-start gap-3 text-left">
-                      <FlowerBloomIcon colorHex={flower.colorHex} accentHex={flower.accentHex} />
+                      <FlowerBloomIcon flower={flower} />
                       <div>
                         <div className="flex flex-wrap items-center gap-1.5">
                           <h4 className="text-sm font-bold text-avelora-charcoal">{flower.name}</h4>

@@ -180,56 +180,28 @@ function FloristProductionWorkspace({ adminUser }) {
         </div>
       </div>
 
-      {/* Low-Stock Alert Strip for Ingredients */}
-      <div className="rounded-3xl border border-[#FBCFE8] bg-white p-4 shadow-xs sm:p-5">
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <div className="flex items-center gap-2">
-            <span className="flex h-8 w-8 items-center justify-center rounded-xl bg-[#FFF1F2] text-[#F43F5E]">
+      {/* Compact 1-Line Low-Stock Alert Banner */}
+      {lowStockItems.length > 0 && (
+        <div className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-rose-200 bg-rose-50/90 px-4 py-2.5 shadow-xs">
+          <div className="flex items-center gap-2.5">
+            <span className="flex h-7 w-7 shrink-0 items-center justify-center rounded-xl bg-rose-100 text-rose-600">
               <AlertTriangle className="h-4 w-4" />
             </span>
-            <div>
-              <h2 className="text-sm font-extrabold text-[#0F172A]">
-                Peringatan Cepat Stok Bunga &amp; Wrap
-              </h2>
-              <p className="text-[11px] text-[#64748B]">
-                Bahan dengan stok mendekati batas minimum agar produksi tidak terhambat
-              </p>
-            </div>
+            <p className="text-xs font-bold text-[#0F172A]">
+              Peringatan Stok:{' '}
+              <span className="text-rose-600">{lowStockItems.length} bahan</span> mendekati batas
+              minimum.
+            </p>
           </div>
           <button
             type="button"
             onClick={() => navigateAdmin('/admin/inventory')}
-            className="inline-flex items-center gap-1 rounded-full bg-[#F0F9FF] px-3.5 py-1.5 text-xs font-bold text-[#1E3A8A] hover:bg-[#EFF6FF]"
+            className="inline-flex items-center gap-1 rounded-full bg-white px-3.5 py-1.5 text-xs font-bold text-[#1E3A8A] shadow-xs transition hover:bg-[#1E3A8A] hover:text-white"
           >
-            Kelola Stok <ArrowRight className="h-3.5 w-3.5" />
+            Cek Stok Bahan <ArrowRight className="h-3.5 w-3.5" />
           </button>
         </div>
-
-        <div className="mt-3 grid grid-cols-1 gap-2 sm:grid-cols-2 lg:grid-cols-3">
-          {lowStockItems.map((item) => (
-            <div
-              key={item.id}
-              className="flex items-center justify-between gap-3 rounded-2xl border border-[#F1F5F9] bg-[#FFF5F7]/60 px-3 py-2"
-            >
-              <div className="flex min-w-0 items-center gap-2.5">
-                <img
-                  src={resolveBouquetImage(item)}
-                  alt={item.name}
-                  onError={onBouquetImageError}
-                  className="h-10 w-10 shrink-0 rounded-xl object-cover"
-                />
-                <div className="min-w-0">
-                  <p className="truncate text-xs font-bold text-[#0F172A]">{item.name}</p>
-                  <p className="text-[10px] text-[#64748B]">Min. {item.minStock}</p>
-                </div>
-              </div>
-              <span className="shrink-0 rounded-full bg-[#FCE7F3] px-2.5 py-1 text-[11px] font-extrabold text-[#F43F5E]">
-                Sisa {item.stock}
-              </span>
-            </div>
-          ))}
-        </div>
-      </div>
+      )}
 
       {/* Kanban Production Columns */}
       <div
