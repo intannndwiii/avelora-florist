@@ -1,12 +1,17 @@
+'use client';
+
 import { useEffect, useRef, useState } from 'react';
 import {
   ChevronDown,
   Flower2,
+  HelpCircle,
   LogOut,
   Menu,
+  PackageSearch,
   ReceiptText,
   ShoppingBag,
   User,
+  UserCog,
   X,
 } from 'lucide-react';
 
@@ -100,17 +105,111 @@ export default function Navbar({
     onNavigatePage(page);
   };
 
+  const scrollToMatchingSection = (keywords = []) => {
+    const sections = Array.from(document.querySelectorAll('section, div[id]'));
+    const target = sections.find((el) => {
+      const idText = `${el.id || ''} ${el.textContent?.slice(0, 120) || ''}`.toLowerCase();
+      return keywords.some((kw) => idText.includes(kw));
+    });
+    if (target) {
+      target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+    }
+  };
+
   const handleSubClick = (subId) => {
     setSelectedSub(subId);
+    setMobileMenuOpen(false);
+
     if (onSelectSubmenu) {
       onSelectSubmenu(subId);
+    }
+
+    // Dispatch event global agar komponen Katalog / Builder ikut merespons filter/step
+    window.dispatchEvent(
+      new CustomEvent('avelora-submenu-change', {
+        detail: { page: currentPage, subId },
+      })
+    );
+
+    // 1. Submenu di Halaman Studio
+    if (subId === 'koleksi') {
+      handleSelectPage('catalog');
+      return;
+    }
+    if (subId === 'custom-info') {
+      if (currentPage !== 'studio') {
+        handleSelectPage('studio');
+        setTimeout(() => scrollToMatchingSection(['cara pesan', 'proses', 'rangkai']), 250);
+      } else {
+        scrollToMatchingSection(['cara pesan', 'proses', 'rangkai']);
+      }
+      return;
+    }
+    if (subId === 'lokasi') {
+      if (currentPage !== 'studio') {
+        handleSelectPage('studio');
+        setTimeout(() => scrollToMatchingSection(['lokasi', 'kemang', 'jam buka', 'maps']), 250);
+      } else {
+        scrollToMatchingSection(['lokasi', 'kemang', 'jam buka', 'maps']);
+      }
+      return;
+    }
+
+    // 2. Submenu di Halaman Katalog (Filter Kategori)
+    if (['all', 'flower', 'money', 'snack', 'graduation'].includes(subId)) {
+      if (currentPage !== 'catalog') {
+        handleSelectPage('catalog');
+      }
+      setTimeout(() => {
+        const buttons = Array.from(document.querySelectorAll('main button'));
+        const labelMap = {
+          all: 'semua',
+          flower: 'flower',
+          money: 'money',
+          snack: 'snack',
+          graduation: 'graduation',
+        };
+        const matchBtn = buttons.find((b) =>
+          b.textContent?.toLowerCase().includes(labelMap[subId])
+        );
+        matchBtn?.click();
+      }, 150);
+      return;
+    }
+
+    // 3. Submenu di Halaman Rangkai Custom (Step 1 - 3)
+    if (['step-1', 'step-2', 'step-3'].includes(subId)) {
+      if (currentPage !== 'builder') {
+        handleSelectPage('builder');
+      }
+      setTimeout(() => {
+        const stepMap = {
+          'step-1': ['jenis', 'tipe', 'isi buket', 'langkah 1'],
+          'step-2': ['kertas', 'wrap', 'warna', 'langkah 2'],
+          'step-3': ['ucapan', 'kartu', 'catatan', 'langkah 3'],
+        };
+        scrollToMatchingSection(stepMap[subId] || []);
+      }, 150);
+      return;
+    }
+
+    // 4. Submenu di Halaman Kasir / Checkout
+    if (subId === 'pengiriman' || subId === 'pembayaran') {
+      if (currentPage !== 'checkout' && currentPage !== 'kasir') {
+        handleSelectPage('checkout');
+      }
+      setTimeout(() => {
+        scrollToMatchingSection(
+          subId === 'pengiriman' ? ['pengiriman', 'gosend', 'kurir'] : ['qris', 'pembayaran', 'transfer']
+        );
+      }, 150);
     }
   };
 
   return (
     <header className="fixed inset-x-0 top-0 z-50 px-3 pt-2.5 sm:px-6">
       <div className="mx-auto max-w-6xl">
-        {/* PRIMARY BLUE FOLDER BAR (Seperti Referensi Atas) */}
+        {/* PRIMARY BLUE FOLDER BAR */}
         <div className="relative flex h-14 items-end justify-between rounded-2xl bg-gradient-to-r from-[#1E3A8A] via-[#2345A3] to-[#1E3A8A] px-4 shadow-md sm:px-6">
           {/* Kiri: Brand */}
           <button
@@ -126,7 +225,7 @@ export default function Navbar({
             </span>
           </button>
 
-          {/* Tengah: Folder Tabs (Tab Aktif Menonjol Putih & Menyatu ke Bawah) */}
+          {/* Tengah: Folder Tabs */}
           <nav
             aria-label="Navigasi Utama"
             className="hidden h-full items-end gap-1 pt-2.5 md:flex"
@@ -150,7 +249,6 @@ export default function Navbar({
                     <span>{item.label}</span>
                   </button>
 
-                  {/* Garis pemisah tipis antar tab tidak aktif */}
                   {!active &&
                     idx < visibleNavPages.length - 1 &&
                     visibleNavPages[idx + 1].page !== currentPage && (
@@ -189,7 +287,7 @@ export default function Navbar({
                 </button>
 
                 {userMenuOpen && (
-                  <div className="absolute right-0 mt-2 w-48 rounded-2xl border border-slate-200 bg-white p-1.5 text-left shadow-xl">
+                  <div className="absolute right-0 mt-2 w-52 rounded-2xl border border-slate-200 bg-white p-1.5 text-left shadow-xl">
                     <div className="border-b border-slate-100 px-3 py-2">
                       <p className="text-xs font-bold text-[#0F172A]">
                         {currentUser.name}
@@ -198,6 +296,43 @@ export default function Navbar({
                         {currentUser.email}
                       </p>
                     </div>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        handleSelectPage('akun');
+                      }}
+                      className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                      <UserCog className="h-3.5 w-3.5 text-[#1E3A8A]" />
+                      Profil Akun Saya
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        handleSelectPage('orders');
+                      }}
+                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                      <PackageSearch className="h-3.5 w-3.5 text-[#1E3A8A]" />
+                      Lacak Pesanan &amp; Struk
+                    </button>
+
+                    <button
+                      type="button"
+                      onClick={() => {
+                        setUserMenuOpen(false);
+                        handleSelectPage('help');
+                      }}
+                      className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                    >
+                      <HelpCircle className="h-3.5 w-3.5 text-[#1E3A8A]" />
+                      Pusat Bantuan &amp; Retur
+                    </button>
+
                     {isStaffOrAdmin && (
                       <button
                         type="button"
@@ -205,12 +340,14 @@ export default function Navbar({
                           setUserMenuOpen(false);
                           handleSelectPage('kasir');
                         }}
-                        className="mt-1 flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-slate-700 hover:bg-slate-50"
+                        className="flex w-full items-center gap-2 rounded-xl px-3 py-2 text-xs font-semibold text-[#1E3A8A] hover:bg-blue-50"
                       >
                         <ReceiptText className="h-3.5 w-3.5 text-[#1E3A8A]" />
-                        Ke Halaman Kasir
+                        Ke Halaman Kasir (POS)
                       </button>
                     )}
+
+                    <div className="my-1 border-t border-slate-100" />
                     <button
                       type="button"
                       onClick={() => {
@@ -252,7 +389,7 @@ export default function Navbar({
           </div>
         </div>
 
-        {/* SECONDARY LAYERED SUBMENU PILL (Kapsul Putih Melayang di Bawah Tab Aktif) */}
+        {/* SECONDARY LAYERED SUBMENU PILL */}
         <div className="hidden justify-center md:flex">
           <div className="-mt-1 inline-flex items-center gap-1.5 rounded-full border border-slate-200/90 bg-white px-3 py-1.5 shadow-md">
             {currentTabObj.submenus.map((sub) => {
@@ -296,6 +433,31 @@ export default function Navbar({
                   </button>
                 );
               })}
+
+              {/* Submenu di Mobile Drawer */}
+              {currentTabObj?.submenus?.length > 0 && (
+                <div className="mt-2 border-t border-slate-100 pt-2">
+                  <p className="px-3.5 pb-1 text-[10px] font-bold uppercase tracking-wider text-slate-400">
+                    Menu Cepat {currentTabObj.label}
+                  </p>
+                  <div className="flex flex-wrap gap-1.5 px-2">
+                    {currentTabObj.submenus.map((sub) => (
+                      <button
+                        key={sub.id}
+                        type="button"
+                        onClick={() => handleSubClick(sub.id)}
+                        className={`rounded-full px-3 py-1 text-[11px] font-semibold ${
+                          selectedSub === sub.id
+                            ? 'bg-[#1E3A8A] text-white'
+                            : 'bg-slate-100 text-slate-700'
+                        }`}
+                      >
+                        {sub.label}
+                      </button>
+                    ))}
+                  </div>
+                </div>
+              )}
             </div>
           </div>
         )}

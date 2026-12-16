@@ -2,12 +2,25 @@
 
 import { useState } from 'react';
 import { useRouter } from 'next/navigation';
-import { Lock, User, LogIn, Sparkles } from 'lucide-react';
+import Link from 'next/link';
+import {
+  Lock,
+  User,
+  LogIn,
+  Flower2,
+  ArrowLeft,
+  ShieldCheck,
+  Sparkles,
+  ShoppingCart,
+  Eye,
+  EyeOff,
+} from 'lucide-react';
 
 export default function LoginPage() {
   const router = useRouter();
-  const [username, setUsername] = useState('');
+  const [identifier, setIdentifier] = useState('');
   const [password, setPassword] = useState('');
+  const [showPass, setShowPass] = useState(false);
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
@@ -15,95 +28,298 @@ export default function LoginPage() {
     e.preventDefault();
     setError('');
     setLoading(true);
+
+    const cleanId = identifier.trim().toLowerCase();
+
     try {
+      // 1. Jika login menggunakan akun SPA Admin / Karyawan Florist (@avelora.id)
+      if (
+        cleanId === 'admin@avelora.id' ||
+        cleanId === 'florist@avelora.id' ||
+        cleanId === 'kasir@avelora.id'
+      ) {
+        // Validasi kredensial demo SPA
+        const validSpa =
+          (cleanId === 'admin@avelora.id' && password === 'aveloraAdmin2026') ||
+          (cleanId === 'florist@avelora.id' && password === 'florist2026') ||
+          (cleanId === 'kasir@avelora.id' && password === 'kasir2026');
+
+        if (!validSpa) {
+          setError('Email atau kata sandi akun staf tidak sesuai.');
+          setLoading(false);
+          return;
+        }
+
+        // Jika kasir@avelora.id, login ke sistem POS /kasir menggunakan akun kasir1
+        if (cleanId === 'kasir@avelora.id') {
+          const resPos = await fetch('/api/auth/login', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ username: 'kasir1', password: 'kasir123' }),
+          });
+          if (resPos.ok) {
+            router.push('/kasir');
+            router.refresh();
+            return;
+          }
+        }
+
+        // Arahkan ke workspace Admin / Florist pada SPA utama
+        window.location.href = '/#/admin/login';
+        return;
+      }
+
+      // 2. Login via API Database POS (kasir1, admin, petugas)
       const res = await fetch('/api/auth/login', {
         method: 'POST',
         headers: { 'Content-Type': 'application/json' },
-        body: JSON.stringify({ username, password }),
+        body: JSON.stringify({ username: identifier.trim(), password }),
       });
       const data = await res.json();
+
       if (!res.ok) {
-        setError(data.error || 'Gagal masuk');
+        setError(data.error || 'Username/email atau kata sandi salah.');
         setLoading(false);
         return;
       }
-      if (data.user.role === 'KASIR') {
+
+      if (data.user?.role === 'KASIR') {
         router.push('/kasir');
-      } else if (data.user.role === 'PETUGAS') {
-        router.push('/petugas');
       } else {
-        router.push('/admin');
+        // Role ADMIN atau PETUGAS dari database diarahkan ke workspace manajemen
+        window.location.href = '/#/admin/login';
       }
       router.refresh();
     } catch {
-      setError('Terjadi kesalahan jaringan');
+      setError('Terjadi kesalahan jaringan saat menghubungi server.');
       setLoading(false);
     }
   }
 
+  function fillDemo(userDemo, passDemo) {
+    setIdentifier(userDemo);
+    setPassword(passDemo);
+    setError('');
+  }
+
   return (
-    <div className="min-h-screen flex items-center justify-center bg-gradient-to-br from-rose-50 via-stone-50 to-amber-50 p-4">
-      <div className="w-full max-w-md bg-white rounded-2xl shadow-xl border border-stone-200/80 p-8">
-        <div className="text-center mb-8">
-          <div className="inline-flex items-center justify-center w-14 h-14 rounded-2xl bg-rose-100 text-rose-700 mb-4">
-            <Sparkles className="w-7 h-7" />
+    <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white font-sans">
+      {/* PANEL KIRI: Studio Workspace Portal (Seragam dengan /#/admin/login) */}
+      <div className="relative flex flex-col justify-between bg-gradient-to-br from-[#F4F8FF] via-[#E8F0FE] to-[#DCE8FD] p-8 sm:p-12 lg:p-14 overflow-hidden">
+        {/* Top Bar Kiri */}
+        <div className="flex items-center justify-between gap-4 z-10">
+          <div className="flex items-center gap-3">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-[#1E3A8A] text-white shadow-md">
+              <Flower2 className="h-5 w-5" />
+            </div>
+            <div>
+              <p className="font-serif text-lg font-bold tracking-[0.14em] text-[#0F172A] leading-none">
+                AVELORA
+              </p>
+              <p className="text-[10px] font-bold uppercase tracking-[0.18em] text-[#1E3A8A] mt-1">
+                STUDIO WORKSPACE PORTAL
+              </p>
+            </div>
           </div>
-          <h1 className="text-3xl font-bold text-stone-800 tracking-tight">AVELORA</h1>
-          <p className="text-sm text-stone-500 mt-1">Florist & Gift Studio — Sistem POS & Manajemen</p>
+
+          <Link
+            href="/"
+            className="inline-flex items-center gap-2 rounded-full bg-white/90 hover:bg-white px-4 py-2 text-xs font-bold text-[#1E3A8A] shadow-xs border border-blue-100 transition"
+          >
+            <ArrowLeft className="h-3.5 w-3.5" />
+            <span>Ke Toko 3D</span>
+          </Link>
         </div>
 
-        {error && (
-          <div className="mb-4 p-3 rounded-xl bg-red-50 border border-red-200 text-red-700 text-sm">
-            {error}
+        {/* Konten Utama Kiri */}
+        <div className="my-10 lg:my-0 z-10 max-w-xl">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/90 border border-blue-100 px-3.5 py-1.5 text-[11px] font-extrabold uppercase tracking-wider text-[#1E3A8A] shadow-2xs mb-5">
+            <Sparkles className="h-3.5 w-3.5 text-[#2563EB]" />
+            <span>SEMUA BISA DIBUKETKAN</span>
           </div>
-        )}
 
-        <form onSubmit={handleSubmit} className="space-y-4">
-          <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1.5">Username</label>
-            <div className="relative">
-              <User className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="text"
-                required
-                value={username}
-                onChange={(e) => setUsername(e.target.value)}
-                placeholder="Masukkan username"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm"
-              />
+          <h1 className="font-serif text-3xl sm:text-4xl lg:text-[42px] font-bold text-[#0F172A] leading-[1.18] tracking-tight">
+            Kelola Studio Buket Lebih Cerah, Rapi &amp; Real-Time.
+          </h1>
+
+          <p className="mt-4 text-sm sm:text-base text-slate-600 leading-relaxed">
+            Satu portal terpadu untuk <strong>Super Admin</strong>, <strong>Petugas Florist</strong>, dan <strong>Kasir POS</strong> — pantau produksi custom buket, transaksi toko, validasi stok otomatis, hingga laporan penjualan.
+          </p>
+
+          {/* 3 Kartu Peran Staf */}
+          <div className="mt-8 grid grid-cols-1 sm:grid-cols-3 gap-3.5">
+            <div className="rounded-2xl bg-white/90 backdrop-blur-xs border border-white p-4 shadow-xs">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#1E3A8A] mb-1.5">
+                <ShieldCheck className="h-4 w-4 text-[#2563EB] shrink-0" />
+                <span>Super Admin</span>
+              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Dashboard omzet, kelola katalog, verifikasi QRIS, &amp; laporan lengkap.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white/90 backdrop-blur-xs border border-white p-4 shadow-xs">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#1E3A8A] mb-1.5">
+                <Flower2 className="h-4 w-4 text-rose-500 shrink-0" />
+                <span>Petugas Florist</span>
+              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Papan antrean produksi buket, kartu ucapan, &amp; pantauan stok bunga.
+              </p>
+            </div>
+
+            <div className="rounded-2xl bg-white/90 backdrop-blur-xs border border-white p-4 shadow-xs">
+              <div className="flex items-center gap-1.5 text-xs font-extrabold text-[#1E3A8A] mb-1.5">
+                <ShoppingCart className="h-4 w-4 text-emerald-600 shrink-0" />
+                <span>Kasir POS</span>
+              </div>
+              <p className="text-[11px] text-slate-500 leading-relaxed">
+                Transaksi langsung di studio, struk belanja, &amp; rekap kas harian.
+              </p>
+            </div>
+          </div>
+        </div>
+
+        <div className="hidden lg:flex items-center justify-between text-[11px] font-medium text-slate-500 z-10">
+          <span>© 2026 AVELORA Florist &amp; Gift Studio</span>
+          <span>Unified Staff Portal</span>
+        </div>
+        <div className="pointer-events-none absolute -right-24 -bottom-24 h-80 w-80 rounded-full bg-blue-300/25 blur-3xl" />
+      </div>
+
+      {/* PANEL KANAN: Form Autentikasi Terpadu */}
+      <div className="flex items-center justify-center p-6 sm:p-10 lg:p-12 bg-white">
+        <div className="w-full max-w-md rounded-3xl border border-slate-200/80 bg-white p-7 sm:p-8 shadow-xl shadow-slate-200/50">
+          <div className="flex items-start justify-between mb-4">
+            <div>
+              <p className="text-[11px] font-extrabold uppercase tracking-[0.16em] text-rose-600">
+                AUTENTIKASI STAF
+              </p>
+              <h2 className="font-serif text-2xl sm:text-3xl font-bold text-[#0F172A] mt-1">
+                Masuk Studio AVELORA
+              </h2>
+            </div>
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl bg-blue-50 text-[#1E3A8A] border border-blue-100">
+              <Lock className="h-5 w-5" />
             </div>
           </div>
 
-          <div>
-            <label className="block text-sm font-medium text-stone-700 mb-1.5">Password</label>
-            <div className="relative">
-              <Lock className="w-4 h-4 text-stone-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
-              <input
-                type="password"
-                required
-                value={password}
-                onChange={(e) => setPassword(e.target.value)}
-                placeholder="Masukkan password"
-                className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-stone-300 focus:outline-none focus:ring-2 focus:ring-rose-500/30 focus:border-rose-500 text-sm"
-              />
-            </div>
+          <div className="mb-5 rounded-2xl bg-[#EFF6FF] border border-blue-100 px-4 py-3 text-xs text-[#1E3A8A] leading-relaxed">
+            Satu pintu masuk untuk seluruh tim. Sistem akan otomatis mengarahkan ke workspace <strong>Admin</strong>, <strong>Florist</strong>, atau <strong>Kasir POS</strong> sesuai akun.
           </div>
 
-          <button
-            type="submit"
-            disabled={loading}
-            className="w-full flex items-center justify-center gap-2 py-2.5 px-4 rounded-xl bg-rose-600 hover:bg-rose-700 text-white font-medium text-sm transition disabled:opacity-60"
-          >
-            <LogIn className="w-4 h-4" />
-            {loading ? 'Memproses...' : 'Masuk ke Sistem'}
-          </button>
-        </form>
+          {error && (
+            <div className="mb-4 rounded-xl bg-rose-50 border border-rose-200 px-3.5 py-2.5 text-xs font-bold text-rose-700">
+              {error}
+            </div>
+          )}
 
-        <div className="mt-6 pt-5 border-t border-stone-200 text-xs text-stone-500 space-y-1">
-          <p className="font-semibold text-stone-600">Akun Demo:</p>
-          <p>Kasir: <code className="bg-stone-100 px-1.5 py-0.5 rounded">kasir1</code> / <code className="bg-stone-100 px-1.5 py-0.5 rounded">kasir123</code></p>
-          <p>Petugas: <code className="bg-stone-100 px-1.5 py-0.5 rounded">petugas</code> / <code className="bg-stone-100 px-1.5 py-0.5 rounded">petugas123</code></p>
-          <p>Admin: <code className="bg-stone-100 px-1.5 py-0.5 rounded">admin</code> / <code className="bg-stone-100 px-1.5 py-0.5 rounded">admin123</code></p>
+          <form onSubmit={handleSubmit} className="space-y-4">
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Email atau Username Staf
+              </label>
+              <div className="relative">
+                <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type="text"
+                  required
+                  value={identifier}
+                  onChange={(e) => setIdentifier(e.target.value)}
+                  placeholder="admin@avelora.id / florist@avelora.id / kasir1"
+                  className="w-full pl-10 pr-4 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] text-sm font-medium text-slate-800 transition"
+                />
+              </div>
+            </div>
+
+            <div>
+              <label className="block text-xs font-bold text-slate-700 mb-1.5">
+                Kata Sandi
+              </label>
+              <div className="relative">
+                <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
+                <input
+                  type={showPass ? 'text' : 'password'}
+                  required
+                  value={password}
+                  onChange={(e) => setPassword(e.target.value)}
+                  placeholder="••••••••••••"
+                  className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] text-sm font-medium text-slate-800 transition"
+                />
+                <button
+                  type="button"
+                  onClick={() => setShowPass(!showPass)}
+                  className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
+                >
+                  {showPass ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
+                </button>
+              </div>
+            </div>
+
+            <button
+              type="submit"
+              disabled={loading}
+              className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1E3A8A] hover:bg-[#172554] text-white font-bold text-sm shadow-md shadow-blue-900/15 transition disabled:opacity-60"
+            >
+              <LogIn className="w-4 h-4" />
+              <span>{loading ? 'Memproses...' : 'Masuk ke Workspace AVELORA'}</span>
+            </button>
+          </form>
+
+          {/* 3 Kartu Akun Demo Klik Cepat */}
+          <div className="mt-6 pt-5 border-t border-slate-100 space-y-2">
+            <p className="text-[10px] font-extrabold uppercase tracking-[0.14em] text-slate-400">
+              AKUN DEMO UJI COBA (KLIK UNTUK ISI OTOMATIS)
+            </p>
+
+            <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => fillDemo('admin@avelora.id', 'aveloraAdmin2026')}
+                className="flex items-start justify-between rounded-2xl border border-blue-200 bg-[#F8FAFC] hover:bg-blue-50/70 p-3 text-left transition"
+              >
+                <div>
+                  <p className="text-xs font-extrabold text-[#1E3A8A]">Super Admin</p>
+                  <p className="text-[11px] font-medium text-slate-600 mt-0.5">
+                    admin@avelora.id
+                  </p>
+                  <p className="text-[10px] text-slate-400">PW: aveloraAdmin2026</p>
+                </div>
+                <span className="h-2 w-2 rounded-full bg-[#1E3A8A] mt-1" />
+              </button>
+
+              <button
+                type="button"
+                onClick={() => fillDemo('florist@avelora.id', 'florist2026')}
+                className="flex items-start justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-rose-50/50 p-3 text-left transition"
+              >
+                <div>
+                  <p className="text-xs font-extrabold text-rose-600">Petugas / Florist</p>
+                  <p className="text-[11px] font-medium text-slate-600 mt-0.5">
+                    florist@avelora.id
+                  </p>
+                  <p className="text-[10px] text-slate-400">PW: florist2026</p>
+                </div>
+                <span className="h-2 w-2 rounded-full bg-rose-500 mt-1" />
+              </button>
+            </div>
+
+            <button
+              type="button"
+              onClick={() => fillDemo('kasir1', 'kasir123')}
+              className="w-full flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 px-3.5 py-2.5 text-left transition"
+            >
+              <div>
+                <p className="text-xs font-extrabold text-emerald-800">Kasir POS Studio</p>
+                <p className="text-[11px] font-medium text-slate-600">
+                  User: <strong>kasir1</strong> • PW: <strong>kasir123</strong>
+                </p>
+              </div>
+              <span className="rounded-full bg-emerald-100 px-2.5 py-0.5 text-[10px] font-bold text-emerald-800">
+                Buka POS →
+              </span>
+            </button>
+          </div>
         </div>
       </div>
     </div>

@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Flower2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Flower2, ShieldCheck, Store } from 'lucide-react';
 import { navigateAdmin } from '../admin/routes/adminRoutes';
 
 export default function AuthPage({
@@ -23,7 +23,19 @@ export default function AuthPage({
   const handleSubmit = (e) => {
     e.preventDefault();
     const cleanEmail = formData.email.trim().toLowerCase();
-    if (cleanEmail.includes('admin') || cleanEmail.includes('dimas')) {
+
+    // Otomatis arahkan ke Portal Kasir jika email mengandung 'kasir'
+    if (cleanEmail.includes('kasir')) {
+      navigateAdmin('/kasir/login');
+      return;
+    }
+
+    // Otomatis arahkan ke Portal Admin/Karyawan jika email mengandung 'admin', 'karyawan', atau 'dimas'
+    if (
+      cleanEmail.includes('admin') ||
+      cleanEmail.includes('karyawan') ||
+      cleanEmail.includes('dimas')
+    ) {
       navigateAdmin('/admin/login');
       return;
     }
@@ -186,6 +198,31 @@ export default function AuthPage({
               <ArrowRight className="h-3.5 w-3.5" />
             </button>
           </form>
+
+          {/* Portal Pintasan Staf (Kasir, Admin & Karyawan) */}
+          <div className="mt-6 border-t border-slate-100 pt-4">
+            <p className="mb-2.5 text-center text-[10px] font-bold uppercase tracking-wider text-slate-400">
+              Akses Internal Studio AVELORA
+            </p>
+            <div className="grid grid-cols-2 gap-2">
+              <button
+                type="button"
+                onClick={() => navigateAdmin('/kasir/login')}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-bold text-[#1E3A8A] transition hover:border-[#1E3A8A] hover:bg-blue-50"
+              >
+                <Store className="h-3.5 w-3.5" />
+                <span>Login Kasir</span>
+              </button>
+              <button
+                type="button"
+                onClick={() => navigateAdmin('/admin/login')}
+                className="inline-flex items-center justify-center gap-1.5 rounded-full border border-slate-200 bg-slate-50 px-3 py-2 text-[11px] font-bold text-[#1E3A8A] transition hover:border-[#1E3A8A] hover:bg-blue-50"
+              >
+                <ShieldCheck className="h-3.5 w-3.5" />
+                <span>Admin &amp; Karyawan</span>
+              </button>
+            </div>
+          </div>
         </div>
 
         {/* RIGHT SIDE (55%): Aesthetic Bouquet Visual + Organic Wave Divider */}
