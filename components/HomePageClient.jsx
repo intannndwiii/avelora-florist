@@ -37,7 +37,7 @@ function resolveCustomerRoute() {
   if (hash === '#/studio') return { page: 'studio', authMode: 'login' };
   if (hash === '#/katalog' || hash === '#koleksi') return { page: 'catalog', authMode: 'login' };
   if (hash === '#/rangkai' || hash === '#builder') return { page: 'builder', authMode: 'login' };
-  if (hash === '#/kasir') return { page: 'kasir-checkout', authMode: 'login' };
+  if (hash === '#/checkout' || hash === '#/kasir') return { page: 'checkout', authMode: 'login' };
   if (hash === '#/akun') return { page: 'akun', authMode: 'login' };
   if (hash === '#/pesanan') return { page: 'orders', authMode: 'login' };
   if (hash === '#/bantuan') return { page: 'help', authMode: 'login' };
@@ -53,22 +53,10 @@ export default function App() {
   const [currentPage, setCurrentPage] = useState('storefront');
   const [authMode, setAuthMode] = useState('login');
 
-  const [cartItems, setCartItems] = useState(() => {
-    try {
-      const saved = localStorage.getItem(CART_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : [];
-    } catch {
-      return [];
-    }
-  });
-  const [currentUser, setCurrentUser] = useState(() => {
-    try {
-      const saved = localStorage.getItem(SESSION_STORAGE_KEY);
-      return saved ? JSON.parse(saved) : null;
-    } catch {
-      return null;
-    }
-  });
+  // State awal dikosongkan agar SSR Server dan Client cocok (mencegah Hydration Error)
+  const [isHydrated, setIsHydrated] = useState(false);
+  const [cartItems, setCartItems] = useState([]);
+  const [currentUser, setCurrentUser] = useState(null);
   const [returnToCheckout, setReturnToCheckout] = useState(false);
 
   const [selectedSlotId, setSelectedSlotId] = useState(OPEN_ORDER_SLOTS[0].id);
@@ -77,13 +65,34 @@ export default function App() {
   const [isSpecialRoomOpen, setIsSpecialRoomOpen] = useState(false);
   const [toastMessage, setToastMessage] = useState('');
 
+  // Muat data cart & session dari localStorage HANYA setelah komponen jalan di browser
   useEffect(() => {
+    try {
+      const savedCart = localStorage.getItem(CART_STORAGE_KEY);
+      if (savedCart) {
+        setCartItems(JSON.parse(savedCart));
+      }
+
+      const savedUser = localStorage.getItem(SESSION_STORAGE_KEY);
+      if (savedUser) {
+        setCurrentUser(JSON.parse(savedUser));
+      }
+    } catch {
+      // Ignore storage errors
+    } finally {
+      setIsHydrated(true);
+    }
+  }, []);
+
+  // Simpan cartItems ke localStorage hanya setelah proses load awal selesai (isHydrated === true)
+  useEffect(() => {
+    if (!isHydrated) return;
     try {
       localStorage.setItem(CART_STORAGE_KEY, JSON.stringify(cartItems));
     } catch {
       // Ignore storage quota errors
     }
-  }, [cartItems]);
+  }, [cartItems, isHydrated]);
 
   useEffect(() => {
     const syncRoute = () => {
@@ -132,9 +141,12 @@ export default function App() {
     } else if (page === 'builder') {
       setCurrentPage('builder');
       window.location.hash = '#/rangkai';
-    } else if (page === 'kasir-checkout') {
-      setCurrentPage('kasir-checkout');
-      window.location.hash = '#/kasir';
+    } else if (page === 'checkout' || page === 'kasir-checkout') {
+      setCurrentPage('checkout');
+      window.location.hash = '#/checkout';
+    } else if (page === 'kasir') {
+      window.location.href = '/kasir';
+      return;
     } else if (page === 'akun') {
       setCurrentPage('akun');
       window.location.hash = '#/akun';
@@ -223,7 +235,7 @@ export default function App() {
     showToast(`Selamat datang, ${user.name}!`);
     if (returnToCheckout) {
       setReturnToCheckout(false);
-      navigateToPage('kasir-checkout');
+      navigateToPage('checkout');
     } else {
       navigateToPage('akun');
     }
@@ -252,8 +264,8 @@ export default function App() {
   const handleNavigateZone = (zone) => {
     if (zone === 'catalog') {
       navigateToPage('catalog');
-    } else if (zone === 'cart' || zone === 'kasir-checkout') {
-      navigateToPage('kasir-checkout');
+    } else if (zone === 'cart' || zone === 'checkout' || zone === 'kasir-checkout') {
+      navigateToPage('checkout');
     } else if (zone === 'custom-room' || zone === 'builder') {
       navigateToPage('builder');
     } else if (zone === 'studio') {
@@ -282,17 +294,17 @@ export default function App() {
   }
 
   if (currentPage === 'storefront') {
-  return (
-    <div className="animate-page-enter">
-      <StorefrontPage
-        onEnterStudio={() => navigateToPage('studio')}
-        onOpenAuth={(mode) => handleOpenAuth(mode, false)}
-        currentUser={currentUser}
-        cartCount={cartCount}
-      />
-    </div>
-  );
-}
+    return (
+      <div className="animate-page-enter">
+        <StorefrontPage
+          onEnterStudio={() => navigateToPage('studio')}
+          onOpenAuth={(mode) => handleOpenAuth(mode, false)}
+          currentUser={currentUser}
+          cartCount={cartCount}
+        />
+      </div>
+    );
+  }
 
   if (currentPage === 'auth') {
     return (
@@ -341,7 +353,7 @@ export default function App() {
             />
             <StoryAndProcessSections onNavigatePage={navigateToPage} />
             <TestimonialsAndGallery />
-            <StudioLocationSection onGoToKasir={() => navigateToPage('kasir-checkout')} />
+            <StudioLocationSection onGoToKasir={() => navigateToPage('checkout')} />
           </>
         )}
 
@@ -356,7 +368,7 @@ export default function App() {
             <SignatureCatalog
               onAddToCart={handleAddToCart}
               onGoToBuilder={() => navigateToPage('builder')}
-              onGoToKasir={() => navigateToPage('kasir-checkout')}
+              onGoToKasir={() => navigateToPage('checkout')}
             />
           </>
         )}
@@ -376,7 +388,7 @@ export default function App() {
               onBackStudio={() => navigateToPage('studio')}
               badgeText="Layanan Pelanggan AVELORA"
               title="Lacak Pesanan, Struk Digital & Bantuan"
-              subtitle="Pantau 9 tahap pengiriman, unduh struk minimarket, ajukan retur, dan beri ulasan"
+              subtitle="Pantau progres rangkaian buket Anda, unduh struk digital, ajukan retur, dan beri ulasan"
             />
             <CustomerOrdersHelpPage
               initialTab={currentPage === 'help' ? 'help' : 'tracking'}
@@ -386,13 +398,22 @@ export default function App() {
           </>
         )}
 
-        {currentPage === 'kasir-checkout' && (
+        {currentPage === 'akun' && (
+          <AccountPage
+            currentUser={currentUser}
+            onUpdateUser={handleUpdateUser}
+            onLogout={handleLogout}
+            onBackStudio={() => navigateToPage('studio')}
+          />
+        )}
+
+        {currentPage === 'checkout' && (
           <>
             <BackToStudioBar
               onBackStudio={() => navigateToPage('studio')}
-              badgeText="Meja Kasir & POS"
-              title="Kasir, Estimasi GoSend & Pembayaran QRIS"
-              subtitle="Periksa keranjang belanja, cek ongkir GoSend/Maps, dan selesaikan QRIS instan"
+              badgeText="Checkout & Pengiriman"
+              title="Checkout, Estimasi Ongkir & Pembayaran QRIS"
+              subtitle="Periksa keranjang belanja, pilih pengiriman dalam atau luar kota, dan selesaikan QRIS instan"
             />
             <CustomerKasirPage
               items={cartItems}
@@ -459,10 +480,10 @@ export default function App() {
               <li>
                 <button
                   type="button"
-                  onClick={() => navigateToPage('kasir-checkout')}
+                  onClick={() => navigateToPage('checkout')}
                   className="hover:text-white hover:underline"
                 >
-                  Kasir, GoSend &amp; QRIS
+                  Checkout, Ongkir &amp; QRIS
                 </button>
               </li>
             </ul>
@@ -486,11 +507,12 @@ export default function App() {
 
           <div>
             <p className="text-xs font-bold uppercase tracking-wider text-[#93C5FD]">
-              GoSend, QRIS &amp; Kontak
+              Pengiriman, QRIS &amp; Kontak
             </p>
             <p className="mt-3 text-xs leading-relaxed text-sky-100/80">
-              Menerima pembayaran instan <strong>QRIS</strong> dan pengiriman{' '}
-              <strong>GoSend Instant / Same-Day / GoCar</strong>.
+              Menerima pembayaran instan <strong>QRIS</strong>, pengiriman{' '}
+              <strong>GoSend / GoCar (Jabodetabek)</strong>, serta ekspedisi{' '}
+              <strong>Paxel / JNE</strong> ke seluruh Indonesia.
             </p>
             <a
               href={`https://wa.me/${STUDIO_INFO.whatsappNumber}`}
@@ -509,18 +531,18 @@ export default function App() {
         </div>
       </footer>
 
-      {cartCount > 0 && !isCartOpen && !isCheckoutOpen && currentPage !== 'kasir-checkout' && (
+      {cartCount > 0 && !isCartOpen && !isCheckoutOpen && currentPage !== 'checkout' && (
         <div className="fixed bottom-4 left-4 right-4 z-30 md:hidden">
           <button
             type="button"
-            onClick={() => navigateToPage('kasir-checkout')}
+            onClick={() => navigateToPage('checkout')}
             className="flex w-full items-center justify-between rounded-full bg-[#15284B] px-5 py-3.5 text-sm font-bold text-white shadow-xl"
           >
             <span className="inline-flex items-center gap-2">
               <ShoppingBag className="h-4 w-4 text-[#7FB3FF]" />
               {cartCount} Item di Keranjang
             </span>
-            <span>{formatIDR(cartSubtotal)} • Ke Kasir</span>
+            <span>{formatIDR(cartSubtotal)} • Checkout</span>
           </button>
         </div>
       )}
@@ -539,7 +561,7 @@ export default function App() {
         onRemoveItem={handleRemoveItem}
         onProceedCheckout={() => {
           setIsCartOpen(false);
-          navigateToPage('kasir-checkout');
+          navigateToPage('checkout');
         }}
       />
 

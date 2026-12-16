@@ -7,5 +7,8 @@ export default async function KasirLayout({ children }) {
   if (!user) {
     redirect('/login');
   }
-  return <KasirShell user={user}>{children}</KasirShell>;
+
+  const plainUser = JSON.parse(JSON.stringify(user));
+
+  return <KasirShell user={plainUser}>{children}</KasirShell>;
 }
