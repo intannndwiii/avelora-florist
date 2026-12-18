@@ -20,7 +20,7 @@ import {
 import { formatIDR } from '../../lib/formatters';
 
 const CART_BUDDY_QUOTES = [
-  'Yuk cek pesananmu, tambahkan ucapan atau bonus hadiah kecil! 🌸',
+  'Yuk cek pesananmu, tambahkan ucapan atau bonus hadiah kecil! 🎁',
   'Bisa tambah/kurangi jumlah buket atau cek kartu ucapannya dulu ✨',
   'Klik aku kalau mau ngecek pesanan—tinggal selangkah lagi!',
 ];
@@ -31,8 +31,6 @@ const GIFT_ADDONS = [
     title: 'Lampu LED Buket',
     shortPrice: '+Rp 15k',
     unitPrice: 15000,
-    iconBg: 'from-amber-200 to-yellow-400',
-    iconColor: 'text-amber-900',
     iconType: 'led',
     paper: { name: 'Warm Fairy Light', colorHex: '#FDE68A', borderHex: '#F59E0B' },
     stems: [{ id: 'led-1', name: 'LED Warm White', qty: 1 }],
@@ -42,8 +40,6 @@ const GIFT_ADDONS = [
     title: 'Kartu Ucapan Premium',
     shortPrice: '+Rp 10k',
     unitPrice: 10000,
-    iconBg: 'from-rose-100 to-amber-100',
-    iconColor: 'text-rose-600',
     iconType: 'card',
     paper: { name: 'Ivory Textured', colorHex: '#FEF3C7', borderHex: '#D97706' },
     stems: [{ id: 'card-1', name: 'Amplop Wax Seal', qty: 1 }],
@@ -53,8 +49,6 @@ const GIFT_ADDONS = [
     title: 'Paper Bag Kado',
     shortPrice: '+Rp 12k',
     unitPrice: 12000,
-    iconBg: 'from-amber-100 to-orange-200',
-    iconColor: 'text-amber-800',
     iconType: 'bag',
     paper: { name: 'Kraft & Navy Ribbon', colorHex: '#DBEAFE', borderHex: '#2563EB' },
     stems: [{ id: 'bag-1', name: 'Paper Bag Tebal', qty: 1 }],
@@ -67,14 +61,14 @@ function ItemThumbnail({ item }) {
       <img
         src={item.image || item.imageUrl}
         alt={item.title}
-        className="h-14 w-14 shrink-0 rounded-xl border border-sky-200/80 object-cover shadow-2xs"
+        className="h-16 w-16 shrink-0 rounded-xl border border-slate-200/80 object-cover shadow-2xs"
       />
     );
   }
 
   return (
     <div
-      className="relative flex h-14 w-14 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-200/90 shadow-2xs"
+      className="relative flex h-16 w-16 shrink-0 items-center justify-center overflow-hidden rounded-xl border border-sky-200/90 shadow-2xs"
       style={{
         background: `linear-gradient(135deg, ${item.paper?.colorHex || '#DBEAFE'} 0%, #EFF6FF 100%)`,
       }}
@@ -166,12 +160,14 @@ export default function CartDrawer({
       <aside
         onPointerMove={handlePointerMove}
         onPointerLeave={handlePointerLeave}
-        className="relative z-10 flex h-full w-full max-w-md flex-col bg-gradient-to-b from-[#F4F8FF] via-[#F8FAFC] to-[#EFF6FF] shadow-2xl"
+        className="relative z-10 flex h-full w-full max-w-md flex-col bg-[#F8FAFC] shadow-2xl"
       >
-        {/* HEADER NAVY ELEGAN + KARAKTER ASISTEN KERANJANG */}
-        <div className="relative overflow-hidden border-b border-slate-700/60 bg-gradient-to-r from-[#182747] via-[#1E355E] to-[#15223C] px-5 py-4 text-white">
-          <div className="pointer-events-none absolute -right-10 -top-10 h-32 w-32 rounded-full bg-amber-200/15 blur-2xl" />
-          <div className="pointer-events-none absolute left-1/3 top-0 h-20 w-24 rounded-full bg-sky-400/15 blur-xl" />
+        {/* HEADER NAVY GELAP DENGAN DEKORASI CAHAYA HANGAT */}
+        <div className="relative overflow-hidden bg-gradient-to-b from-[#1A2744] via-[#22345A] to-[#1E2E4F] px-5 pb-4 pt-5 text-white">
+          <div className="pointer-events-none absolute -top-6 left-12 h-20 w-20 rounded-full bg-amber-200/20 blur-xl" />
+          <div className="pointer-events-none absolute right-14 top-1 h-16 w-16 rounded-full bg-amber-300/25 blur-lg" />
+          <div className="pointer-events-none absolute left-1/2 top-2 h-2 w-2 rounded-full bg-amber-200/80 shadow-[0_0_8px_#FDE68A]" />
+          <div className="pointer-events-none absolute right-24 top-4 h-1.5 w-1.5 rounded-full bg-amber-100/90 shadow-[0_0_6px_#FEF3C7]" />
 
           <div className="relative z-10 flex items-center justify-between gap-3">
             <div className="flex items-center gap-3 text-left">
@@ -186,28 +182,16 @@ export default function CartDrawer({
               >
                 <motion.div
                   key={`cart-buddy-${totalCount}-${buddyTap}`}
-                  animate={
-                    buddyTap > 0 || totalCount > 0
-                      ? { y: [0, -4, 0], rotate: [-1.5, 2, -1.5] }
-                      : { y: [0, -3, 0], rotate: [-1, 1, -1] }
-                  }
+                  animate={{ y: [0, -3, 0], rotate: [-1, 1, -1] }}
                   transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
                 >
                   <svg
                     viewBox="0 0 88 88"
                     className="h-14 w-14 drop-shadow-[0_6px_12px_rgba(15,23,42,0.45)]"
-                    aria-label="Karakter asisten keranjang buket biru"
+                    aria-label="Karakter asisten keranjang"
                   >
-                    <motion.circle
-                      cx="74"
-                      cy="18"
-                      r="3"
-                      fill="#FDE68A"
-                      animate={{ opacity: [0.4, 1, 0.4], scale: [0.85, 1.2, 0.85] }}
-                      transition={{ repeat: Infinity, duration: 2.1 }}
-                    />
                     <path d="M24 62 Q44 55 64 62 L68 82 H20 Z" fill="#EFF6FF" />
-                    <path d="M29 64 L59 64 L62 82 H26 Z" fill="#60A5FA" />
+                    <path d="M29 64 L59 64 L62 82 H26 Z" fill="#3B82F6" />
                     <circle cx="44" cy="36" r="17" fill="#FDE6D8" />
                     <path
                       d="M27 35 C27 17, 61 17, 61 35 C56 27, 32 27, 27 35 Z"
@@ -223,8 +207,8 @@ export default function CartDrawer({
                       <circle cx="38" cy="37" r="2.1" fill="#0F172A" />
                       <circle cx="50" cy="37" r="2.1" fill="#0F172A" />
                     </motion.g>
-                    <ellipse cx="33.5" cy="41.5" rx="3" ry="1.6" fill="#93C5FD" opacity="0.8" />
-                    <ellipse cx="54.5" cy="41.5" rx="3" ry="1.6" fill="#93C5FD" opacity="0.8" />
+                    <ellipse cx="33.5" cy="41.5" rx="3" ry="1.6" fill="#FDA4AF" opacity="0.7" />
+                    <ellipse cx="54.5" cy="41.5" rx="3" ry="1.6" fill="#FDA4AF" opacity="0.7" />
                     <path
                       d="M40 43.5 Q44 47.5 48 43.5"
                       stroke="#0F172A"
@@ -233,9 +217,9 @@ export default function CartDrawer({
                       fill="none"
                     />
                     <g transform="translate(30, 50)">
-                      <polygon points="4,10 24,10 14,28" fill="#DBEAFE" />
+                      <polygon points="4,10 24,10 14,28" fill="#FEF3C7" />
                       <circle cx="8" cy="7" r="5" fill="#FFFFFF" />
-                      <circle cx="14" cy="5" r="5.5" fill="#BFDBFE" />
+                      <circle cx="14" cy="5" r="5.5" fill="#FDE68A" />
                       <circle cx="20" cy="7" r="5" fill="#FFFFFF" />
                     </g>
                   </svg>
@@ -243,14 +227,14 @@ export default function CartDrawer({
               </button>
 
               <div>
-                <div className="inline-flex items-center gap-1.5 rounded-full bg-white/10 px-2.5 py-0.5 text-[10px] font-bold uppercase tracking-wider text-sky-200">
+                <div className="inline-flex items-center gap-1.5 text-[10px] font-bold uppercase tracking-widest text-amber-200">
                   <Sparkles className="h-3 w-3 text-amber-300" />
-                  <span>Avelora Cart</span>
+                  <span>AVELORA CART</span>
                 </div>
-                <h2 className="font-display mt-1 text-2xl font-bold leading-none text-white">
+                <h2 className="font-display mt-0.5 text-2xl font-bold leading-tight text-white">
                   Keranjang Belanja
                 </h2>
-                <p className="mt-1 text-xs text-slate-200/90">
+                <p className="mt-0.5 text-xs text-slate-300">
                   {totalCount} Buket di Keranjang
                 </p>
               </div>
@@ -273,13 +257,13 @@ export default function CartDrawer({
               animate={{ opacity: 1, y: 0 }}
               exit={{ opacity: 0, y: -3 }}
               transition={{ duration: 0.25 }}
-              className="relative z-10 mt-3 flex items-center justify-between gap-2 rounded-2xl border border-white/15 bg-[#0F172A]/40 px-3.5 py-2 text-[11px] font-medium text-slate-100 backdrop-blur-xs"
+              className="relative z-10 mt-3.5 flex items-center justify-between gap-2.5 rounded-xl border border-white/15 bg-white/10 px-3.5 py-2 text-[11px] font-medium text-slate-100 backdrop-blur-xs"
             >
-              <span>{activeQuote}</span>
+              <span className="leading-snug">{activeQuote}</span>
               <button
                 type="button"
                 onClick={() => setBuddyTap((c) => c + 1)}
-                className="shrink-0 cursor-pointer rounded-full bg-white/15 px-3 py-1 text-[10px] font-bold text-white transition hover:bg-white/25"
+                className="shrink-0 cursor-pointer rounded-full bg-white/20 px-3 py-1 text-[10px] font-bold text-white transition hover:bg-white/30"
               >
                 Sapa
               </button>
@@ -288,26 +272,22 @@ export default function CartDrawer({
         </div>
 
         {/* DAFTAR ITEM KERANJANG + ADD-ON + CATATAN + VOUCHER */}
-        <div className="flex-1 space-y-3 overflow-y-auto px-5 py-4">
+        <div className="flex-1 space-y-3 overflow-y-auto p-4">
           {items.length === 0 ? (
-            <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-dashed border-sky-300 bg-white/90 px-6 py-12 text-center shadow-2xs">
-              <motion.div
-                animate={{ y: [0, -6, 0], rotate: [-2, 2, -2] }}
-                transition={{ repeat: Infinity, duration: 2.8, ease: 'easeInOut' }}
-                className="flex h-16 w-16 items-center justify-center rounded-full bg-gradient-to-br from-[#DBEAFE] to-[#BFDBFE] text-[#1D4ED8] shadow-xs"
-              >
+            <div className="flex h-full flex-col items-center justify-center rounded-3xl border border-dashed border-slate-300 bg-white px-6 py-12 text-center shadow-2xs">
+              <div className="flex h-16 w-16 items-center justify-center rounded-full bg-blue-50 text-[#1D4ED8]">
                 <ShoppingBag className="h-8 w-8" />
-              </motion.div>
-              <p className="font-display mt-3.5 text-2xl font-bold text-[#15284B]">
+              </div>
+              <p className="font-display mt-3.5 text-xl font-bold text-[#15284B]">
                 Keranjang Masih Kosong
               </p>
-              <p className="mt-1 text-xs text-slate-600">
+              <p className="mt-1 text-xs text-slate-500">
                 Rangkai bouket custom per tangkai atau pilih koleksi signature kami terlebih dahulu.
               </p>
               <button
                 type="button"
                 onClick={onClose}
-                className="mt-5 cursor-pointer rounded-full bg-gradient-to-r from-[#2563EB] to-[#1E3A8A] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:brightness-110"
+                className="mt-5 cursor-pointer rounded-full bg-[#2563EB] px-5 py-2.5 text-xs font-bold text-white shadow-sm transition hover:bg-[#1D4ED8]"
               >
                 Mulai Belanja
               </button>
@@ -318,7 +298,7 @@ export default function CartDrawer({
                 <motion.div
                   key={item.id}
                   layout
-                  initial={{ opacity: 0, y: 10 }}
+                  initial={{ opacity: 0, y: 8 }}
                   animate={{ opacity: 1, y: 0 }}
                   transition={{ duration: 0.25 }}
                   className="rounded-2xl border border-slate-200/90 bg-white p-3.5 text-left shadow-2xs transition hover:border-[#3B82F6]"
@@ -329,7 +309,7 @@ export default function CartDrawer({
                       <ItemThumbnail item={item} />
 
                       <div className="min-w-0 flex-1">
-                        <h3 className="truncate text-sm font-bold text-[#15284B]">
+                        <h3 className="truncate text-[13px] font-bold text-[#15284B]">
                           {item.title}
                         </h3>
 
@@ -414,7 +394,7 @@ export default function CartDrawer({
                         </button>
                       </div>
 
-                      <span className="mt-3 text-xs font-extrabold text-[#15284B]">
+                      <span className="mt-3 text-[13px] font-extrabold text-[#15284B]">
                         {formatIDR(item.unitPrice * item.quantity)}
                       </span>
                     </div>
@@ -497,22 +477,22 @@ export default function CartDrawer({
 
         {/* FOOTER TOTAL BAYAR & CHECKOUT */}
         {items.length > 0 && (
-          <div className="border-t border-slate-200 bg-white px-5 py-4 shadow-[0_-6px_20px_rgba(15,23,42,0.06)]">
-            <div className="flex items-center justify-between text-sm">
-              <span className="font-bold text-[#15284B]">Total Bayar</span>
-              <span className="text-lg font-extrabold text-[#15284B]">
+          <div className="border-t border-slate-200 bg-white px-5 py-4 shadow-[0_-6px_20px_rgba(15,23,42,0.05)]">
+            <div className="flex items-center justify-between">
+              <span className="text-xs font-bold text-[#15284B]">Total Bayar</span>
+              <span className="font-display text-xl font-extrabold text-[#15284B]">
                 {formatIDR(finalTotal)}
               </span>
             </div>
             <button
               type="button"
               onClick={onProceedCheckout}
-              className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#3B82F6] to-[#2563EB] py-3 text-sm font-bold text-white shadow-md transition hover:brightness-105"
+              className="mt-3 flex w-full cursor-pointer items-center justify-center gap-2 rounded-xl bg-gradient-to-r from-[#2563EB] to-[#1D4ED8] py-3 text-xs font-bold text-white shadow-md transition hover:brightness-110"
             >
               <ShoppingBag className="h-4 w-4" />
               <span>Checkout Sekarang • {formatIDR(finalTotal)} →</span>
             </button>
-            <p className="mt-2 text-center text-[10px] text-slate-500">
+            <p className="mt-2 text-center text-[10px] text-slate-400">
               Metode pembayaran: QRIS, Transfer Bank, COD • Pengiriman Instan / Pickup
             </p>
           </div>
