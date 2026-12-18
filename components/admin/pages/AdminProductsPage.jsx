@@ -73,7 +73,9 @@ export default function AdminProductsPage() {
       if (sortBy === 'price-asc') return a.price - b.price;
       if (sortBy === 'price-desc') return b.price - a.price;
       if (sortBy === 'stock-asc') return a.stock - b.stock;
-      return String(b.createdAt || '').localeCompare(String(a.createdAt || ''));
+      return String(b.updatedAt || b.updated_at || b.createdAt || '').localeCompare(
+        String(a.updatedAt || a.updated_at || a.createdAt || '')
+      );
     });
   }, [products, searchTerm, selectedCategory, selectedType, statusFilter, sortBy]);
 
@@ -160,9 +162,9 @@ export default function AdminProductsPage() {
       </div>
 
       {/* Multi-Filters & Sort Bar */}
-      <div className="grid grid-cols-1 gap-3 rounded-3xl border border-[#E2E8F0] bg-white p-4 shadow-xs lg:grid-cols-12">
-        <div className="relative lg:col-span-4">
-          <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#172554]" />
+      <div className="flex flex-wrap lg:flex-nowrap items-center gap-2 rounded-3xl border border-[#E2E8F0] bg-white p-3.5 shadow-xs">
+        <div className="relative min-w-[180px] flex-1">
+          <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#172554]" />
           <input
             type="text"
             value={searchTerm}
@@ -171,87 +173,81 @@ export default function AdminProductsPage() {
               setCurrentPage(1);
             }}
             placeholder="Cari nama produk, SKU, atau kategori..."
-            className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pl-10 pr-4 text-xs font-medium text-[#0F172A] outline-none focus:border-[#172554] focus:bg-white"
+            className="w-full rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-9 pr-3 text-xs font-medium text-[#0F172A] outline-none focus:border-[#172554] focus:bg-white"
           />
         </div>
 
-        <div className="lg:col-span-3">
-          <select
-            value={selectedCategory}
-            onChange={(e) => {
-              setSelectedCategory(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-3.5 py-2.5 text-xs font-bold text-[#0F172A] outline-none focus:border-[#172554]"
-          >
-            <option value="Semua">Semua Kategori ({categories.length})</option>
-            {categories.map((cat) => (
-              <option key={cat.id} value={cat.name}>
-                {cat.name}
-              </option>
-            ))}
-          </select>
-        </div>
+        <select
+          value={selectedCategory}
+          onChange={(e) => {
+            setSelectedCategory(e.target.value);
+            setCurrentPage(1);
+          }}
+          className="shrink-0 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2 text-[11px] font-bold text-[#0F172A] outline-none focus:border-[#172554]"
+        >
+          <option value="Semua">Semua Kategori ({categories.length})</option>
+          {categories.map((cat) => (
+            <option key={cat.id} value={cat.name}>
+              {cat.name}
+            </option>
+          ))}
+        </select>
 
-        <div className="lg:col-span-2">
-          <select
-            value={selectedType}
-            onChange={(e) => {
-              setSelectedType(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-xs font-bold text-[#0F172A] outline-none focus:border-[#172554]"
-          >
-            <option value="Semua">Semua Jenis</option>
-            <option value="Buket Jadi">Buket Jadi</option>
-            <option value="Komponen Custom">Komponen Custom</option>
-          </select>
-        </div>
+        <select
+          value={selectedType}
+          onChange={(e) => {
+            setSelectedType(e.target.value);
+            setCurrentPage(1);
+          }}
+          className="shrink-0 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2 text-[11px] font-bold text-[#0F172A] outline-none focus:border-[#172554]"
+        >
+          <option value="Semua">Semua Jenis</option>
+          <option value="Buket Jadi">Buket Jadi</option>
+          <option value="Komponen Custom">Komponen Custom</option>
+        </select>
 
-        <div className="lg:col-span-3 flex gap-2">
-          <select
-            value={statusFilter}
-            onChange={(e) => {
-              setStatusFilter(e.target.value);
-              setCurrentPage(1);
-            }}
-            className="w-1/2 rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-2.5 text-xs font-bold text-[#0F172A]"
-          >
-            <option value="Semua">Semua Status</option>
-            <option value="Tersedia">Tersedia</option>
-            <option value="Stok Menipis">Stok Menipis</option>
-            <option value="Nonaktif">Nonaktif</option>
-          </select>
+        <select
+          value={statusFilter}
+          onChange={(e) => {
+            setStatusFilter(e.target.value);
+            setCurrentPage(1);
+          }}
+          className="shrink-0 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-2.5 py-2 text-[11px] font-bold text-[#0F172A] outline-none focus:border-[#172554]"
+        >
+          <option value="Semua">Semua Status</option>
+          <option value="Tersedia">Tersedia</option>
+          <option value="Stok Menipis">Stok Menipis</option>
+          <option value="Nonaktif">Nonaktif</option>
+        </select>
 
-          <div className="relative w-1/2">
-            <ArrowUpDown className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#F43F5E]" />
-            <select
-              value={sortBy}
-              onChange={(e) => setSortBy(e.target.value)}
-              className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pl-8 pr-2 text-xs font-bold text-[#0F172A]"
-            >
-              <option value="newest">Terbaru</option>
-              <option value="price-asc">Harga Terendah</option>
-              <option value="price-desc">Harga Tertinggi</option>
-              <option value="stock-asc">Stok Terdikit</option>
-            </select>
-          </div>
+        <div className="relative shrink-0">
+          <ArrowUpDown className="pointer-events-none absolute left-2.5 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-[#F43F5E]" />
+          <select
+            value={sortBy}
+            onChange={(e) => setSortBy(e.target.value)}
+            className="rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] py-2 pl-8 pr-2.5 text-[11px] font-bold text-[#0F172A] outline-none focus:border-[#172554]"
+          >
+            <option value="newest">Terbaru</option>
+            <option value="price-asc">Harga Terendah</option>
+            <option value="price-desc">Harga Tertinggi</option>
+            <option value="stock-asc">Stok Terdikit</option>
+          </select>
         </div>
       </div>
 
       {/* Product Table */}
       <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-xs">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[920px] text-left text-xs">
-            <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
+        <div className="w-full overflow-x-auto">
+          <table className="w-full min-w-[920px] table-fixed text-left text-xs">
+            <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[10px] font-bold uppercase tracking-wider text-[#64748B]">
               <tr>
-                <th className="px-5 py-3.5">Foto &amp; Nama Produk</th>
-                <th className="px-4 py-3.5">Jenis &amp; Kategori</th>
-                <th className="px-4 py-3.5">Harga</th>
-                <th className="px-4 py-3.5">Stok</th>
-                <th className="px-4 py-3.5">Status</th>
-                <th className="px-4 py-3.5">Tanggal Input</th>
-                <th className="px-5 py-3.5 text-right">Aksi</th>
+                <th className="w-[28%] px-3 py-3">Foto &amp; Nama Produk</th>
+                <th className="w-[18%] px-2.5 py-3">Jenis &amp; Kategori</th>
+                <th className="w-[12%] px-2.5 py-3">Harga</th>
+                <th className="w-[10%] px-2.5 py-3">Stok</th>
+                <th className="w-[10%] px-2.5 py-3">Status</th>
+                <th className="w-[12%] whitespace-nowrap px-2.5 pr-4 py-3">Update Terakhir</th>
+                <th className="w-[10%] min-w-[110px] px-3 py-3 text-right">Aksi</th>
               </tr>
             </thead>
             <tbody className="divide-y divide-[#F1F5F9]">
@@ -266,38 +262,42 @@ export default function AdminProductsPage() {
                   const isLow = prd.stock <= prd.minStock;
                   return (
                     <tr key={prd.id} className="hover:bg-[#F8FAFC]/80">
-                      <td className="px-5 py-3.5">
-                        <div className="flex items-center gap-3">
+                      <td className="px-3 py-3.5">
+                        <div className="flex min-w-0 items-center gap-3">
                           <img
                             src={resolveBouquetImage(prd)}
                             alt={prd.name}
                             onError={onBouquetImageError}
                             className="aspect-square h-14 w-14 shrink-0 rounded-2xl border border-[#EFF6FF] object-cover"
                           />
-                          <div>
-                            <span className="text-[10px] font-extrabold text-[#1E3A8A]">
+                          <div className="min-w-0 flex-1">
+                            <span className="block truncate text-[10px] font-extrabold text-[#1E3A8A]">
                               {prd.sku}
                             </span>
-                            <p className="font-extrabold text-[#0F172A]">{prd.name}</p>
-                            <p className="max-w-[240px] truncate text-[11px] text-[#64748B]">
+                            <p className="truncate font-extrabold text-[#0F172A]" title={prd.name}>
+                              {prd.name}
+                            </p>
+                            <p className="truncate text-[11px] text-[#64748B]" title={prd.description}>
                               {prd.description}
                             </p>
                           </div>
                         </div>
                       </td>
-                      <td className="px-4 py-3.5">
-                        <span className="inline-block rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E3A8A]">
+                      <td className="px-2.5 py-3.5">
+                        <span className="inline-block max-w-full truncate whitespace-nowrap rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E3A8A]">
                           {prd.type || 'Komponen Custom'}
                         </span>
-                        <p className="mt-1 font-bold text-[#334155]">{prd.category}</p>
+                        <p className="mt-1 truncate font-bold text-[#334155]" title={prd.category}>
+                          {prd.category}
+                        </p>
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-3 py-3.5 whitespace-nowrap">
                         <p className="font-extrabold text-[#0F172A]">{formatIDR(prd.price)}</p>
                         <p className="text-[10px] text-[#64748B]">{prd.unit}</p>
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-3 py-3.5 whitespace-nowrap">
                         <span
-                          className={`inline-flex items-center gap-1 rounded-full px-2.5 py-1 text-[11px] font-extrabold ${
+                          className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full px-2.5 py-1 text-[11px] font-extrabold ${
                             prd.stock === 0
                               ? 'bg-[#FEE2E2] text-[#B91C1C]'
                               : isLow
@@ -309,31 +309,36 @@ export default function AdminProductsPage() {
                           {prd.stock} stok
                         </span>
                       </td>
-                      <td className="px-4 py-3.5">
+                      <td className="px-3 py-3.5 whitespace-nowrap">
                         {prd.active ? (
-                          <span className="inline-flex items-center gap-1 rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-2.5 py-1 text-[10px] font-extrabold text-[#1E3A8A]">
+                          <span className="inline-flex items-center gap-1 whitespace-nowrap rounded-full border border-[#BAE6FD] bg-[#F0F9FF] px-2.5 py-1 text-[10px] font-extrabold text-[#1E3A8A]">
                             <CheckCircle2 className="h-3 w-3" /> Tersedia
                           </span>
                         ) : (
-                          <span className="rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1 text-[10px] font-bold text-[#64748B]">
+                          <span className="inline-block whitespace-nowrap rounded-full border border-[#E2E8F0] bg-[#F1F5F9] px-2.5 py-1 text-[10px] font-bold text-[#64748B]">
                             Nonaktif
                           </span>
                         )}
                       </td>
-                      <td className="px-4 py-3.5 text-[11px] font-semibold text-[#64748B]">
-                        {prd.createdAt || '2026-11-20'}
+                      <td className="px-2.5 pr-4 py-3 whitespace-nowrap text-[11px] font-semibold text-[#64748B]">
+                        {prd.updatedAt || prd.updated_at || prd.createdAt || '2026-11-20'}
                       </td>
-                      <td className="px-5 py-3.5 text-right">
-                        <div className="inline-flex items-center gap-1.5">
-                          <button
-                            type="button"
-                            onClick={() => setDetailProduct(prd)}
-                            className="inline-flex items-center gap-1 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-2.5 py-1.5 text-[11px] font-bold text-[#1E3A8A] hover:bg-[#172554] hover:text-white"
-                            title="Lihat Detail"
-                          >
-                            <Eye className="h-3.5 w-3.5" />
-                            Detail
-                          </button>
+                      <td className="min-w-[110px] px-3 py-3 text-right">
+                        <div className="flex items-center justify-end gap-1.5">
+                          <div className="group relative">
+                            <button
+                              type="button"
+                              onClick={() => setDetailProduct(prd)}
+                              className="inline-flex items-center rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] p-1.5 text-[#1E3A8A] hover:bg-[#172554] hover:text-white"
+                              aria-label="Lihat Detail"
+                              title="Lihat Detail"
+                            >
+                              <Eye className="h-3.5 w-3.5" />
+                            </button>
+                            <span className="pointer-events-none absolute -top-8 left-1/2 -translate-x-1/2 whitespace-nowrap rounded-md bg-[#0F172A] px-2 py-1 text-[10px] font-semibold text-white opacity-0 shadow-md transition group-hover:opacity-100">
+                              Lihat Detail
+                            </span>
+                          </div>
                           <button
                             type="button"
                             onClick={() => openEditModal(prd)}

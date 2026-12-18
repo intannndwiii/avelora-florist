@@ -1,361 +1,482 @@
-import { useState } from 'react';
+"use client";
+
+import React, { useState, useMemo } from "react";
 import {
-  CheckCircle2,
-  Eye,
-  MessageSquareQuote,
-  ReceiptText,
   Search,
-  Sparkles,
+  Eye,
+  Pencil,
+  Clock,
+  CheckCircle2,
+  Package,
+  Truck,
   X,
-  XCircle,
-} from 'lucide-react';
-import { useAdminData } from '../context/useAdminData';
-import { OrderStatusBadge, PaymentStatusBadge } from '../components/StatusBadge';
-import MinimarketReceiptModal from '../../checkout/MinimarketReceiptModal';
-import { ACTIVE_ORDER_STEPS, ORDER_STATUS_FLOW } from '../data/adminMockData';
-import { onBouquetImageError, resolveBouquetImage } from '../../../lib/bouquetImages';
-import { formatIDR } from '../../../lib/formatters';
+} from "lucide-react";
+import ExportDropdown from "../components/ExportDropdown";
+import { useAdminData } from "../context/useAdminData";
+
+const ORDER_STATUSES = [
+  "Menunggu",
+  "Diproses/Dirangkai",
+  "Siap Kirim",
+  "Selesai",
+];
+
+const FALLBACK_ORDERS = [
+  {
+    id: "ord-1",
+    orderCode: "AVL-202612-001",
+    customerName: "Clara Wijaya",
+    customerPhone: "0812-3456-7890",
+    bouquetType: "Sky Pastel Pink Rose Bouquet",
+    qty: 1,
+    totalPrice: 245000,
+    deliveryDate: "2026-12-18 10:00",
+    status: "Diproses/Dirangkai",
+    note: "Kartu ucapan: Happy Graduation!",
+  },
+  {
+    id: "ord-2",
+    orderCode: "AVL-202612-002",
+    customerName: "Dimas Pratama",
+    customerPhone: "0813-9876-5432",
+    bouquetType: "Royal Sky Money Bouquet (10 Slot)",
+    qty: 1,
+    totalPrice: 185000,
+    deliveryDate: "2026-12-18 14:00",
+    status: "Siap Kirim",
+    note: "Pecahan 50rb baru, pita biru navy.",
+  },
+  {
+    id: "ord-3",
+    orderCode: "AVL-202612-003",
+    customerName: "Nadia Kusuma",
+    customerPhone: "0857-2233-4455",
+    bouquetType: "Ferrero & Pink Rose Luxury Bouquet",
+    qty: 2,
+    totalPrice: 578000,
+    deliveryDate: "2026-12-17 16:30",
+    status: "Selesai",
+    note: "Sudah diterima penerima.",
+  },
+  {
+    id: "ord-4",
+    orderCode: "AVL-202612-004",
+    customerName: "Raka Saputra",
+    customerPhone: "0812-7788-9900",
+    bouquetType: "Sweet Joy Snack Party Bouquet",
+    qty: 1,
+    totalPrice: 135000,
+    deliveryDate: "2026-12-19 09:00",
+    status: "Menunggu",
+    note: "Konfirmasi warna wrapping.",
+  },
+];
+
+function formatRupiah(num) {
+  return "Rp " + Number(num || 0).toLocaleString("id-ID");
+}
+
+function getStatusBadgeClass(status) {
+  switch (status) {
+    case "Selesai":
+      return "bg-emerald-50 text-emerald-700 border-emerald-200";
+    case "Siap Kirim":
+      return "bg-sky-50 text-sky-700 border-sky-200";
+    case "Diproses/Dirangkai":
+      return "bg-amber-50 text-amber-700 border-amber-200";
+    default:
+      return "bg-slate-100 text-slate-700 border-slate-200";
+  }
+}
 
 export default function AdminOrdersPage() {
-  const { orders, storeSettings, updateOrderStatus } = useAdminData();
-  const [searchTerm, setSearchTerm] = useState('');
-  const [statusFilter, setStatusFilter] = useState('Semua');
-  const [selectedOrder, setSelectedOrder] = useState(null);
-  const [cancelReason, setCancelReason] = useState('');
-  const [receiptOrder, setReceiptOrder] = useState(null);
+  const adminData = useAdminData();
+  const initialOrders =
+    adminData?.orders && adminData.orders.length > 0
+      ? adminData.orders.map((o, idx) => ({
+          id: o.id || `ord-${idx}`,
+          orderCode: o.orderCode || `AVL-${100 + idx}`,
+          customerName: o.customerName || "Pelanggan",
+          customerPhone: o.customerPhone || "-",
+          bouquetType: o.bouquetType || "Buket AVELORA",
+          qty: o.qty || 1,
+          totalPrice: o.totalPrice ?? o.price ?? 200000,
+          deliveryDate: o.deliveryDate || o.date || "2026-12-18 10:00",
+          status: ORDER_STATUSES.includes(o.status) ? o.status : "Diproses/Dirangkai",
+          note: o.note || o.notes || "",
+        }))
+      : FALLBACK_ORDERS;
 
-  const filteredOrders = orders.filter((ord) => {
-    const matchesStatus = statusFilter === 'Semua' || ord.status === statusFilter;
-    const q = searchTerm.toLowerCase();
-    const matchesQuery =
-      !q ||
-      ord.orderCode.toLowerCase().includes(q) ||
-      ord.customerName.toLowerCase().includes(q) ||
-      ord.bouquetType.toLowerCase().includes(q) ||
-      ord.composition.toLowerCase().includes(q);
-    return matchesStatus && matchesQuery;
-  });
+  const [orders, setOrders] = useState(initialOrders);
+  const [search, setSearch] = useState("");
+  const [statusFilter, setStatusFilter] = useState("all");
+  const [detailOrder, setDetailOrder] = useState(null);
+  const [editingOrder, setEditingOrder] = useState(null);
+  const [nextStatus, setNextStatus] = useState("Menunggu");
+  const [statusNote, setStatusNote] = useState("");
 
-  const activeOrder = selectedOrder
-    ? orders.find((o) => o.id === selectedOrder.id) || selectedOrder
-    : null;
+  const filteredOrders = useMemo(() => {
+    const q = search.toLowerCase();
+    return orders.filter((ord) => {
+      const matchQ =
+        ord.orderCode.toLowerCase().includes(q) ||
+        ord.customerName.toLowerCase().includes(q) ||
+        ord.bouquetType.toLowerCase().includes(q);
+      const matchStatus = statusFilter === "all" || ord.status === statusFilter;
+      return matchQ && matchStatus;
+    });
+  }, [orders, search, statusFilter]);
 
-  const handleCancelOrder = (orderId) => {
-    updateOrderStatus(
-      orderId,
-      'Dibatalkan',
-      cancelReason.trim() || 'Dibatalkan oleh admin studio'
-    );
-    setCancelReason('');
+  const openStatusModal = (ord) => {
+    setEditingOrder(ord);
+    setNextStatus(ord.status);
+    setStatusNote(ord.note || "");
   };
 
+  const handleSaveStatus = (e) => {
+    e.preventDefault();
+    if (!editingOrder) return;
+    setOrders((prev) =>
+      prev.map((o) =>
+        o.id === editingOrder.id
+          ? { ...o, status: nextStatus, note: statusNote }
+          : o
+      )
+    );
+    setEditingOrder(null);
+  };
+
+  const countByStatus = (st) => orders.filter((o) => o.status === st).length;
+
   return (
-    <div className="space-y-6">
-      {/* Search & 9-Stage Status Filter */}
-      <div className="flex flex-col gap-3 rounded-3xl border border-[#BAE6FD] bg-white p-4 shadow-xs">
-        <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="relative flex-1 sm:max-w-sm">
-            <Search className="pointer-events-none absolute left-3.5 top-1/2 h-4 w-4 -translate-y-1/2 text-[#172554]" />
+    <div className="p-4 lg:p-5 w-full flex-1 flex flex-col gap-3.5 bg-[#f4f6fb] min-h-screen text-slate-800">
+      {/* HEADER */}
+      <header className="flex flex-col lg:flex-row lg:items-center justify-between gap-3">
+        <div className="min-w-0">
+          <div className="flex flex-wrap items-center gap-2">
+            <h2 className="text-lg lg:text-xl font-bold text-[#101d3b] tracking-tight whitespace-nowrap">
+              Daftar Pesanan &amp; Produksi
+            </h2>
+            <span className="text-[10px] font-semibold text-[#1d4ed8] bg-[#e0ecff] border border-[#bfdbfe] px-2 py-0.5 rounded-full whitespace-nowrap">
+              {orders.length} Pesanan
+            </span>
+          </div>
+          <p className="text-[11px] text-slate-500 mt-0.5">
+            Pantau pesanan pelanggan, jadwal kirim, dan progres perangkaian buket.
+          </p>
+        </div>
+
+        <div className="flex items-center gap-2 shrink-0">
+          <ExportDropdown
+            title="Laporan Daftar Pesanan & Produksi"
+            summary={`Total ${filteredOrders.length} pesanan`}
+            filenamePrefix="avelora-orders"
+            columns={[
+              { header: "No. Order", key: "orderCode" },
+              { header: "Pelanggan", key: "customerName" },
+              { header: "Produk Dipesan", key: "bouquetType" },
+              { header: "Total Bayar", key: "totalPrice", isNumber: true },
+              { header: "Jadwal Kirim", key: "deliveryDate" },
+              { header: "Status", key: "status" },
+            ]}
+            rows={filteredOrders}
+          />
+        </div>
+      </header>
+
+      {/* KPI SUMMARY */}
+      <section className="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <div className="bg-white border border-slate-200/80 rounded-xl p-3 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-slate-100 text-slate-600 flex items-center justify-center">
+            <Clock className="w-4 h-4" />
+          </div>
+          <div>
+            <p className="text-[10px] text-slate-500">Menunggu</p>
+            <p className="text-base font-bold text-slate-900">{countByStatus("Menunggu")}</p>
+          </div>
+        </div>
+        <div className="bg-white border border-slate-200/80 rounded-xl p-3 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-amber-50 text-amber-600 flex items-center justify-center">
+            <Package className="w-4 h-4" />
+          </div>
+          <div>
+            <p className="text-[10px] text-slate-500">Diproses/Dirangkai</p>
+            <p className="text-base font-bold text-slate-900">
+              {countByStatus("Diproses/Dirangkai")}
+            </p>
+          </div>
+        </div>
+        <div className="bg-white border border-slate-200/80 rounded-xl p-3 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-sky-50 text-sky-600 flex items-center justify-center">
+            <Truck className="w-4 h-4" />
+          </div>
+          <div>
+            <p className="text-[10px] text-slate-500">Siap Kirim</p>
+            <p className="text-base font-bold text-slate-900">{countByStatus("Siap Kirim")}</p>
+          </div>
+        </div>
+        <div className="bg-white border border-slate-200/80 rounded-xl p-3 flex items-center gap-2.5">
+          <div className="w-8 h-8 rounded-lg bg-emerald-50 text-emerald-600 flex items-center justify-center">
+            <CheckCircle2 className="w-4 h-4" />
+          </div>
+          <div>
+            <p className="text-[10px] text-slate-500">Selesai</p>
+            <p className="text-base font-bold text-slate-900">{countByStatus("Selesai")}</p>
+          </div>
+        </div>
+      </section>
+
+      {/* FILTER BAR & TABLE */}
+      <section className="bg-white border border-slate-200/80 rounded-xl shadow-sm overflow-hidden flex flex-col">
+        <div className="p-3 border-b border-slate-100 flex flex-wrap items-center justify-between gap-2">
+          <div className="relative flex-1 min-w-[200px] max-w-xs">
+            <Search className="w-3.5 h-3.5 text-slate-400 absolute left-3 top-1/2 -translate-y-1/2" />
             <input
               type="text"
-              value={searchTerm}
-              onChange={(e) => setSearchTerm(e.target.value)}
-              placeholder="Cari kode order, pelanggan, atau nama buket..."
-              className="w-full rounded-2xl border border-[#E2E8F0] bg-[#F8FAFC] py-2.5 pl-10 pr-4 text-xs font-medium text-[#0F172A] outline-none focus:border-[#172554] focus:bg-white"
+              value={search}
+              onChange={(e) => setSearch(e.target.value)}
+              placeholder="Cari no. order, pelanggan, atau produk..."
+              className="w-full pl-8 pr-3 py-1.5 text-[11px] bg-slate-50 border border-slate-200 rounded-lg focus:outline-none focus:border-[#101d3b]"
             />
           </div>
-          <span className="text-xs font-bold text-[#64748B]">
-            Total <strong>{filteredOrders.length}</strong> pesanan ditampilkan
-          </span>
-        </div>
 
-        <div className="flex flex-wrap gap-1.5">
-          {['Semua', ...ORDER_STATUS_FLOW].map((st) => {
-            const active = statusFilter === st;
-            return (
-              <button
-                key={st}
-                type="button"
-                onClick={() => setStatusFilter(st)}
-                className={`rounded-full px-3 py-1.5 text-[11px] font-bold transition ${
-                  active
-                    ? 'bg-gradient-to-r from-[#1E3A8A] to-[#F43F5E] text-white shadow-xs'
-                    : 'border border-[#E2E8F0] bg-[#F8FAFC] text-[#475569] hover:border-[#172554]'
-                }`}
-              >
+          <select
+            value={statusFilter}
+            onChange={(e) => setStatusFilter(e.target.value)}
+            className="py-1.5 px-2.5 text-[11px] font-medium text-slate-700 bg-white border border-slate-200 rounded-lg focus:outline-none focus:border-[#101d3b]"
+          >
+            <option value="all">Semua Status</option>
+            {ORDER_STATUSES.map((st) => (
+              <option key={st} value={st}>
                 {st}
-              </button>
-            );
-          })}
+              </option>
+            ))}
+          </select>
         </div>
-      </div>
 
-      {/* Orders Table */}
-      <div className="overflow-hidden rounded-3xl border border-[#E2E8F0] bg-white shadow-xs">
-        <div className="overflow-x-auto">
-          <table className="w-full min-w-[920px] text-left text-xs">
-            <thead className="border-b border-[#E2E8F0] bg-[#F8FAFC] text-[11px] font-bold uppercase tracking-wider text-[#64748B]">
-              <tr>
-                <th className="px-5 py-3.5">Pesanan &amp; Foto</th>
-                <th className="px-4 py-3.5">Pelanggan</th>
-                <th className="px-4 py-3.5">Komposisi &amp; Wrap</th>
-                <th className="px-4 py-3.5">Total &amp; Bayar</th>
-                <th className="px-4 py-3.5">Status (9 Tahap)</th>
-                <th className="px-5 py-3.5 text-right">Detail &amp; Struk</th>
+        <div className="w-full overflow-x-auto">
+          <table className="w-full text-left border-collapse">
+            <thead>
+              <tr className="border-b border-slate-200/80 bg-slate-50/70 text-[10px] font-bold tracking-wider text-slate-500 uppercase">
+                <th className="py-2.5 pl-4 pr-2 whitespace-nowrap">No. Order</th>
+                <th className="py-2.5 px-2 whitespace-nowrap">Pelanggan</th>
+                <th className="py-2.5 px-2 whitespace-nowrap">Produk Dipesan</th>
+                <th className="py-2.5 px-2 whitespace-nowrap">Total Bayar</th>
+                <th className="py-2.5 px-2 whitespace-nowrap">Jadwal Kirim</th>
+                <th className="py-2.5 px-2 text-center whitespace-nowrap">
+                  Status Pesanan/Produksi
+                </th>
+                <th className="py-2.5 pl-2 pr-4 text-right whitespace-nowrap">Aksi</th>
               </tr>
             </thead>
-            <tbody className="divide-y divide-[#F1F5F9]">
-              {filteredOrders.map((ord) => (
-                <tr key={ord.id} className="hover:bg-[#F8FAFC]/80">
-                  <td className="px-5 py-3.5">
-                    <div className="flex items-center gap-3">
-                      <img
-                        src={resolveBouquetImage({
-                          image: ord.image,
-                          category: ord.category,
-                          name: ord.bouquetType,
-                        })}
-                        alt={ord.bouquetType}
-                        onError={onBouquetImageError}
-                        className="h-12 w-12 shrink-0 rounded-2xl border border-[#EFF6FF] object-cover"
-                      />
-                      <div>
-                        <p className="font-extrabold text-[#1E3A8A]">{ord.orderCode}</p>
-                        <p className="font-bold text-[#0F172A]">{ord.bouquetType}</p>
-                        <p className="text-[10px] text-[#64748B]">{ord.createdAt}</p>
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-4 py-3.5">
-                    <p className="font-bold text-[#0F172A]">{ord.customerName}</p>
-                    <p className="text-[11px] text-[#64748B]">{ord.whatsapp}</p>
-                  </td>
-                  <td className="max-w-xs px-4 py-3.5">
-                    <p className="truncate font-medium text-[#334155]">{ord.composition}</p>
-                    <span className="mt-1 inline-block rounded-full bg-[#FFF1F2] px-2 py-0.5 text-[10px] font-bold text-[#F43F5E]">
-                      Wrap: {ord.koreanWrap}
-                    </span>
-                  </td>
-                  <td className="px-4 py-3.5">
-                    <p className="font-extrabold text-[#0F172A]">{formatIDR(ord.totalAmount)}</p>
-                    <div className="mt-1">
-                      <PaymentStatusBadge status={ord.paymentStatus} />
-                    </div>
-                  </td>
-                  <td className="px-4 py-3.5">
-                    <OrderStatusBadge status={ord.status} />
-                  </td>
-                  <td className="px-5 py-3.5 text-right">
-                    <div className="inline-flex gap-1.5">
-                      <button
-                        type="button"
-                        onClick={() => setReceiptOrder(ord)}
-                        className="inline-flex items-center gap-1 rounded-xl border border-[#FBCFE8] bg-[#FFF1F2] px-2.5 py-1.5 text-[11px] font-bold text-[#F43F5E] hover:bg-[#F43F5E] hover:text-white"
-                        title="Lihat Struk Digital"
-                      >
-                        <ReceiptText className="h-3.5 w-3.5" />
-                        Struk
-                      </button>
-                      <button
-                        type="button"
-                        onClick={() => setSelectedOrder(ord)}
-                        className="inline-flex items-center gap-1 rounded-xl bg-gradient-to-r from-[#1E3A8A] to-[#172554] px-3 py-1.5 text-[11px] font-bold text-white"
-                      >
-                        <Eye className="h-3.5 w-3.5" />
-                        Lihat Detail
-                      </button>
-                    </div>
+            <tbody className="divide-y divide-slate-100 text-[11px]">
+              {filteredOrders.length === 0 ? (
+                <tr>
+                  <td colSpan={7} className="py-8 text-center text-slate-400">
+                    Tidak ada pesanan yang cocok dengan filter.
                   </td>
                 </tr>
-              ))}
+              ) : (
+                filteredOrders.map((ord) => (
+                  <tr key={ord.id} className="hover:bg-slate-50/80 transition">
+                    <td className="py-2.5 pl-4 pr-2 font-bold text-[#101d3b] whitespace-nowrap">
+                      {ord.orderCode}
+                    </td>
+                    <td className="py-2.5 px-2 whitespace-nowrap">
+                      <p className="font-semibold text-slate-900">{ord.customerName}</p>
+                      {ord.customerPhone && ord.customerPhone !== "-" && (
+                        <p className="text-[10px] text-slate-400">{ord.customerPhone}</p>
+                      )}
+                    </td>
+                    <td className="py-2.5 px-2 max-w-[220px]">
+                      <p className="font-semibold text-slate-800 truncate">
+                        {ord.bouquetType}
+                      </p>
+                      <p className="text-[10px] text-slate-400">{ord.qty} buket</p>
+                    </td>
+                    <td className="py-2.5 px-2 font-semibold text-slate-900 whitespace-nowrap">
+                      {formatRupiah(ord.totalPrice)}
+                    </td>
+                    <td className="py-2.5 px-2 whitespace-nowrap">
+                      {(() => {
+                        const [datePart, timePart] = String(ord.deliveryDate || "").split(" ");
+                        return (
+                          <>
+                            <p className="font-medium text-slate-700">{datePart || "-"}</p>
+                            {timePart && (
+                              <p className="text-[10px] text-slate-400">{timePart}</p>
+                            )}
+                          </>
+                        );
+                      })()}
+                    </td>
+                    <td className="py-2.5 px-2 text-center whitespace-nowrap">
+                      <span
+                        className={`inline-flex items-center px-2.5 py-0.5 rounded-full text-[10px] font-semibold border ${getStatusBadgeClass(
+                          ord.status
+                        )}`}
+                      >
+                        {ord.status}
+                      </span>
+                    </td>
+                    <td className="py-2.5 pl-2 pr-4 text-right whitespace-nowrap">
+                      <div className="inline-flex items-center justify-end gap-1">
+                        <button
+                          type="button"
+                          title="Lihat Detail Pesanan"
+                          onClick={() => setDetailOrder(ord)}
+                          className="p-1.5 rounded-md text-slate-500 hover:text-[#101d3b] hover:bg-slate-100 transition"
+                        >
+                          <Eye className="w-3.5 h-3.5" />
+                        </button>
+                        <button
+                          type="button"
+                          title="Update Status Pesanan"
+                          onClick={() => openStatusModal(ord)}
+                          className="p-1.5 rounded-md text-slate-500 hover:text-sky-600 hover:bg-sky-50 transition"
+                        >
+                          <Pencil className="w-3.5 h-3.5" />
+                        </button>
+                      </div>
+                    </td>
+                  </tr>
+                ))
+              )}
             </tbody>
           </table>
         </div>
-      </div>
+      </section>
 
-      {/* Dynamic Order Detail & 9-Step Status Modal */}
-      {activeOrder && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-[#0F172A]/50 p-4 backdrop-blur-xs"
-          onClick={() => setSelectedOrder(null)}
-        >
-          <div
-            className="max-h-[90vh] w-full max-w-3xl overflow-y-auto rounded-3xl border border-[#BAE6FD] bg-white p-6 shadow-2xl"
-            onClick={(e) => e.stopPropagation()}
-          >
-            <div className="flex items-start justify-between gap-4 border-b border-[#F1F5F9] pb-4">
-              <div className="flex items-center gap-3">
-                <img
-                  src={resolveBouquetImage({
-                    image: activeOrder.image,
-                    category: activeOrder.category,
-                    name: activeOrder.bouquetType,
-                  })}
-                  alt={activeOrder.bouquetType}
-                  onError={onBouquetImageError}
-                  className="h-16 w-16 rounded-2xl object-cover"
-                />
-                <div>
-                  <span className="text-xs font-extrabold text-[#1E3A8A]">
-                    {activeOrder.orderCode} • {activeOrder.receiptNo}
-                  </span>
-                  <h3 className="font-display text-xl font-extrabold text-[#0F172A]">
-                    {activeOrder.bouquetType}
-                  </h3>
-                  <div className="mt-1 flex flex-wrap gap-2">
-                    <OrderStatusBadge status={activeOrder.status} />
-                    <PaymentStatusBadge status={activeOrder.paymentStatus} />
-                  </div>
-                </div>
-              </div>
+      {/* MODAL: LIHAT DETAIL PESANAN */}
+      {detailOrder && (
+        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+          <div className="bg-white rounded-2xl max-w-md w-full p-5 shadow-xl border border-slate-200">
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-bold text-slate-900">
+                Detail Pesanan {detailOrder.orderCode}
+              </h3>
               <button
                 type="button"
-                onClick={() => setSelectedOrder(null)}
-                className="rounded-xl bg-[#F1F5F9] p-2 text-[#64748B]"
+                onClick={() => setDetailOrder(null)}
+                className="p-1 rounded-lg text-slate-400 hover:bg-slate-100"
               >
-                <X className="h-4 w-4" />
+                <X className="w-4 h-4" />
               </button>
             </div>
-
-            <div className="mt-4 grid grid-cols-1 gap-4 md:grid-cols-2 text-xs">
-              <div className="space-y-2 rounded-2xl bg-[#F8FAFC] p-4">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#1E3A8A]">
-                  Informasi Pelanggan &amp; Tujuan
-                </p>
-                <p>
-                  <strong>Nama:</strong> {activeOrder.customerName}
-                </p>
-                <p>
-                  <strong>WhatsApp:</strong> {activeOrder.whatsapp}
-                </p>
-                <p>
-                  <strong>Alamat:</strong> {activeOrder.address}
-                </p>
-                <p>
-                  <strong>Kurir:</strong> {activeOrder.courier}{' '}
-                  {activeOrder.trackingCode && `(${activeOrder.trackingCode})`}
-                </p>
-                <p>
-                  <strong>Lokasi Kurir Terkini:</strong> {activeOrder.courierLocation}
-                </p>
-              </div>
-
-              <div className="space-y-2 rounded-2xl bg-[#FFF1F2]/70 p-4">
-                <p className="text-[11px] font-extrabold uppercase tracking-wider text-[#F43F5E]">
-                  Komposisi Buket &amp; Kartu Ucapan
-                </p>
-                <p>{activeOrder.composition}</p>
-                <p>
-                  <strong>Korean Wrap:</strong> {activeOrder.koreanWrap}
-                </p>
-                <p className="flex items-start gap-1.5 rounded-xl bg-white p-2.5 text-[#334155]">
-                  <MessageSquareQuote className="mt-0.5 h-3.5 w-3.5 shrink-0 text-[#F43F5E]" />
-                  <span>{activeOrder.greetingCard}</span>
-                </p>
-                <p className="pt-1 font-extrabold text-[#0F172A]">
-                  Total Bayar: {formatIDR(activeOrder.totalAmount)} ({activeOrder.paymentMethod})
-                </p>
-              </div>
-            </div>
-
-            {/* 9 Sequential Status Progression */}
-            <div className="mt-5 rounded-2xl border border-[#E2E8F0] p-4">
-              <p className="mb-3 flex items-center gap-1.5 text-xs font-extrabold text-[#0F172A]">
-                <Sparkles className="h-4 w-4 text-[#172554]" />
-                Update Status Pesanan (Alur 9 Tahap Resmi)
+            <div className="space-y-2 text-xs text-slate-700">
+              <p>
+                <span className="text-slate-400">Pelanggan:</span>{" "}
+                <strong className="text-slate-900">{detailOrder.customerName}</strong> (
+                {detailOrder.customerPhone})
               </p>
-              <div className="grid grid-cols-1 gap-2 sm:grid-cols-3">
-                {ACTIVE_ORDER_STEPS.map((step, index) => {
-                  const isCurrent = activeOrder.status === step;
-                  return (
-                    <button
-                      key={step}
-                      type="button"
-                      onClick={() => updateOrderStatus(activeOrder.id, step)}
-                      className={`flex items-center gap-2 rounded-2xl border px-3 py-2 text-left text-[11px] font-bold transition ${
-                        isCurrent
-                          ? 'border-[#1E3A8A] bg-gradient-to-r from-[#1E3A8A] to-[#172554] text-white shadow-sm'
-                          : 'border-[#E2E8F0] bg-[#F8FAFC] text-[#334155] hover:border-[#F43F5E] hover:bg-[#FFF1F2]'
-                      }`}
-                    >
-                      <span
-                        className={`flex h-5 w-5 shrink-0 items-center justify-center rounded-full text-[10px] font-extrabold ${
-                          isCurrent ? 'bg-white text-[#1E3A8A]' : 'bg-[#EFF6FF] text-[#1E3A8A]'
-                        }`}
-                      >
-                        {index + 1}
-                      </span>
-                      <span className="truncate">{step}</span>
-                      {isCurrent && <CheckCircle2 className="ml-auto h-3.5 w-3.5 shrink-0" />}
-                    </button>
-                  );
-                })}
-              </div>
-            </div>
-
-            {/* Status History Timeline */}
-            <div className="mt-4 rounded-2xl bg-[#F8FAFC] p-4">
-              <p className="mb-2 text-[11px] font-extrabold uppercase tracking-wider text-[#64748B]">
-                Riwayat Status &amp; Stempel Waktu
+              <p>
+                <span className="text-slate-400">Produk:</span>{" "}
+                <strong>{detailOrder.bouquetType}</strong> ({detailOrder.qty} buket)
               </p>
-              <div className="max-h-40 space-y-2 overflow-y-auto text-xs">
-                {(activeOrder.statusHistory || []).map((hist, i) => (
-                  <div key={`${hist.status}-${i}`} className="flex justify-between gap-2">
-                    <div>
-                      <strong className="text-[#1E3A8A]">{hist.status}</strong> —{' '}
-                      <span className="text-[#475569]">{hist.note}</span>
-                    </div>
-                    <span className="shrink-0 text-[10px] font-semibold text-[#94A3B8]">
-                      {hist.timestamp}
-                    </span>
-                  </div>
-                ))}
-              </div>
-            </div>
-
-            {/* Footer Controls */}
-            <div className="mt-5 flex flex-wrap items-center justify-between gap-3 border-t border-[#F1F5F9] pt-4">
-              {activeOrder.status !== 'Dibatalkan' && activeOrder.status !== 'Pesanan Selesai' ? (
-                <div className="flex flex-1 items-center gap-2">
-                  <input
-                    type="text"
-                    value={cancelReason}
-                    onChange={(e) => setCancelReason(e.target.value)}
-                    placeholder="Alasan pembatalan (stok kembali otomatis)..."
-                    className="flex-1 rounded-xl border border-[#FECACA] bg-[#FEF2F2]/60 px-3 py-2 text-xs outline-none"
-                  />
-                  <button
-                    type="button"
-                    onClick={() => handleCancelOrder(activeOrder.id)}
-                    className="inline-flex items-center gap-1 rounded-xl bg-[#EF4444] px-3.5 py-2 text-xs font-bold text-white"
-                  >
-                    <XCircle className="h-3.5 w-3.5" />
-                    Batalkan Order
-                  </button>
-                </div>
-              ) : (
-                <div />
+              <p>
+                <span className="text-slate-400">Total Bayar:</span>{" "}
+                <strong>{formatRupiah(detailOrder.totalPrice)}</strong>
+              </p>
+              <p>
+                <span className="text-slate-400">Jadwal Kirim:</span>{" "}
+                {detailOrder.deliveryDate}
+              </p>
+              <p>
+                <span className="text-slate-400">Status:</span>{" "}
+                <span className="font-semibold">{detailOrder.status}</span>
+              </p>
+              {detailOrder.note && (
+                <p className="p-2.5 bg-slate-50 rounded-lg border border-slate-100 text-slate-600">
+                  Catatan: {detailOrder.note}
+                </p>
               )}
-
+            </div>
+            <div className="flex justify-end mt-4">
               <button
                 type="button"
-                onClick={() => setReceiptOrder(activeOrder)}
-                className="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#F43F5E] to-[#F43F5E] px-4 py-2 text-xs font-extrabold text-white"
+                onClick={() => setDetailOrder(null)}
+                className="px-4 py-1.5 rounded-lg bg-[#101d3b] text-white text-xs font-semibold"
               >
-                <ReceiptText className="h-4 w-4" />
-                Buka Struk Digital
+                Tutup
               </button>
             </div>
           </div>
         </div>
       )}
 
-      <MinimarketReceiptModal
-        isOpen={Boolean(receiptOrder)}
-        onClose={() => setReceiptOrder(null)}
-        order={receiptOrder}
-        storeSettings={storeSettings}
-      />
+      {/* MODAL: UPDATE STATUS PESANAN */}
+      {editingOrder && (
+        <div className="fixed inset-0 z-50 bg-slate-900/40 flex items-center justify-center p-4">
+          <form
+            onSubmit={handleSaveStatus}
+            className="bg-white rounded-2xl max-w-sm w-full p-5 shadow-xl border border-slate-200"
+          >
+            <div className="flex items-center justify-between mb-3">
+              <h3 className="text-sm font-bold text-slate-900">
+                Update Status Pesanan
+              </h3>
+              <button
+                type="button"
+                onClick={() => setEditingOrder(null)}
+                className="p-1 rounded-lg text-slate-400 hover:bg-slate-100"
+              >
+                <X className="w-4 h-4" />
+              </button>
+            </div>
+
+            <p className="text-xs font-semibold text-slate-800 mb-3">
+              {editingOrder.orderCode} • {editingOrder.customerName}
+            </p>
+
+            <div className="space-y-3 text-xs">
+              <div>
+                <label className="block font-semibold text-slate-600 mb-1">
+                  Status Pesanan / Produksi
+                </label>
+                <select
+                  value={nextStatus}
+                  onChange={(e) => setNextStatus(e.target.value)}
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg bg-white"
+                >
+                  {ORDER_STATUSES.map((st) => (
+                    <option key={st} value={st}>
+                      {st}
+                    </option>
+                  ))}
+                </select>
+              </div>
+              <div>
+                <label className="block font-semibold text-slate-600 mb-1">
+                  Catatan
+                </label>
+                <textarea
+                  rows={3}
+                  value={statusNote}
+                  onChange={(e) => setStatusNote(e.target.value)}
+                  placeholder="Catatan progres perangkaian atau pengiriman..."
+                  className="w-full px-3 py-2 border border-slate-200 rounded-lg"
+                />
+              </div>
+            </div>
+
+            <div className="flex justify-end gap-2 mt-4">
+              <button
+                type="button"
+                onClick={() => setEditingOrder(null)}
+                className="px-3 py-1.5 rounded-lg border border-slate-200 text-xs font-semibold text-slate-600"
+              >
+                Batal
+              </button>
+              <button
+                type="submit"
+                className="px-4 py-1.5 rounded-lg bg-[#101d3b] text-white text-xs font-semibold"
+              >
+                Simpan Status
+              </button>
+            </div>
+          </form>
+        </div>
+      )}
     </div>
   );
 }

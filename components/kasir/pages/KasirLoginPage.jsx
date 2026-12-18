@@ -218,26 +218,6 @@ export default function KasirLoginPage({
               Buka Meja Kasir
             </button>
           </form>
-
-          {demoKasir && (
-            <div className="mt-5 rounded-xl border border-[#E6DDD0] bg-[#F8FAFC] p-3.5">
-              <p className="flex items-center gap-1.5 text-[11px] font-bold uppercase tracking-wider text-[#0F172A]">
-                <Sparkles className="h-3.5 w-3.5 text-[#0284C7]" />
-                Akun Demo Petugas Kasir
-              </p>
-              <button
-                type="button"
-                onClick={handleQuickFill}
-                className="mt-2 flex w-full items-center justify-between rounded-xl border border-[#DFD6C7] bg-white px-3.5 py-2.5 text-left transition hover:border-[#0284C7] hover:bg-[#EDF3EA]"
-              >
-                <span className="inline-flex items-center gap-2 text-xs font-bold text-[#0F172A]">
-                  <UserCheck className="h-4 w-4 text-[#0284C7]" />
-                  {demoKasir.name} — {demoKasir.roleLabel}
-                </span>
-                <span className="text-[11px] font-semibold text-[#0284C7]">{demoKasir.email}</span>
-              </button>
-            </div>
-          )}
         </div>
       </div>
 

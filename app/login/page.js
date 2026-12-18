@@ -24,6 +24,33 @@ export default function LoginPage() {
   const [error, setError] = useState('');
   const [loading, setLoading] = useState(false);
 
+  // Simpan sesi login staf SPA agar langsung masuk ke Workspace tanpa balik ke /#/admin/login
+  function enterSpaWorkspace(email, roleName, displayName) {
+    const normalizedRole =
+      roleName === 'FLORIST' || roleName === 'PETUGAS' || roleName === 'petugas'
+        ? 'petugas'
+        : 'admin';
+    const sessionPayload = {
+      email,
+      role: normalizedRole,
+      roleLabel: normalizedRole === 'petugas' ? 'Petugas Florist' : 'Super Admin',
+      name: displayName,
+      loggedInAt: new Date().toISOString(),
+    };
+
+    try {
+      localStorage.setItem('avelora_admin_session_v1', JSON.stringify(sessionPayload));
+      localStorage.setItem('avelora_admin_session', JSON.stringify(sessionPayload));
+      localStorage.setItem('avelora_staff_session', JSON.stringify(sessionPayload));
+      localStorage.setItem('avelora_auth', JSON.stringify(sessionPayload));
+    } catch {
+      // Abaikan jika penyimpanan lokal dibatasi browser
+    }
+
+    // Arahkan langsung ke workspace utama SPA (bukan /#/admin/login)
+    window.location.href = '/#/admin/dashboard';
+  }
+
   async function handleSubmit(e) {
     e.preventDefault();
     setError('');
@@ -32,13 +59,12 @@ export default function LoginPage() {
     const cleanId = identifier.trim().toLowerCase();
 
     try {
-      // 1. Jika login menggunakan akun SPA Admin / Karyawan Florist (@avelora.id)
+      // 1. Login menggunakan akun SPA Admin / Karyawan Florist (@avelora.id)
       if (
         cleanId === 'admin@avelora.id' ||
         cleanId === 'florist@avelora.id' ||
         cleanId === 'kasir@avelora.id'
       ) {
-        // Validasi kredensial demo SPA
         const validSpa =
           (cleanId === 'admin@avelora.id' && password === 'aveloraAdmin2026') ||
           (cleanId === 'florist@avelora.id' && password === 'florist2026') ||
@@ -64,8 +90,12 @@ export default function LoginPage() {
           }
         }
 
-        // Arahkan ke workspace Admin / Florist pada SPA utama
-        window.location.href = '/#/admin/login';
+        // Langsung masuk ke workspace Admin / Florist pada SPA utama
+        if (cleanId === 'florist@avelora.id') {
+          enterSpaWorkspace('florist@avelora.id', 'FLORIST', 'Petugas Florist');
+        } else {
+          enterSpaWorkspace('admin@avelora.id', 'ADMIN', 'Super Admin Avelora');
+        }
         return;
       }
 
@@ -85,11 +115,15 @@ export default function LoginPage() {
 
       if (data.user?.role === 'KASIR') {
         router.push('/kasir');
+        router.refresh();
       } else {
-        // Role ADMIN atau PETUGAS dari database diarahkan ke workspace manajemen
-        window.location.href = '/#/admin/login';
+        const role = data.user?.role === 'PETUGAS' ? 'FLORIST' : 'ADMIN';
+        enterSpaWorkspace(
+          data.user?.email || `${identifier.trim()}@avelora.id`,
+          role,
+          data.user?.name || 'Staf Avelora'
+        );
       }
-      router.refresh();
     } catch {
       setError('Terjadi kesalahan jaringan saat menghubungi server.');
       setLoading(false);
@@ -104,7 +138,7 @@ export default function LoginPage() {
 
   return (
     <div className="min-h-screen grid grid-cols-1 lg:grid-cols-2 bg-white font-sans">
-      {/* PANEL KIRI: Studio Workspace Portal (Seragam dengan /#/admin/login) */}
+      {/* PANEL KIRI: Studio Workspace Portal */}
       <div className="relative flex flex-col justify-between bg-gradient-to-br from-[#F4F8FF] via-[#E8F0FE] to-[#DCE8FD] p-8 sm:p-12 lg:p-14 overflow-hidden">
         {/* Top Bar Kiri */}
         <div className="flex items-center justify-between gap-4 z-10">

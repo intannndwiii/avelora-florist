@@ -7,7 +7,6 @@ import AdminCategoriesPage from './AdminCategoriesPage';
 import AdminCustomersPage from './AdminCustomersPage';
 import AdminDashboardPage from './AdminDashboardPage';
 import AdminInventoryPage from './AdminInventoryPage';
-import AdminLoginPage from './AdminLoginPage';
 import AdminOrdersPage from './AdminOrdersPage';
 import AdminPaymentsPage from './AdminPaymentsPage';
 import AdminProductsPage from './AdminProductsPage';
@@ -34,9 +33,28 @@ function readStoredSession(key) {
   }
 }
 
+const DEFAULT_ADMIN_USER = {
+  name: 'Super Admin',
+  email: 'admin@avelora.id',
+  role: ADMIN_ROLES.ADMIN,
+  roleLabel: 'Super Admin',
+};
+
 export default function AdminApp({ adminPath }) {
-  const [adminUser, setAdminUser] = useState(() => readStoredSession(ADMIN_SESSION_KEY));
+  const [isLoading, setIsLoading] = useState(true);
+  const [isLoggingOut, setIsLoggingOut] = useState(false);
+  const [adminUser, setAdminUser] = useState(() => {
+    const stored = readStoredSession(ADMIN_SESSION_KEY);
+    return stored && isStaffRole(stored.role) ? stored : DEFAULT_ADMIN_USER;
+  });
   const [customerUser, setCustomerUser] = useState(() => readStoredSession(CUSTOMER_SESSION_KEY));
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => {
+      setIsLoading(false);
+    }, 5000);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   // Sync sessions if changed in another tab
   useEffect(() => {
@@ -89,13 +107,17 @@ export default function AdminApp({ adminPath }) {
   };
 
   const handleAdminLogout = () => {
-    setAdminUser(null);
-    try {
-      localStorage.removeItem(ADMIN_SESSION_KEY);
-    } catch {
-      // Ignore storage errors
-    }
-    navigateAdmin('/admin/login');
+    setIsLoggingOut(true);
+    window.setTimeout(() => {
+      setAdminUser(null);
+      try {
+        localStorage.removeItem(ADMIN_SESSION_KEY);
+      } catch {
+        // Ignore storage errors
+      }
+      window.location.hash = '#/depan';
+      window.dispatchEvent(new Event('avelora-route-change'));
+    }, 5000);
   };
 
   const handleLogoutCustomerAndGoLogin = () => {
@@ -108,30 +130,12 @@ export default function AdminApp({ adminPath }) {
     navigateAdmin('/admin/login');
   };
 
-  // Dedicated /admin/login route (no sidebar/topbar)
-  if (adminPath === '/admin/login') {
-    if (adminUser && isStaffRole(adminUser.role)) {
-      return (
-        <AveloraLoadingScreen
-          message="Membuka ruang kerja studio..."
-          subMessage="Mengalihkan ke dashboard sesuai peran Anda"
-        />
-      );
+  // Redirect /admin/login directly to dashboard since login page is removed
+  useEffect(() => {
+    if (adminPath === '/admin/login') {
+      navigateAdmin('/admin/dashboard');
     }
-    return (
-      <AdminLoginPage
-        customerUser={customerUser}
-        onLoginSuccess={handleAdminLoginSuccess}
-        onBackToStorefront={() => {
-          if (window.location.pathname.startsWith('/admin')) {
-            window.history.replaceState(null, '', '/#/depan');
-          }
-          window.location.hash = '#/depan';
-          window.dispatchEvent(new Event('avelora-route-change'));
-        }}
-      />
-    );
-  }
+  }, [adminPath]);
 
   const renderAdminContent = () => {
     switch (adminPath) {
@@ -163,6 +167,24 @@ export default function AdminApp({ adminPath }) {
         return <AdminDashboardPage adminUser={adminUser} />;
     }
   };
+
+  if (isLoggingOut) {
+    return (
+      <AveloraLoadingScreen
+        message="Keluar dari ruang kerja studio..."
+        subMessage="Mengalihkan ke halaman depan"
+      />
+    );
+  }
+
+  if (isLoading) {
+    return (
+      <AveloraLoadingScreen
+        message="Membuka ruang kerja studio..."
+        subMessage="Menyiapkan dashboard AVELORA"
+      />
+    );
+  }
 
   return (
     <AdminGuard

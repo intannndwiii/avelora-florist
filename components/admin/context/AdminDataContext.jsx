@@ -1,4 +1,4 @@
-import { useEffect, useMemo, useState } from 'react';
+import { useEffect, useMemo, useRef, useState } from 'react';
 import { AdminDataContext } from './useAdminData';
 import {
   STORE_STORAGE_KEY,
@@ -15,13 +15,20 @@ import { resolveBouquetImage } from '../../../lib/bouquetImages';
 
 export function AdminDataProvider({ adminUser, children }) {
   const [store, setStore] = useState(loadAveloraStore);
+  const isInternalSaveRef = useRef(false);
 
   useEffect(() => {
+    isInternalSaveRef.current = true;
     saveAveloraStore(store);
+    const timer = window.setTimeout(() => {
+      isInternalSaveRef.current = false;
+    }, 0);
+    return () => window.clearTimeout(timer);
   }, [store]);
 
   useEffect(() => {
     const syncExternal = (event) => {
+      if (isInternalSaveRef.current) return;
       if (event.type === 'storage' && event.key !== STORE_STORAGE_KEY) return;
       setStore(loadAveloraStore());
     };
@@ -60,6 +67,7 @@ export function AdminDataProvider({ adminUser, children }) {
       id: `prd-${Date.now()}`,
       soldThisMonth: 0,
       createdAt: today,
+      updatedAt: today,
       type: payload.type || 'Buket Jadi',
       ...payload,
       price: Number(payload.price) || 0,
@@ -79,6 +87,7 @@ export function AdminDataProvider({ adminUser, children }) {
   };
 
   const updateProduct = (productId, payload) => {
+    const today = new Date().toISOString().slice(0, 10);
     setStore((prev) => ({
       ...prev,
       products: prev.products.map((p) =>
@@ -86,6 +95,7 @@ export function AdminDataProvider({ adminUser, children }) {
           ? {
               ...p,
               ...payload,
+              updatedAt: today,
               price: Number(payload.price ?? p.price),
               stock: Number(payload.stock ?? p.stock),
               minStock: Number(payload.minStock ?? p.minStock),
@@ -207,9 +217,12 @@ export function AdminDataProvider({ adminUser, children }) {
         timestamp: formatNowDateTime(),
       };
 
+      const today = new Date().toISOString().slice(0, 10);
       return {
         ...prev,
-        products: prev.products.map((p) => (p.id === productId ? { ...p, stock: nextStock } : p)),
+        products: prev.products.map((p) =>
+          p.id === productId ? { ...p, stock: nextStock, updatedAt: today } : p
+        ),
         stockMovements: [movement, ...prev.stockMovements],
         activityLogs: appendActivityLog(
           prev.activityLogs,
@@ -297,14 +310,14 @@ export function AdminDataProvider({ adminUser, children }) {
       items,
       koreanWrap: wrapName,
       greetingCard: greetingCard?.trim() || '-',
-      address: isPickup ? 'Ambil Langsung di Studio AVELORA Kemang' : address?.trim() || '-',
+      address: isPickup ? 'Ambil Langsung di Studio AVELORA Semarang' : address?.trim() || '-',
       courier,
       trackingCode: '',
       trackingUrl: '',
       courierLocation: isPickup
-        ? 'Studio AVELORA Kemang (Diambil Langsung)'
-        : 'Studio AVELORA Kemang (Siap Dirangkai)',
-      shippingStatus: isPickup ? 'Siap Diambil di Studio' : 'Menunggu Kurir',
+        ? 'Studio AVELORA Semarang (Diambil Langsung)'
+        : 'Studio AVELORA Semarang (Siap Dirangkai)',
+      shippingStatus: isPickup ? 'Siap Diambil di Studio' : 'Mencari Driver',
       paymentMethod,
       paymentStatus: paidDirectly ? 'Lunas' : 'Menunggu Verifikasi',
       paymentProofRef: `${paymentMethod.toUpperCase().replace(/[^A-Z0-9]/g, '')}-${stamp}`,
@@ -360,19 +373,19 @@ export function AdminDataProvider({ adminUser, children }) {
 
       if (nextStatus === 'Sedang Dikemas') nextShippingStatus = 'Sedang Dikemas';
       if (nextStatus === 'Siap Dikirim') {
-        nextShippingStatus = 'Siap Dikirim';
-        nextCourierLocation = 'Area Packing Studio AVELORA (Siap Pick-up)';
+        nextShippingStatus = 'Driver Menuju Studio';
+        nextCourierLocation = 'Area Packing Studio AVELORA Semarang (Siap Pick-up)';
       }
       if (nextStatus === 'Dalam Pengiriman') {
         nextShippingStatus = 'Dalam Perjalanan';
         nextCourierLocation = target.courierLocation || 'Kurir dalam perjalanan ke tujuan';
       }
       if (nextStatus === 'Telah Sampai') {
-        nextShippingStatus = 'Sudah Tiba';
+        nextShippingStatus = 'Tiba di Tujuan';
         nextCourierLocation = `Tiba di alamat tujuan (${target.address})`;
       }
       if (nextStatus === 'Pesanan Selesai') {
-        nextShippingStatus = 'Terkirim';
+        nextShippingStatus = 'Tiba di Tujuan';
       }
       if (nextStatus === 'Dibatalkan') {
         nextShippingStatus = 'Dibatalkan';
@@ -414,7 +427,6 @@ export function AdminDataProvider({ adminUser, children }) {
         ),
       };
 
-      // Deduct stock once if advancing to paid/confirmed state; restore once if cancelled
       if (
         ['Pembayaran Berhasil', 'Pesanan Dikonfirmasi', 'Sedang Diproses'].includes(nextStatus) &&
         !target.stockDeducted
@@ -451,7 +463,7 @@ export function AdminDataProvider({ adminUser, children }) {
                 paidAmount: isApproved ? o.totalAmount : 0,
                 paymentNote: note || o.paymentNote,
                 courierLocation: isApproved
-                  ? 'Pembayaran lunas — Antrean Studio AVELORA'
+                  ? 'Pembayaran lunas — Antrean Studio AVELORA Semarang'
                   : 'Menunggu bukti bayar valid',
                 statusHistory: [
                   ...(Array.isArray(o.statusHistory) ? o.statusHistory : []),
@@ -491,10 +503,18 @@ export function AdminDataProvider({ adminUser, children }) {
       const nowLabel = formatNowDateTime();
 
       let nextOrderStatus = target.status;
-      if (shippingStatus === 'Siap Dikirim') nextOrderStatus = 'Siap Dikirim';
-      if (shippingStatus === 'Dalam Perjalanan') nextOrderStatus = 'Dalam Pengiriman';
-      if (shippingStatus === 'Sudah Tiba') nextOrderStatus = 'Telah Sampai';
-      if (shippingStatus === 'Terkirim') nextOrderStatus = 'Pesanan Selesai';
+      if (shippingStatus === 'Driver Menuju Studio' || shippingStatus === 'Siap Dikirim') {
+        nextOrderStatus = 'Siap Dikirim';
+      }
+      if (shippingStatus === 'Buket Diambil' || shippingStatus === 'Dalam Perjalanan') {
+        nextOrderStatus = 'Dalam Pengiriman';
+      }
+      if (shippingStatus === 'Tiba di Tujuan' || shippingStatus === 'Sudah Tiba') {
+        nextOrderStatus = 'Telah Sampai';
+      }
+      if (shippingStatus === 'Terkirim') {
+        nextOrderStatus = 'Pesanan Selesai';
+      }
 
       const statusChanged = nextOrderStatus !== target.status;
 
@@ -518,7 +538,7 @@ export function AdminDataProvider({ adminUser, children }) {
                         {
                           status: nextOrderStatus,
                           timestamp: nowLabel,
-                          note: `Kurir: ${courier ?? o.courier} • Lokasi: ${courierLocation || o.courierLocation}`,
+                          note: `Kurir: ${courier ?? o.courier} • ${courierLocation || shippingStatus}`,
                           actor: actorName,
                         },
                       ]
