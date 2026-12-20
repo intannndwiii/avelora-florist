@@ -10,6 +10,7 @@ import {
   UserCheck,
 } from 'lucide-react';
 import { getAdminRouteMeta, navigateAdmin } from '../routes/adminRoutes';
+import { useAdminData } from '../context/useAdminData';
 
 export default function AdminTopbar({
   currentPath,
@@ -26,8 +27,11 @@ export default function AdminTopbar({
   const pageSubtitle =
     routeMeta?.subtitle || 'AVELORA Florist & Gift Studio — Pusat Operasional';
 
-  const newOrderNotifs = notifications.filter((n) => n.type === 'order').length;
-  const lowStockNotifs = notifications.filter((n) => n.type === 'stock').length;
+  const { derived } = useAdminData();
+  const newOrderNotifs = derived.newOrdersCount ?? notifications.filter((n) => n.type === 'order').length;
+  const lowStockNotifs = derived.lowStockCount ?? notifications.filter((n) => n.type === 'stock').length;
+  const pendingReturnNotifs = derived.pendingReturnsCount ?? notifications.filter((n) => n.type === 'return').length;
+  const totalNotifCount = newOrderNotifs + lowStockNotifs + pendingReturnNotifs;
 
   useEffect(() => {
     const handleClickOutside = (event) => {
@@ -47,7 +51,7 @@ export default function AdminTopbar({
     .join('');
 
   return (
-    <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md">
+    <header className="sticky top-0 z-30 border-b border-[#E2E8F0] bg-white/95 backdrop-blur-md print:hidden">
       <div className="flex items-center justify-between gap-4 px-4 py-3 sm:px-6 lg:px-8">
         {/* Left: Mobile Menu Toggle + Breadcrumb / Title */}
         <div className="flex min-w-0 items-center gap-3">
@@ -79,7 +83,7 @@ export default function AdminTopbar({
             <button
               type="button"
               onClick={() => navigateAdmin('/admin/orders')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-1.5 text-xs font-bold text-[#1E3A8A] transition hover:border-[#172554]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#BAE6FD] bg-[#F0F9FF] px-3 py-1.5 text-xs font-bold text-[#1E3A8A] transition hover:border-[#172554]"
             >
               <ShoppingBag className="h-3.5 w-3.5 text-[#1E3A8A]" />
               <span>{newOrderNotifs} Pesanan Aktif</span>
@@ -87,7 +91,7 @@ export default function AdminTopbar({
             <button
               type="button"
               onClick={() => navigateAdmin('/admin/inventory')}
-              className="inline-flex items-center gap-1.5 rounded-xl border border-[#FBCFE8] bg-[#FFF1F2] px-3 py-1.5 text-xs font-bold text-[#F43F5E] transition hover:bg-[#FCE7F3]"
+              className="inline-flex cursor-pointer items-center gap-1.5 rounded-xl border border-[#FBCFE8] bg-[#FFF1F2] px-3 py-1.5 text-xs font-bold text-[#F43F5E] transition hover:bg-[#FCE7F3]"
             >
               <AlertTriangle className="h-3.5 w-3.5 text-[#F43F5E]" />
               <span>{lowStockNotifs} Stok Menipis</span>
@@ -99,13 +103,13 @@ export default function AdminTopbar({
             <button
               type="button"
               onClick={() => setNotifOpen((prev) => !prev)}
-              className="relative inline-flex h-10 w-10 items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] transition hover:border-[#172554] hover:bg-white"
+              className="relative inline-flex h-10 w-10 cursor-pointer items-center justify-center rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] text-[#0F172A] transition hover:border-[#172554] hover:bg-white"
               aria-label="Notifikasi pesanan baru dan stok menipis"
             >
               <Bell className="h-5 w-5 text-[#1E3A8A]" />
-              {notifications.length > 0 && (
+              {totalNotifCount > 0 && (
                 <span className="absolute -right-1 -top-1 flex h-5 min-w-[20px] items-center justify-center rounded-full bg-[#F43F5E] px-1 text-[10px] font-extrabold text-white ring-2 ring-white">
-                  {notifications.length}
+                  {totalNotifCount}
                 </span>
               )}
             </button>
@@ -120,11 +124,11 @@ export default function AdminTopbar({
                     </p>
                   </div>
                   <span className="rounded-full bg-[#EFF6FF] px-2.5 py-0.5 text-[10px] font-extrabold text-[#1E3A8A]">
-                    {notifications.length} Aktif
+                    {totalNotifCount} Aktif
                   </span>
                 </div>
 
-                <div className="mt-2 max-h-72 space-y-1.5 overflow-y-auto">
+                <div className="mt-2 max-h-96 space-y-1.5 overflow-y-auto">
                   {notifications.map((item) => (
                     <button
                       key={item.id}
@@ -154,7 +158,7 @@ export default function AdminTopbar({
                         <strong className="block truncate text-xs text-[#0F172A]">
                           {item.title}
                         </strong>
-                        <span className="mt-0.5 block text-[11px] leading-snug text-[#64748B]">
+                        <span className="mt-0.5 block text-[11px] capitalize leading-snug text-[#64748B]">
                           {item.detail}
                         </span>
                         <span className="mt-1 block text-[10px] font-semibold text-[#94A3B8]">

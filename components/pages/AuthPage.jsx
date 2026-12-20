@@ -1,7 +1,7 @@
 'use client';
 
 import { useState } from 'react';
-import { ArrowLeft, ArrowRight, Eye, EyeOff, Flower2 } from 'lucide-react';
+import { ArrowLeft, ArrowRight, Eye, EyeOff, Flower2, ShieldCheck, Sparkles, Store } from 'lucide-react';
 import { navigateAdmin } from '../admin/routes/adminRoutes';
 
 const CHARACTER_GREETINGS = [
@@ -297,108 +297,13 @@ export default function AuthPage({
               }}
               className="group relative cursor-pointer rounded-3xl p-2 transition-transform duration-200 ease-out focus:outline-none"
             >
-              <svg
-                key={tapCount}
-                viewBox="0 0 240 230"
-                className="h-44 w-44 drop-shadow-[0_16px_26px_rgba(15,23,42,0.45)] animate-[charBounceTap_0.45s_ease-out] sm:h-52 sm:w-52"
-                role="img"
-                aria-label="Ilustrasi karakter florist dengan buket biru"
-              >
-                {/* Bintang & Kelopak Melayang */}
-                <circle
-                  cx="42"
-                  cy="48"
-                  r="4.5"
-                  fill="#BAE6FD"
-                  className="animate-[twinkle_2.4s_ease-in-out_infinite]"
+              <div className="mx-auto flex h-52 w-52 items-end justify-center overflow-hidden rounded-full border-4 border-white/30 bg-white/95 shadow-2xl">
+                <img
+                  src="/images/florist-biru.jpg"
+                  alt="Karakter Florist Avelora"
+                  className="h-full w-full translate-y-2 scale-105 object-contain"
                 />
-                <path
-                  d="M196 42 L199 49 L206 52 L199 55 L196 62 L193 55 L186 52 L193 49 Z"
-                  fill="#93C5FD"
-                  className="animate-[twinkle_3s_ease-in-out_infinite_0.6s]"
-                />
-                <circle
-                  cx="204"
-                  cy="128"
-                  r="3.5"
-                  fill="#E0F2FE"
-                  className="animate-[twinkle_2.8s_ease-in-out_infinite_1s]"
-                />
-
-                {/* Grup Karakter Berayun Halus */}
-                <g className="animate-[charFloat_3.4s_ease-in-out_infinite]">
-                  {/* Badan & Apron Biru */}
-                  <path
-                    d="M84 146 Q120 132 156 146 L166 206 Q120 216 74 206 Z"
-                    fill="#EFF6FF"
-                  />
-                  <path
-                    d="M92 152 L148 152 L154 206 Q120 214 86 206 Z"
-                    fill="#3B82F6"
-                  />
-                  {/* Saku Apron */}
-                  <path
-                    d="M104 176 H136 V194 Q120 200 104 194 Z"
-                    fill="#1D4ED8"
-                  />
-
-                  {/* Kepala */}
-                  <circle cx="120" cy="96" r="34" fill="#FDE6D8" />
-
-                  {/* Rambut Biru Navy Estetik */}
-                  <path
-                    d="M84 94 C84 56, 156 56, 156 94 C156 80, 145 72, 120 72 C95 72, 84 80, 84 94 Z"
-                    fill="#172554"
-                  />
-                  <circle cx="85" cy="98" r="9" fill="#172554" />
-                  <circle cx="155" cy="98" r="9" fill="#172554" />
-
-                  {/* Pita Biru di Kepala */}
-                  <path
-                    d="M142 66 L154 58 L152 70 Z"
-                    fill="#93C5FD"
-                  />
-                  <path
-                    d="M142 66 L132 58 L134 70 Z"
-                    fill="#60A5FA"
-                  />
-
-                  {/* Mata Berkedip Halus */}
-                  <g className="animate-[eyeBlink_4.2s_ease-in-out_infinite]">
-                    <circle cx="107" cy="98" r="3.6" fill="#0F172A" />
-                    <circle cx="133" cy="98" r="3.6" fill="#0F172A" />
-                    <circle cx="108.2" cy="96.6" r="1.2" fill="#FFFFFF" />
-                    <circle cx="134.2" cy="96.6" r="1.2" fill="#FFFFFF" />
-                  </g>
-
-                  {/* Pipi Merona & Senyum Ramah */}
-                  <ellipse cx="97" cy="106" rx="5.5" ry="3" fill="#93C5FD" opacity="0.7" />
-                  <ellipse cx="143" cy="106" rx="5.5" ry="3" fill="#93C5FD" opacity="0.7" />
-                  <path
-                    d="M112 109 Q120 116 128 109"
-                    stroke="#0F172A"
-                    strokeWidth="2.6"
-                    strokeLinecap="round"
-                    fill="none"
-                  />
-
-                  {/* Buket Bunga Biru di Pelukan */}
-                  <g transform="translate(88, 128)">
-                    {/* Wrap Kertas Biru */}
-                    <polygon points="8,24 56,24 32,74" fill="#DBEAFE" />
-                    <polygon points="14,24 50,24 32,68" fill="#93C5FD" />
-                    {/* Pita */}
-                    <rect x="26" y="46" width="12" height="6" rx="3" fill="#1E3A8A" />
-                    {/* Bunga-bunga */}
-                    <circle cx="18" cy="18" r="10" fill="#FFFFFF" />
-                    <circle cx="18" cy="18" r="4" fill="#2563EB" />
-                    <circle cx="32" cy="12" r="11" fill="#E0F2FE" />
-                    <circle cx="32" cy="12" r="4.5" fill="#1D4ED8" />
-                    <circle cx="46" cy="18" r="10" fill="#FFFFFF" />
-                    <circle cx="46" cy="18" r="4" fill="#2563EB" />
-                  </g>
-                </g>
-              </svg>
+              </div>
             </button>
           </div>
 

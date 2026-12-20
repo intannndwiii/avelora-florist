@@ -456,7 +456,13 @@ export default function PosPage() {
         </div>
       </div>
 
-      <ReceiptModal data={receiptData} onClose={() => setReceiptData(null)} />
+      <ReceiptModal
+        data={receiptData}
+        onClose={() => {
+          setReceiptData(null);
+          setMessage(null);
+        }}
+      />
     </div>
   );
 }

@@ -17,6 +17,28 @@ function formatRp(n) {
   return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 }
 
+function formatWIBDateTime(value) {
+  if (!value) return '-';
+  const raw = String(value).trim();
+  const isoCandidate = raw.includes('T')
+    ? raw
+    : raw.replace(' ', 'T') + (raw.endsWith('Z') ? '' : 'Z');
+  const parsed = new Date(isoCandidate);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  return (
+    new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(parsed) + ' WIB'
+  );
+}
+
 export default function KasirDashboardPage() {
   const [data, setData] = useState(null);
   const [loading, setLoading] = useState(true);
@@ -43,7 +65,14 @@ export default function KasirDashboardPage() {
   const paymentSummary = data?.paymentSummary || [];
   const chartData = data?.chartData || [];
   const recentSales = data?.recentSales || [];
-  const maxRev = Math.max(1, ...chartData.map((c) => c.revenue));
+  const fullChartData = Array.from({ length: 7 }, (_, i) => {
+    const d = new Date();
+    d.setDate(d.getDate() - (6 - i));
+    const dayStr = new Intl.DateTimeFormat('en-CA', { timeZone: 'Asia/Jakarta' }).format(d);
+    const found = chartData.find((c) => c.day === dayStr);
+    return { day: dayStr, revenue: found ? found.revenue : 0 };
+  });
+  const maxRev = Math.max(1, ...fullChartData.map((c) => c.revenue));
 
   return (
     <div className="space-y-6">
@@ -120,36 +149,32 @@ export default function KasirDashboardPage() {
       </div>
 
       {/* Chart & Payment Summary */}
-      <div className="grid grid-cols-1 gap-6 lg:grid-cols-3">
-        <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs lg:col-span-2">
-          <h2 className="mb-4 text-base font-bold text-[#0F172A]">
+      <div className="grid grid-cols-1 gap-5 lg:grid-cols-3">
+        <div className="rounded-2xl border border-slate-200/80 bg-white p-4 shadow-xs lg:col-span-2">
+          <h2 className="mb-2 text-base font-bold text-[#0F172A]">
             Grafik Penjualan (7 Hari Terakhir)
           </h2>
-          {chartData.length === 0 ? (
-            <div className="flex h-48 items-center justify-center text-sm text-slate-400">
-              Belum ada data penjualan 7 hari terakhir
-            </div>
-          ) : (
-            <div className="flex h-48 items-end gap-3 pt-4">
-              {chartData.map((d) => {
-                const heightPct = Math.max(8, Math.round((d.revenue / maxRev) * 100));
-                return (
-                  <div key={d.day} className="flex flex-1 flex-col items-center gap-1.5">
-                    <span className="text-[11px] font-semibold text-slate-600">
-                      {formatRp(d.revenue).replace('Rp ', '')}
-                    </span>
-                    <div className="flex h-32 w-full items-end overflow-hidden rounded-t-lg bg-blue-50">
-                      <div
-                        className="w-full rounded-t-lg bg-[#2563EB] transition-all"
-                        style={{ height: `${heightPct}%` }}
-                      />
-                    </div>
-                    <span className="text-[11px] text-slate-500">{d.day.slice(5)}</span>
+          <div className="flex h-36 items-end gap-3 pt-2">
+            {fullChartData.map((d) => {
+              const heightPct = d.revenue > 0 ? Math.max(10, Math.round((d.revenue / maxRev) * 100)) : 4;
+              return (
+                <div key={d.day} className="flex flex-1 flex-col items-center gap-1">
+                  <span className="text-[11px] font-semibold text-slate-600">
+                    {formatRp(d.revenue).replace('Rp ', '')}
+                  </span>
+                  <div className="mx-auto flex h-24 w-full max-w-[56px] items-end overflow-hidden rounded-t-lg bg-blue-50">
+                    <div
+                      className={`w-full rounded-t-lg transition-all ${
+                        d.revenue > 0 ? 'bg-[#2563EB]' : 'bg-blue-200/60'
+                      }`}
+                      style={{ height: `${heightPct}%` }}
+                    />
                   </div>
-                );
-              })}
-            </div>
-          )}
+                  <span className="text-[11px] text-slate-500">{d.day.slice(5)}</span>
+                </div>
+              );
+            })}
+          </div>
         </div>
 
         <div className="rounded-2xl border border-slate-200/80 bg-white p-5 shadow-xs">
@@ -234,7 +259,9 @@ export default function KasirDashboardPage() {
                         {s.status === 'COMPLETED' ? 'Berhasil' : 'Dibatalkan'}
                       </span>
                     </td>
-                    <td className="px-5 py-3 text-xs text-slate-500">{s.createdAt}</td>
+                    <td className="px-5 py-3 text-xs whitespace-nowrap text-slate-500">
+                      {formatWIBDateTime(s.createdAt)}
+                    </td>
                   </tr>
                 ))
               )}

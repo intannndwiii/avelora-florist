@@ -5,7 +5,6 @@ import {
   ExternalLink,
   Flower2,
   LayoutDashboard,
-  LogOut,
   RotateCcw,
   Settings,
   ShoppingBag,
@@ -42,7 +41,7 @@ export default function AdminSidebar({
   badges = {},
   mobileOpen,
   onCloseMobile,
-  onLogout,
+  onLogout: _onLogout,
 }) {
   const userRole = adminUser?.role || 'admin';
 
@@ -147,36 +146,18 @@ export default function AdminSidebar({
         })}
       </nav>
 
-      {/* Bottom Studio Link & Logout */}
-      <div className="border-t border-white/15 p-4">
+      {/* Bottom Studio Link */}
+      <div className="border-t border-white/15 p-4 pb-12">
         <button
           type="button"
           onClick={() => navigateToCustomerStudio()}
-          className="mb-2 flex w-full items-center justify-between rounded-2xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
+          className="flex w-full items-center justify-between rounded-2xl border border-white/25 bg-white/10 px-3.5 py-2.5 text-xs font-bold text-white transition hover:bg-white/20"
         >
           <span className="inline-flex items-center gap-2">
             <ExternalLink className="h-3.5 w-3.5 text-white" />
             Lihat Studio 3D Pelanggan
           </span>
         </button>
-
-        <div className="flex items-center justify-between gap-2 rounded-2xl bg-white/15 px-3.5 py-2.5 backdrop-blur-sm">
-          <div className="min-w-0">
-            <p className="truncate text-xs font-extrabold text-white">{adminUser?.name}</p>
-            <p className="truncate text-[10px] font-medium text-white/85">
-              {adminUser?.roleLabel || 'Super Admin'}
-            </p>
-          </div>
-          <button
-            type="button"
-            onClick={onLogout}
-            className="inline-flex h-8 w-8 shrink-0 items-center justify-center rounded-xl bg-white/20 text-white transition hover:bg-[#F43F5E]"
-            title="Logout"
-            aria-label="Logout"
-          >
-            <LogOut className="h-4 w-4" />
-          </button>
-        </div>
       </div>
     </div>
   );
@@ -184,13 +165,13 @@ export default function AdminSidebar({
   return (
     <>
       {/* Desktop Sticky Sidebar (single right-side scroll) */}
-      <aside className="hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0 xl:w-72">
+      <aside className="hidden print:hidden lg:sticky lg:top-0 lg:block lg:h-screen lg:w-64 lg:shrink-0 xl:w-72">
         {sidebarContent}
       </aside>
 
       {/* Mobile Drawer */}
       {mobileOpen && (
-        <div className="fixed inset-0 z-50 flex lg:hidden">
+        <div className="fixed inset-0 z-50 flex print:hidden lg:hidden">
           <div
             className="fixed inset-0 bg-[#0F172A]/45 backdrop-blur-xs"
             onClick={onCloseMobile}

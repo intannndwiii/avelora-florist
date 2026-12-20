@@ -19,11 +19,7 @@ const NAV_PAGES = [
   {
     page: 'studio',
     label: 'Halaman Studio',
-    submenus: [
-      { id: 'koleksi', label: 'Koleksi Signature' },
-      { id: 'custom-info', label: 'Cara Pesan Custom' },
-      { id: 'lokasi', label: 'Lokasi & Jam Buka' },
-    ],
+    submenus: [],
   },
   {
     page: 'catalog',
@@ -39,11 +35,7 @@ const NAV_PAGES = [
   {
     page: 'builder',
     label: 'Rangkai Custom',
-    submenus: [
-      { id: 'step-1', label: '1. Pilih Jenis Buket' },
-      { id: 'step-2', label: '2. Warna Kertas Wrap' },
-      { id: 'step-3', label: '3. Kartu Ucapan' },
-    ],
+    submenus: [],
   },
   {
     page: 'kasir',
@@ -148,9 +140,9 @@ export default function Navbar({
     if (subId === 'lokasi') {
       if (currentPage !== 'studio') {
         handleSelectPage('studio');
-        setTimeout(() => scrollToMatchingSection(['lokasi', 'kemang', 'jam buka', 'maps']), 250);
+        setTimeout(() => scrollToMatchingSection(['lokasi', 'sultan agung', 'semarang', 'jam buka', 'maps']), 250);
       } else {
-        scrollToMatchingSection(['lokasi', 'kemang', 'jam buka', 'maps']);
+        scrollToMatchingSection(['lokasi', 'sultan agung', 'semarang', 'jam buka', 'maps']);
       }
       return;
     }

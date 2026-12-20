@@ -26,7 +26,7 @@ const LOCAL_COURIERS = [
   { id: 'gosend-instant', name: 'GoSend Instant (1–2 Jam)', fee: 25000, eta: 'Estimasi 45–90 menit' },
   { id: 'gosend-sameday', name: 'GoSend Same-Day (6–8 Jam)', fee: 15000, eta: 'Tiba hari ini' },
   { id: 'gocar-instant', name: 'GoCar Instant (Buket Jumbo/Uang)', fee: 45000, eta: 'Aman ber-AC' },
-  { id: 'pickup', name: 'Ambil Sendiri di Studio Kemang', fee: 0, eta: 'Gratis ongkir' },
+  { id: 'pickup', name: 'Ambil Sendiri di Studio Sultan Agung', fee: 0, eta: 'Gratis ongkir' },
 ];
 
 const OUT_OF_TOWN_COURIERS = [
@@ -108,7 +108,7 @@ export default function CustomerKasirPage({
     const orderCode = `AVL-${Date.now().toString().slice(-6)}`;
     const fullAddress =
       selectedCourier.id === 'pickup'
-        ? 'Ambil di Studio Kemang'
+        ? 'Ambil di Studio Sultan Agung, Semarang'
         : deliveryZone === 'out_of_town'
           ? `[${destinationCity.trim()}] ${address.trim()}`
           : address.trim();
@@ -299,7 +299,7 @@ export default function CustomerKasirPage({
                   required
                   value={destinationCity}
                   onChange={(e) => setDestinationCity(e.target.value)}
-                  placeholder="Contoh: Kota Bandung, Jawa Barat"
+                  placeholder="Contoh: Kota Solo, Jawa Tengah"
                   className="w-full rounded-xl border border-slate-200 bg-slate-50 px-3.5 py-2.5 text-xs font-medium text-[#0F172A] outline-none focus:border-[#1E3A8A] focus:bg-white"
                 />
               </div>
@@ -353,7 +353,7 @@ export default function CustomerKasirPage({
                     : 'text-slate-600 hover:text-[#0F172A]'
                 }`}
               >
-                Dalam Kota (Jabodetabek)
+                Dalam Kota (Semarang)
               </button>
               <button
                 type="button"
@@ -377,7 +377,7 @@ export default function CustomerKasirPage({
                   <p className="mt-0.5 text-[11px] leading-relaxed">
                     Untuk menjaga kesegaran bunga, pengiriman luar kota hanya tersedia untuk{' '}
                     <strong>Buket Artificial, Uang, Snack, Boneka, atau Kopi</strong>. Silakan
-                    pilih tujuan Jabodetabek atau ganti produk buket Anda.
+                    pilih tujuan Semarang atau ganti produk buket Anda.
                   </p>
                 </div>
               </div>

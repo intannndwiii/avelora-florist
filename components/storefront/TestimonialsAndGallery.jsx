@@ -19,7 +19,7 @@ const TESTIMONIALS = [
     name: 'Bimo Santoso',
     initials: 'BS',
     role: 'Buket Uang',
-    place: 'Kemang Timur',
+    place: 'Candi Baru, Semarang',
     quote:
       'Slot rangkai uangnya rapi banget tanpa melipat uang kertasnya, dipadukan Sage Olive wrap kelihatan mewah untuk hadiah ulang tahun Mama.',
   },
@@ -37,7 +37,7 @@ const TESTIMONIALS = [
     name: 'Nadia Salsabila',
     initials: 'NS',
     role: 'Custom 7 Tangkai',
-    place: 'Kemang',
+    place: 'Gajahmungkur, Semarang',
     quote:
       'Suka banget bisa atur sendiri harga per tangkainya! Aku padukan Mawar Pink sama Tulip Peach pakai kertas Dusty Rose, hasilnya rapi banget.',
   },
@@ -46,9 +46,9 @@ const TESTIMONIALS = [
     name: 'Raka Pratama',
     initials: 'RP',
     role: 'GoSend Instant',
-    place: 'SCBD',
+    place: 'Simpang Lima, Semarang',
     quote:
-      'Bayarnya tinggal scan QRIS, terus Gojek jemput dari Kemang ke kantor dalam 45 menit. Bunganya masih segar dan kartu ucapannya cantik.',
+      'Bayarnya tinggal scan QRIS, terus Gojek jemput dari Sultan Agung ke kantor dalam 45 menit. Bunganya masih segar dan kartu ucapannya cantik.',
   },
   {
     id: 'alya',

@@ -12,7 +12,19 @@ export default function SignatureCatalog({ onAddToCart, onGoToBuilder }) {
   const [store, setStore] = useState(loadAveloraStore);
   const [supabaseProducts, setSupabaseProducts] = useState(null);
   const [searchTerm, setSearchTerm] = useState('');
-  const [selectedCategory, setSelectedCategory] = useState('Semua');
+  const [selectedCategory, setSelectedCategory] = useState(() => {
+    if (typeof window === 'undefined') return 'Semua';
+    try {
+      const saved = sessionStorage.getItem('avelora_catalog_category');
+      if (saved) {
+        sessionStorage.removeItem('avelora_catalog_category');
+        return saved;
+      }
+    } catch {
+      // Ignore storage errors
+    }
+    return 'Semua';
+  });
   const [sortBy, setSortBy] = useState('newest');
   const [selectedProduct, setSelectedProduct] = useState(null);
 

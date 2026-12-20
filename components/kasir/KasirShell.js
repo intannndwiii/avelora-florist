@@ -1,8 +1,9 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useState } from 'react';
 import Link from 'next/link';
 import { usePathname, useRouter } from 'next/navigation';
+import AveloraLoadingScreen from '../common/AveloraLoadingScreen';
 import {
   LayoutDashboard,
   ShoppingCart,
@@ -43,6 +44,21 @@ export default function KasirShell({ user, children }) {
   const pathname = usePathname();
   const router = useRouter();
   const [mobileOpen, setMobileOpen] = useState(false);
+  const [isBooting, setIsBooting] = useState(true);
+
+  useEffect(() => {
+    const timer = setTimeout(() => setIsBooting(false), 900);
+    return () => clearTimeout(timer);
+  }, []);
+
+  if (isBooting) {
+    return (
+      <AveloraLoadingScreen
+        message="Membuka meja kasir..."
+        subtitle="Menyiapkan transaksi & POS AVELORA"
+      />
+    );
+  }
 
   async function handleLogout() {
     await fetch('/api/auth/logout', { method: 'POST' });
@@ -79,7 +95,7 @@ export default function KasirShell({ user, children }) {
       <aside
         className={`${
           mobileOpen ? 'fixed inset-0 z-40 flex' : 'hidden'
-        } md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 md:left-0 bg-gradient-to-b from-[#1E3A8A] via-[#1B347C] to-[#13255B] text-white shadow-xl`}
+        } print:hidden md:flex md:w-64 md:flex-col md:fixed md:inset-y-0 md:left-0 bg-gradient-to-b from-[#172554] via-[#101D3B] to-[#0F172A] text-white shadow-xl`}
       >
         <div className="flex flex-col flex-1 min-h-0">
           {/* Brand Header */}
@@ -168,10 +184,10 @@ export default function KasirShell({ user, children }) {
             ))}
           </nav>
 
-          {/* Pintasan Etalase + Profil & Logout */}
-          <div className="p-3.5 border-t border-white/10 space-y-2.5 bg-[#122254]/60 shrink-0">
+          {/* Pintasan Etalase */}
+          <div className="p-3.5 border-t border-white/10 bg-[#0F172A]/60 shrink-0">
             <a
-              href="/#/studio"
+              href="/studio"
               target="_blank"
               rel="noreferrer"
               className="flex items-center justify-between rounded-xl bg-white/10 hover:bg-white/15 border border-white/15 px-3 py-2 text-xs font-semibold text-blue-100 transition"
@@ -182,41 +198,36 @@ export default function KasirShell({ user, children }) {
               </span>
               <ExternalLink className="w-3.5 h-3.5 opacity-75" />
             </a>
-
-            <div className="flex items-center gap-2.5 rounded-xl bg-white/10 p-2 border border-white/10">
-              <div className="w-8 h-8 rounded-lg bg-white text-[#1E3A8A] flex items-center justify-center font-extrabold text-xs shrink-0">
-                {user?.name?.charAt(0).toUpperCase() || 'K'}
-              </div>
-              <div className="min-w-0 flex-1">
-                <p className="text-xs font-bold text-white truncate">{user?.name}</p>
-                <p className="text-[10px] font-semibold uppercase tracking-wider text-blue-200 truncate">
-                  {user?.role}
-                </p>
-              </div>
-            </div>
-
-            <button
-              type="button"
-              onClick={handleLogout}
-              className="w-full flex items-center justify-center gap-2 px-3 py-2 rounded-xl text-xs font-bold text-rose-200 bg-rose-500/15 hover:bg-rose-500 hover:text-white border border-rose-400/25 transition"
-            >
-              <LogOut className="w-3.5 h-3.5" />
-              Keluar Sistem
-            </button>
           </div>
         </div>
       </aside>
 
       {/* Main Content */}
       <main className="flex-1 md:pl-64 min-w-0">
-        <div className="hidden md:flex items-center justify-between bg-white border-b border-slate-200/80 px-6 py-3 sticky top-0 z-20">
+        <div className="hidden print:hidden md:flex items-center justify-between bg-white border-b border-slate-200/80 px-6 py-3 sticky top-0 z-20">
           <p className="text-xs font-semibold text-slate-500">
             Sistem Point of Sale (POS) —{' '}
             <span className="text-[#1E3A8A] font-bold">AVELORA Florist &amp; Gift Studio</span>
           </p>
-          <span className="text-xs font-semibold text-slate-500">
-            Petugas Aktif: <strong className="text-[#0F172A]">{user?.name}</strong>
-          </span>
+          <div className="flex items-center gap-2.5">
+            <div className="flex items-center gap-2 rounded-xl border border-[#E2E8F0] bg-[#F8FAFC] px-3 py-1.5">
+              <span className="flex h-7 w-7 items-center justify-center rounded-lg bg-[#1E3A8A] text-[11px] font-extrabold text-white">
+                {user?.name?.charAt(0).toUpperCase() || 'K'}
+              </span>
+              <div className="leading-tight">
+                <p className="text-xs font-bold text-[#0F172A]">{user?.name}</p>
+                <p className="text-[10px] font-semibold uppercase text-[#64748B]">{user?.role}</p>
+              </div>
+            </div>
+            <button
+              type="button"
+              onClick={handleLogout}
+              className="inline-flex items-center gap-1.5 rounded-xl border border-[#FECACA] bg-[#FFF1F2] px-3 py-2 text-xs font-bold text-[#F43F5E] transition hover:bg-[#F43F5E] hover:text-white"
+            >
+              <LogOut className="h-3.5 w-3.5" />
+              Logout
+            </button>
+          </div>
         </div>
 
         <div className="p-4 md:p-6 max-w-7xl mx-auto">{children}</div>

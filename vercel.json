@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/((?!api/|_next/|asset/|favicon\\.svg|icons\\.svg|manifest\\.json).*)",
+      "destination": "/"
+    }
+  ]
+}
