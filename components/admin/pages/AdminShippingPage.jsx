@@ -1,27 +1,32 @@
-'use client';
-
-import React, { useState, useMemo, useEffect, useRef } from "react";
+import React, { useEffect, useMemo, useState } from "react";
 import {
-  Search,
-  Zap,
-  Package,
-  Car,
-  Store,
-  Hourglass,
-  CheckCircle2,
-  MapPin,
+  Bell,
   Bike,
-  Radio,
-  X,
-  Check,
-  SearchX,
-  Play,
-  Pause,
-  RotateCcw,
+  Box,
+  CheckCircle2,
+  ClipboardList,
+  ExternalLink,
+  Eye,
+  Inbox,
+  LayoutDashboard,
+  LogOut,
+  MapPin,
+  Package,
+  Search,
+  Store,
+  Truck,
+  Wallet,
 } from "lucide-react";
 
-const STEPS = ["Cari Driver", "Ke Studio", "Diambil", "Di Jalan", "Tiba"];
-const FILTERS = [
+const STAGES = [
+  { key: "cari_driver", label: "Cari Driver", eta: "Mencari driver GoSend..." },
+  { key: "ke_studio", label: "Ke Studio", eta: "Driver menuju Studio AVELORA" },
+  { key: "diambil", label: "Diambil", eta: "Buket sudah di-pickup" },
+  { key: "di_jalan", label: "Di Jalan", eta: "Kurir meluncur ke tujuan" },
+  { key: "tiba", label: "Tiba", eta: "Pesanan tiba di tujuan" },
+];
+
+const COURIER_FILTERS = [
   "Semua",
   "GoSend Instant",
   "GoSend Same-Day",
@@ -29,459 +34,329 @@ const FILTERS = [
   "Ambil di Studio",
 ];
 
-const DRIVER_POOL = [
-  { name: "Andi Setiawan", plate: "H 2941 AB", rating: "4.9 ★" },
-  { name: "Rizal Mahendra", plate: "H 5510 ZK", rating: "4.8 ★" },
-  { name: "Fajar Nugroho", plate: "H 8821 LP", rating: "4.9 ★" },
-  { name: "Budi Santoso", plate: "H 4512 KL", rating: "4.9 ★" },
-  { name: "Agus Pratama", plate: "H 1892 XY", rating: "4.7 ★" },
-];
-
+// progress: 0..100 (0 = Cari Driver, 25 = Ke Studio, 50 = Diambil, 75 = Di Jalan, 100 = Tiba)
 const INITIAL_ORDERS = [
+  {
+    id: "AVL-475018",
+    courier: "JNE Trucking / Kargo (Buket Besar)",
+    title: "2 Item Buket Custom & Pilihan",
+    recipient: "rere",
+    pickup: "Studio AVELORA — Jl. Pandanaran, Semarang",
+    destination: "[Kamboja] Jepang Sakura 271028",
+    progress: 72,
+    speedPerSec: 1.6, // otomatis jalan terus sampai 100
+    driver: { initials: "AS", name: "Agus Setiawan", rating: "4.8", plate: "H 3712 KA • GS-SMG-56310" },
+  },
   {
     id: "AVL-261201",
     courier: "GoSend Instant",
-    product: "Flower & Money Bouquet",
-    createdAt: "08:30",
-    type: "Reguler",
+    title: "Flower & Money Bouquet",
+    recipient: "Nadia Salsabila",
     pickup: "Studio AVELORA — Jl. Pandanaran, Semarang",
-    receiver: "NADIA SALSABILA",
-    address: "Jl. Cipete Raya No. 19, Jakarta Selatan",
-    step: 1,
-    driver: null,
-    estimate: "Siap Panggil Driver",
-    resi: "GSD-901244",
-    autoRun: false,
-  },
-  {
-    id: "AVL-261202",
-    courier: "GoSend Same-Day",
-    product: "Custom Buket Kopi Artisan",
-    createdAt: "08:45",
-    type: "Reguler",
-    pickup: "Studio AVELORA — Jl. Pandanaran, Semarang",
-    receiver: "RAKA PRATAMA",
-    address: "SCBD Lot 14, Senopati, Jakarta Selatan",
-    step: 2,
-    driver: { name: "Rizal Mahendra", plate: "H 5510 ZK", rating: "4.8 ★" },
-    estimate: "Driver menuju studio • 6 mnt",
-    resi: "GSD-901245",
-    autoRun: true,
-  },
-  {
-    id: "AVL-261203",
-    courier: "GoSend Instant",
-    product: "Money Bouquet Deluxe",
-    createdAt: "09:05",
-    type: "Express",
-    pickup: "Studio AVELORA — Jl. Pandanaran, Semarang",
-    receiver: "CLARA WIJAYA",
-    address: "Jl. Simpang Lima No. 8, Semarang",
-    step: 3,
-    driver: { name: "Budi Santoso", plate: "H 4512 KL", rating: "4.9 ★" },
-    estimate: "Paket diambil driver",
-    resi: "GSD-901246",
-    autoRun: true,
-  },
-  {
-    id: "AVL-261204",
-    courier: "GoCar / GoSend Car",
-    product: "Buket Bunga Meja & Kopi",
-    createdAt: "09:12",
-    type: "Custom",
-    pickup: "Studio AVELORA — Jl. Pandanaran, Semarang",
-    receiver: "DIMAS SAPUTRA",
-    address: "Jl. Pemuda No. 112, Semarang Tengah",
-    step: 4,
-    driver: { name: "Agus Pratama", plate: "H 1892 XY", rating: "4.7 ★" },
-    estimate: "Dalam perjalanan ke tujuan",
-    resi: "GCR-773190",
-    autoRun: true,
+    destination: "Jl. Cipete Raya No. 19, Jakarta Selatan",
+    progress: 55,
+    speedPerSec: 2.1,
+    driver: { initials: "RP", name: "Rizky Pratama", rating: "5.0", plate: "H 6180 AB • GS-SMG-56311" },
   },
 ];
 
-function CourierIcon({ courier, className = "w-3.5 h-3.5" }) {
-  if (courier.includes("Instant")) return <Zap className={className} />;
-  if (courier.includes("Same-Day")) return <Package className={className} />;
-  if (courier.includes("Car")) return <Car className={className} />;
-  return <Store className={className} />;
+function StageIcon({ index, active }) {
+  const cls = `h-4 w-4 ${active ? "text-white" : "text-sky-700"}`;
+  if (index === 0) return <Search className={cls} />;
+  if (index === 1) return <Store className={cls} />;
+  if (index === 2) return <Box className={cls} />;
+  if (index === 3) return <Bike className={cls} />;
+  return <CheckCircle2 className={cls} />;
 }
 
 export default function AdminShippingPage() {
   const [orders, setOrders] = useState(INITIAL_ORDERS);
+  const [query, setQuery] = useState("");
   const [activeFilter, setActiveFilter] = useState("Semua");
-  const [searchQuery, setSearchQuery] = useState("");
-  const [editingOrder, setEditingOrder] = useState(null);
-  const [toastMsg, setToastMsg] = useState("");
-  const toastTimerRef = useRef(null);
+  const [activeNav, setActiveNav] = useState("Pengiriman");
 
-  const triggerToast = (msg) => {
-    setToastMsg(msg);
-    if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    toastTimerRef.current = setTimeout(() => {
-      setToastMsg("");
-    }, 2800);
-  };
-
+  // Full otomatis (tanpa tombol pause/manual)
   useEffect(() => {
-    return () => {
-      if (toastTimerRef.current) clearTimeout(toastTimerRef.current);
-    };
-  }, []);
+    let rafId;
+    let lastTime = performance.now();
 
-  useEffect(() => {
-    const interval = setInterval(() => {
+    const tick = (now) => {
+      const dt = Math.min(0.25, (now - lastTime) / 1000);
+      lastTime = now;
+
       setOrders((prev) =>
         prev.map((order) => {
-          if (!order.autoRun || order.step >= 5) return order;
-
-          const nextStep = order.step + 1;
-          let driver = order.driver;
-          let estimate = order.estimate;
-
-          if (nextStep === 2) {
-            if (!driver) {
-              driver =
-                DRIVER_POOL[Math.floor(Math.random() * DRIVER_POOL.length)];
-            }
-            estimate = "Driver menuju studio • 6 mnt";
-            triggerToast(
-              `${order.id}: Driver ${driver.name} ditemukan & menuju studio`
-            );
-          } else if (nextStep === 3) {
-            estimate = "Paket diambil oleh driver";
-            triggerToast(`${order.id}: Paket sudah diambil driver`);
-          } else if (nextStep === 4) {
-            estimate = "Dalam perjalanan ke tujuan";
-            triggerToast(`${order.id}: Driver sedang di jalan ke penerima`);
-          } else if (nextStep === 5) {
-            estimate = "Tiba di tujuan";
-            triggerToast(`${order.id}: Pesanan telah tiba di tujuan!`);
-          }
-
+          if (order.progress >= 100) return order;
           return {
             ...order,
-            step: nextStep,
-            driver,
-            estimate,
-            autoRun: nextStep < 5 ? order.autoRun : false,
+            progress: Math.min(100, order.progress + order.speedPerSec * dt),
           };
         })
       );
-    }, 3200);
 
-    return () => clearInterval(interval);
+      rafId = requestAnimationFrame(tick);
+    };
+
+    rafId = requestAnimationFrame(tick);
+    return () => cancelAnimationFrame(rafId);
   }, []);
 
-  const activeCount = useMemo(
-    () => orders.filter((o) => o.step < 5).length,
-    [orders]
-  );
-
   const filteredOrders = useMemo(() => {
-    const q = searchQuery.toLowerCase().trim();
     return orders.filter((o) => {
-      const matchFilter = activeFilter === "Semua" || o.courier === activeFilter;
-      const matchSearch =
+      const matchFilter =
+        activeFilter === "Semua" || o.courier.toLowerCase().includes(activeFilter.toLowerCase());
+      const q = query.trim().toLowerCase();
+      const matchQuery =
         !q ||
         o.id.toLowerCase().includes(q) ||
-        o.receiver.toLowerCase().includes(q) ||
-        o.product.toLowerCase().includes(q) ||
-        o.resi.toLowerCase().includes(q) ||
-        o.address.toLowerCase().includes(q);
-      return matchFilter && matchSearch;
+        o.recipient.toLowerCase().includes(q) ||
+        o.title.toLowerCase().includes(q) ||
+        o.destination.toLowerCase().includes(q);
+      return matchFilter && matchQuery;
     });
-  }, [orders, activeFilter, searchQuery]);
+  }, [orders, activeFilter, query]);
 
-  const handleStartAuto = (id) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== id || order.step >= 5) return order;
-        triggerToast(`${id}: Mulai cari driver otomatis...`);
-        return {
-          ...order,
-          autoRun: true,
-          estimate:
-            order.step === 1 ? "Mencari driver terdekat..." : order.estimate,
-        };
-      })
-    );
-  };
-
-  const handleTogglePause = (id) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== id || order.step >= 5) return order;
-        const nextAuto = !order.autoRun;
-        triggerToast(
-          nextAuto
-            ? `${id}: Pelacakan otomatis dilanjutkan`
-            : `${id}: Pelacakan otomatis dijeda`
-        );
-        return { ...order, autoRun: nextAuto };
-      })
-    );
-  };
-
-  const handleResetOrder = (id) => {
-    setOrders((prev) =>
-      prev.map((order) => {
-        if (order.id !== id) return order;
-        triggerToast(`${id}: Direset ke tahap awal`);
-        return {
-          ...order,
-          step: 1,
-          driver: null,
-          estimate: "Siap Panggil Driver",
-          autoRun: false,
-        };
-      })
-    );
-  };
-
-  const handleSaveEdit = (e) => {
-    e.preventDefault();
-    if (!editingOrder) return;
-    setOrders((prev) =>
-      prev.map((item) =>
-        item.id === editingOrder.id
-          ? {
-              ...editingOrder,
-              product: editingOrder.product.trim(),
-              receiver: editingOrder.receiver.trim().toUpperCase(),
-              address: editingOrder.address.trim(),
-            }
-          : item
-      )
-    );
-    triggerToast(`Detail ${editingOrder.id} berhasil diperbarui`);
-    setEditingOrder(null);
-  };
-
-  const getStatusStyle = (order) => {
-    if (order.step === 5)
-      return "bg-gradient-to-r from-[#0284c7] via-[#7c3aed] to-[#ec4899] text-white border-transparent";
-    if (order.autoRun)
-      return "bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] text-[#1e3a8a] border-[#f9a8d4]";
-    return "bg-[#f5f8ff] text-[#334155] border-[#dbeafe]";
-  };
+  const navItems = [
+    { label: "Dashboard", icon: LayoutDashboard, section: "UTAMA" },
+    { label: "Katalog Produk", icon: Package, section: "KATALOG & INVENTARIS" },
+    { label: "Stok & Inventaris", icon: ClipboardList, badge: 9, section: "KATALOG & INVENTARIS" },
+    { label: "Pesanan & Detail", icon: Truck, badge: 6, section: "PESANAN & LOGISTIK" },
+    { label: "Inbox Pelanggan", icon: Inbox, section: "PESANAN & LOGISTIK" },
+    { label: "Pembayaran", icon: Wallet, section: "PESANAN & LOGISTIK" },
+    { label: "Pengiriman", icon: Truck, section: "PESANAN & LOGISTIK" },
+  ];
 
   return (
-    <div className="min-h-full bg-gradient-to-br from-[#e8f4ff] via-[#f7f5ff] to-[#ffeef8] text-[#0f172a] p-5 lg:p-7">
-      <style>{`
-        @keyframes aveloraCanvaRide {
-          0%, 100% { transform: translate(-50%, -100%) translateY(0px); }
-          50% { transform: translate(-50%, -100%) translateY(-3px); }
-        }
-        .avelora-canva-ride {
-          animation: aveloraCanvaRide 0.65s ease-in-out infinite;
-        }
-      `}</style>
-
-      {/* Header */}
-      <header className="mb-5 flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
+    <div className="flex min-h-screen bg-[#f2f7fd] text-slate-900">
+      {/* Sidebar Biru Navy - Putih */}
+      <aside className="flex w-64 shrink-0 flex-col justify-between bg-[#0b234a] px-4 py-6 text-white">
         <div>
-          <h1 className="text-2xl font-bold tracking-tight bg-gradient-to-r from-[#0284c7] via-[#6366f1] to-[#ec4899] bg-clip-text text-transparent">
-            Pengiriman
-          </h1>
-          <p className="text-sm text-[#475569] mt-0.5">
-            Pelacakan Kurir Otomatis •{" "}
-            <span className="font-semibold text-[#db2777]">{activeCount}</span>{" "}
-            Order Aktif
-          </p>
-        </div>
-        <span className="inline-flex items-center gap-2 self-start sm:self-auto px-3.5 py-1.5 rounded-full bg-white/90 border border-[#e9d5ff] text-xs font-semibold text-[#4f46e5] shadow-2xs">
-          <span className="w-2 h-2 rounded-full bg-gradient-to-r from-[#0ea5e9] to-[#ec4899] animate-pulse" />
-          Gradasi Biru &amp; Pink
-        </span>
-      </header>
-
-      {/* Search & Filter Bar */}
-      <section className="bg-white/95 border border-[#e2e8f0] rounded-2xl p-3.5 mb-5 shadow-[0_8px_24px_rgba(99,102,241,0.08)] flex flex-col gap-3">
-        <div className="relative w-full">
-          <Search className="w-4 h-4 text-[#6366f1] absolute left-3.5 top-1/2 -translate-y-1/2" />
-          <input
-            type="text"
-            value={searchQuery}
-            onChange={(e) => setSearchQuery(e.target.value)}
-            placeholder="Cari kode order, pelanggan, atau nomor resi..."
-            className="w-full pl-10 pr-4 py-2.5 rounded-xl bg-gradient-to-r from-[#f0f9ff] to-[#fdf2f8] border border-[#ddd6fe] text-sm text-[#0f172a] placeholder-[#64748b] focus:outline-none focus:border-[#ec4899] focus:ring-2 focus:ring-[#ec4899]/20 transition"
-          />
-        </div>
-
-        <div className="flex flex-wrap items-center gap-2">
-          {FILTERS.map((filter) => {
-            const count =
-              filter === "Semua"
-                ? orders.length
-                : orders.filter((o) => o.courier === filter).length;
-            const isActive = activeFilter === filter;
-            return (
-              <button
-                key={filter}
-                type="button"
-                onClick={() => setActiveFilter(filter)}
-                className={`px-3.5 py-1.5 rounded-full text-xs font-semibold border transition flex items-center gap-1.5 ${
-                  isActive
-                    ? "bg-gradient-to-r from-[#0284c7] via-[#7c3aed] to-[#ec4899] text-white border-transparent shadow-xs"
-                    : "bg-[#f8faff] text-[#334155] border-[#e2e8f0] hover:border-[#ec4899] hover:text-[#db2777]"
-                }`}
-              >
-                <span>{filter}</span>
-                <span className={isActive ? "text-pink-100" : "text-[#64748b]"}>
-                  ({count})
-                </span>
-              </button>
-            );
-          })}
-        </div>
-      </section>
-
-      {/* Orders Grid */}
-      {filteredOrders.length === 0 ? (
-        <div className="bg-white/95 border border-[#e2e8f0] rounded-2xl p-12 text-center">
-          <div className="w-12 h-12 rounded-full bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] text-[#db2777] flex items-center justify-center mx-auto mb-3">
-            <SearchX className="w-6 h-6" />
+          <div className="mb-8 flex items-center gap-3 px-2">
+            <div className="flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-400/30 bg-sky-500/15 text-sky-300">
+              <Store className="h-5 w-5" />
+            </div>
+            <div>
+              <div className="text-lg font-bold tracking-wider">AVELORA</div>
+              <div className="text-[10px] tracking-[0.18em] text-sky-200/80">SUPER ADMIN STUDIO</div>
+            </div>
           </div>
-          <h3 className="text-base font-semibold text-[#0f172a]">
-            Pesanan tidak ditemukan
-          </h3>
-          <p className="text-sm text-[#64748b] mt-1">
-            Coba ubah kata kunci pencarian atau pilih filter kurir lain.
-          </p>
+
+          {["UTAMA", "KATALOG & INVENTARIS", "PESANAN & LOGISTIK"].map((section) => (
+            <div key={section} className="mb-6">
+              <div className="mb-2 px-3 text-[11px] font-semibold tracking-wider text-sky-200/60">
+                {section}
+              </div>
+              <div className="space-y-1">
+                {navItems
+                  .filter((item) => item.section === section)
+                  .map((item) => {
+                    const Icon = item.icon;
+                    const active = activeNav === item.label;
+                    return (
+                      <button
+                        key={item.label}
+                        type="button"
+                        onClick={() => setActiveNav(item.label)}
+                        className={`flex w-full items-center justify-between rounded-xl px-3 py-2.5 text-sm transition ${
+                          active
+                            ? "bg-white font-semibold text-[#0b234a] shadow-sm"
+                            : "text-sky-100/85 hover:bg-white/10"
+                        }`}
+                      >
+                        <span className="flex items-center gap-3">
+                          <Icon className={`h-4 w-4 ${active ? "text-blue-600" : "text-sky-300"}`} />
+                          {item.label}
+                        </span>
+                        {item.badge ? (
+                          <span
+                            className={`rounded-full px-2 py-0.5 text-xs font-bold ${
+                              active ? "bg-blue-600 text-white" : "bg-sky-500/25 text-sky-100"
+                            }`}
+                          >
+                            {item.badge}
+                          </span>
+                        ) : null}
+                      </button>
+                    );
+                  })}
+              </div>
+            </div>
+          ))}
         </div>
-      ) : (
-        <section className="grid grid-cols-1 lg:grid-cols-2 gap-5">
+
+        <a
+          href="#/studio"
+          className="flex items-center justify-center gap-2 rounded-xl border border-sky-400/30 bg-sky-500/15 px-3 py-2.5 text-sm font-medium text-sky-100 hover:bg-sky-500/25"
+        >
+          <Eye className="h-4 w-4" />
+          Lihat Studio 3D Pelanggan
+        </a>
+      </aside>
+
+      {/* Main Content */}
+      <main className="flex-1 px-7 py-6">
+        <header className="mb-6 flex flex-wrap items-center justify-between gap-4">
+          <div>
+            <div className="flex items-center gap-2 text-xs font-medium text-slate-500">
+              <span>AVELORA Studio</span>
+              <span>&gt;</span>
+              <span className="font-semibold text-blue-600">Pengiriman</span>
+            </div>
+            <h1 className="mt-1 text-3xl font-bold tracking-tight text-[#0b234a]">Pengiriman</h1>
+            <p className="text-sm text-slate-500">Kurir GoSend, resi &amp; tracking otomatis</p>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <button
+              type="button"
+              className="relative flex h-11 w-11 items-center justify-center rounded-2xl border border-sky-200 bg-white text-[#0b234a] shadow-sm"
+            >
+              <Bell className="h-5 w-5" />
+              <span className="absolute -right-1.5 -top-1.5 flex h-5 min-w-5 items-center justify-center rounded-full bg-blue-600 px-1 text-[11px] font-bold text-white">
+                15
+              </span>
+            </button>
+
+            <div className="flex items-center gap-3 rounded-2xl border border-sky-200 bg-white px-3.5 py-2 shadow-sm">
+              <div className="flex h-9 w-9 items-center justify-center rounded-xl bg-[#0b234a] text-xs font-bold text-white">
+                SA
+              </div>
+              <div className="leading-tight">
+                <div className="text-sm font-semibold text-[#0b234a]">Super Admin Avelora</div>
+                <div className="text-[11px] text-sky-600">Super Admin</div>
+              </div>
+            </div>
+
+            <button
+              type="button"
+              className="flex items-center gap-2 rounded-2xl border border-sky-200 bg-white px-4 py-2.5 text-sm font-semibold text-blue-700 hover:bg-sky-50"
+            >
+              <LogOut className="h-4 w-4" />
+              Logout
+            </button>
+          </div>
+        </header>
+
+        {/* Search & Filter */}
+        <section className="mb-6 flex flex-wrap items-center gap-3 rounded-3xl border border-sky-200/80 bg-white p-4 shadow-sm">
+          <div className="relative min-w-[260px] flex-1">
+            <Search className="absolute left-4 top-1/2 h-4 w-4 -translate-y-1/2 text-sky-600" />
+            <input
+              value={query}
+              onChange={(e) => setQuery(e.target.value)}
+              placeholder="Cari kode order, pelanggan, atau nomor..."
+              className="w-full rounded-2xl border border-sky-200 bg-sky-50/50 py-2.5 pl-11 pr-4 text-sm text-slate-800 outline-none focus:border-blue-500 focus:bg-white"
+            />
+          </div>
+          <div className="flex flex-wrap gap-2">
+            {COURIER_FILTERS.map((filter) => {
+              const active = activeFilter === filter;
+              return (
+                <button
+                  key={filter}
+                  type="button"
+                  onClick={() => setActiveFilter(filter)}
+                  className={`rounded-full px-4 py-2 text-xs font-semibold transition ${
+                    active
+                      ? "bg-[#0b234a] text-white shadow-sm"
+                      : "border border-sky-200 bg-white text-slate-700 hover:border-blue-400 hover:text-blue-700"
+                  }`}
+                >
+                  {filter}
+                </button>
+              );
+            })}
+          </div>
+        </section>
+
+        {/* Order Cards */}
+        <section className="grid grid-cols-1 gap-6 xl:grid-cols-2">
           {filteredOrders.map((order) => {
-            const progressPercent = ((order.step - 1) / (STEPS.length - 1)) * 100;
-            const statusLabel =
-              order.step === 5 ? "Tiba di Tujuan" : order.estimate;
-            const isCar = order.courier.includes("Car");
-            const isMoving = order.autoRun && order.step > 1 && order.step < 5;
+            const stageIndex = Math.min(
+              STAGES.length - 1,
+              Math.floor((order.progress / 100) * STAGES.length)
+            );
+            const isArrived = order.progress >= 100;
 
             return (
-              <article
-                key={order.id}
-                className="bg-white/95 border border-[#e2e8f0] rounded-2xl p-5 shadow-[0_8px_24px_rgba(99,102,241,0.08)] hover:border-[#f472b6] transition flex flex-col gap-4"
-              >
-                {/* Top Row */}
-                <div className="flex items-center justify-between gap-2 flex-wrap">
-                  <div className="flex items-center gap-2">
-                    <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#0284c7] to-[#ec4899] text-white text-xs font-bold tracking-wide">
+              <article key={order.id} className="rounded-3xl border border-sky-200 bg-white p-6 shadow-sm">
+                <div className="mb-2 flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="rounded-xl bg-sky-100 px-3 py-1 text-xs font-bold text-[#0b234a]">
                       {order.id}
                     </span>
-                    <span className="px-2.5 py-1 rounded-full bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] text-[#1e3a8a] text-xs font-semibold flex items-center gap-1.5 border border-[#fbcfe8]">
-                      <CourierIcon courier={order.courier} />
-                      {order.courier}
-                    </span>
+                    <span className="text-xs font-medium text-slate-500">• {order.courier}</span>
                   </div>
-                  <span
-                    className={`px-2.5 py-1 rounded-full border text-xs font-semibold flex items-center gap-1.5 ${getStatusStyle(
-                      order
-                    )}`}
-                  >
-                    {order.step === 5 ? (
-                      <CheckCircle2 className="w-3.5 h-3.5" />
-                    ) : (
-                      <Hourglass className="w-3.5 h-3.5" />
-                    )}
-                    {statusLabel}
+
+                  <span className="inline-flex items-center gap-1.5 rounded-full border border-sky-300 bg-sky-50 px-3 py-1 text-xs font-semibold text-blue-700">
+                    <CheckCircle2 className="h-3.5 w-3.5" />
+                    {isArrived ? "Telah Sampai" : `Otomatis ${Math.round(order.progress)}%`}
                   </span>
                 </div>
 
-                {/* Product Info */}
-                <div>
-                  <h2 className="text-base font-bold text-[#0f172a]">
-                    {order.product}
-                  </h2>
-                  <p className="text-xs text-[#64748b] mt-0.5">
-                    Dibuat {order.createdAt} • {order.type} • Resi {order.resi}
-                  </p>
-                </div>
+                <h2 className="mb-4 text-lg font-bold text-[#0b234a]">{order.title}</h2>
 
-                {/* Progress Stepper + Logo Motor Gradasi */}
-                <div className="bg-gradient-to-r from-[#eff8ff] via-[#f8f5ff] to-[#fff1f8] border border-[#e9d5ff] rounded-xl px-4 pt-10 pb-4">
-                  <div className="flex items-center justify-between mb-5">
-                    <span className="text-xs font-semibold text-[#0f172a]">
-                      Status Pengiriman:{" "}
-                      <span className="bg-gradient-to-r from-[#0284c7] to-[#db2777] bg-clip-text text-transparent font-bold">
-                        {STEPS[order.step - 1]}
-                      </span>
-                    </span>
-                    <span className="text-xs text-[#64748b] font-medium">
-                      Tahap {order.step} dari 5
+                {/* Tracking Otomatis + Motor Gojek */}
+                <div className="rounded-2xl border border-sky-100 bg-[#f6faff] p-4">
+                  <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
+                    <div>
+                      <div className="flex items-center gap-2 text-sm font-bold text-blue-700">
+                        <Bike className="h-4 w-4" />
+                        <span>{STAGES[stageIndex].label}</span>
+                        <span className="rounded-md bg-blue-100 px-2 py-0.5 text-[11px] font-semibold text-blue-800">
+                          AUTO
+                        </span>
+                      </div>
+                      <p className="text-xs text-slate-500">
+                        {STAGES[stageIndex].eta} • {order.recipient}
+                      </p>
+                    </div>
+                    <span className="text-xs font-semibold text-slate-500">
+                      Tahap {stageIndex + 1} dari {STAGES.length}
                     </span>
                   </div>
 
-                  <div className="relative flex items-start justify-between">
-                    {/* Jalur */}
-                    <div className="absolute left-8 right-8 top-2.5 h-[3px] rounded-full bg-[#e2e8f0]" />
-                    <div
-                      className="absolute left-8 top-2.5 h-[3px] rounded-full bg-gradient-to-r from-[#0ea5e9] via-[#8b5cf6] to-[#ec4899] transition-all duration-700 ease-out"
-                      style={{
-                        width: `calc((100% - 4rem) * ${progressPercent / 100})`,
-                      }}
-                    />
-
-                    {/* Logo Motor / Mobil Meluncur */}
-                    {order.step >= 2 && (
+                  <div className="relative my-5 pt-3">
+                    <div className="h-2 w-full overflow-hidden rounded-full bg-sky-200">
                       <div
-                        className="absolute top-1 z-20 transition-all duration-700 ease-out pointer-events-none"
-                        style={{
-                          left: `calc(2rem + (100% - 4rem) * ${progressPercent / 100})`,
-                        }}
-                      >
-                        <div
-                          className={`relative flex items-center justify-center w-8 h-8 rounded-full bg-gradient-to-tr from-[#0284c7] via-[#7c3aed] to-[#ec4899] text-white shadow-md ring-2 ring-white ${
-                            isMoving
-                              ? "avelora-canva-ride"
-                              : "-translate-x-1/2 -translate-y-full"
-                          }`}
-                        >
-                          {isCar ? (
-                            <Car className="w-4 h-4" />
-                          ) : (
-                            <Bike className="w-4 h-4" />
-                          )}
-                        </div>
-                      </div>
-                    )}
+                        className="h-full rounded-full bg-gradient-to-r from-[#0b234a] via-blue-600 to-sky-400"
+                        style={{ width: `${order.progress}%` }}
+                      />
+                    </div>
 
-                    {STEPS.map((label, idx) => {
-                      const num = idx + 1;
-                      const done = num < order.step;
-                      const active = num === order.step;
+                    <div
+                      className="pointer-events-none absolute top-0 -translate-x-1/2"
+                      style={{ left: `${order.progress}%` }}
+                    >
+                      <div className="flex h-8 w-8 items-center justify-center rounded-full border-2 border-white bg-blue-600 text-white shadow-md">
+                        <Bike className="h-4 w-4" />
+                      </div>
+                    </div>
+                  </div>
+
+                  <div className="grid grid-cols-5 gap-2">
+                    {STAGES.map((stage, idx) => {
+                      const reached = idx <= stageIndex;
+                      const current = idx === stageIndex;
                       return (
-                        <div
-                          key={label}
-                          className="relative z-10 flex flex-col items-center w-16 text-center"
-                        >
-                          <div
-                            className={`w-5 h-5 rounded-full flex items-center justify-center border-2 transition ${
-                              active
-                                ? "bg-white border-[#ec4899] ring-4 ring-pink-200/80"
-                                : done
-                                ? "bg-gradient-to-r from-[#0284c7] to-[#ec4899] border-transparent"
-                                : "bg-white border-[#cbd5e1]"
-                            }`}
-                          >
-                            {active && (
-                              <div className="w-2 h-2 rounded-full bg-[#ec4899]" />
-                            )}
-                            {done && (
-                              <div className="w-1.5 h-1.5 rounded-full bg-white" />
-                            )}
-                          </div>
+                        <div key={stage.key} className="flex flex-col items-center gap-1.5 text-center">
                           <span
-                            className={`mt-2 text-[11px] leading-tight ${
-                              active
-                                ? "font-bold text-[#db2777]"
-                                : done
-                                ? "font-semibold text-[#0284c7]"
-                                : "text-[#64748b]"
+                            className={`flex h-9 w-9 items-center justify-center rounded-full border ${
+                              current
+                                ? "scale-105 border-blue-600 bg-blue-600 text-white ring-4 ring-blue-200"
+                                : reached
+                                  ? "border-sky-500 bg-[#0b234a] text-white"
+                                  : "border-sky-200 bg-white text-sky-700"
                             }`}
                           >
-                            {label}
+                            <StageIcon index={idx} active={reached} />
+                          </span>
+                          <span
+                            className={`text-[11px] leading-tight ${
+                              current ? "font-bold text-blue-700" : "font-medium text-slate-600"
+                            }`}
+                          >
+                            {stage.label}
                           </span>
                         </div>
                       );
@@ -489,231 +364,60 @@ export default function AdminShippingPage() {
                   </div>
                 </div>
 
-                {/* Pickup & Destination */}
-                <div className="border border-[#e2e8f0] rounded-xl p-4 space-y-3 bg-[#fcfcff]">
+                {/* Titik Jemput & Penerima */}
+                <div className="mt-4 space-y-3 rounded-2xl border border-sky-100 bg-[#f9fcff] p-4 text-sm">
                   <div className="flex items-start gap-3">
-                    <div className="w-7 h-7 rounded-lg bg-[#e0f2fe] text-[#0284c7] flex items-center justify-center shrink-0 mt-0.5">
-                      <Store className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[10px] font-bold tracking-wider text-[#64748b] uppercase">
-                        Titik Jemput Studio
+                    <Store className="mt-0.5 h-4 w-4 shrink-0 text-blue-600" />
+                    <div>
+                      <div className="text-[10px] font-bold tracking-wider text-slate-400">
+                        TITIK JEMPUT STUDIO
                       </div>
-                      <div className="text-xs font-semibold text-[#0f172a] mt-0.5">
-                        {order.pickup}
-                      </div>
+                      <div className="font-semibold text-[#0b234a]">{order.pickup}</div>
                     </div>
                   </div>
-
-                  <div className="border-t border-dashed border-[#e2e8f0]" />
-
                   <div className="flex items-start gap-3">
-                    <div className="w-7 h-7 rounded-lg bg-[#fce7f3] text-[#db2777] flex items-center justify-center shrink-0 mt-0.5">
-                      <MapPin className="w-3.5 h-3.5" />
-                    </div>
-                    <div className="min-w-0">
-                      <div className="text-[10px] font-bold tracking-wider text-[#64748b] uppercase">
-                        Penerima •{" "}
-                        <span className="text-[#334155]">
-                          {order.receiver}
-                        </span>
+                    <MapPin className="mt-0.5 h-4 w-4 shrink-0 text-sky-600" />
+                    <div>
+                      <div className="text-[10px] font-bold tracking-wider text-slate-400">
+                        PENERIMA • {order.recipient.toUpperCase()}
                       </div>
-                      <div className="text-xs font-semibold text-[#0f172a] mt-0.5">
-                        {order.address}
-                      </div>
+                      <div className="font-semibold text-slate-800">{order.destination}</div>
                     </div>
                   </div>
                 </div>
 
-                {/* Driver Info & Auto Controls */}
-                <div className="pt-1 flex items-center justify-between gap-3 flex-wrap">
-                  <div className="flex items-center gap-2.5 min-w-0">
-                    <div className="w-8 h-8 rounded-full bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] text-[#7c3aed] flex items-center justify-center shrink-0">
-                      {order.driver ? (
-                        <Bike
-                          className={`w-4 h-4 ${isMoving ? "animate-bounce" : ""}`}
-                        />
-                      ) : (
-                        <Radio className="w-4 h-4" />
-                      )}
+                {/* Driver Footer */}
+                <div className="mt-4 flex flex-wrap items-center justify-between gap-3 pt-1">
+                  <div className="flex items-center gap-3">
+                    <div className="flex h-10 w-10 items-center justify-center rounded-full bg-sky-100 text-xs font-bold text-[#0b234a]">
+                      {order.driver.initials}
                     </div>
-                    <div className="min-w-0">
-                      <div className="text-xs font-bold text-[#0f172a] truncate">
-                        {order.driver
-                          ? `${order.driver.name} • ${order.driver.rating}`
-                          : order.autoRun
-                          ? "Mencari Driver Otomatis..."
-                          : "Belum Ada Driver"}
+                    <div>
+                      <div className="text-sm font-bold text-[#0b234a]">
+                        {order.driver.name}{" "}
+                        <span className="text-xs font-semibold text-blue-600">★ {order.driver.rating}</span>
                       </div>
-                      <div className="text-[11px] text-[#64748b] truncate">
-                        {order.driver
-                          ? `Plat ${order.driver.plate}`
-                          : "Klik Cari Driver untuk jalan otomatis"}
-                      </div>
+                      <div className="text-xs text-slate-500">{order.driver.plate}</div>
                     </div>
                   </div>
 
                   <div className="flex items-center gap-2">
-                    <button
-                      type="button"
-                      onClick={() => setEditingOrder({ ...order })}
-                      className="px-3 py-2 rounded-xl border border-[#e2e8f0] bg-white text-xs font-semibold text-[#334155] hover:border-[#ec4899] hover:text-[#db2777] transition"
+                    <a
+                      href="#/studio"
+                      className="inline-flex h-9 w-9 items-center justify-center rounded-xl border border-sky-200 bg-white text-slate-600 hover:border-blue-400 hover:text-blue-700"
                     >
-                      Ubah Detail
-                    </button>
-
-                    {order.step === 5 ? (
-                      <button
-                        type="button"
-                        onClick={() => handleResetOrder(order.id)}
-                        className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#e0f2fe] to-[#fce7f3] hover:opacity-90 text-[#1e3a8a] text-xs font-semibold flex items-center gap-1.5 transition"
-                      >
-                        <RotateCcw className="w-3.5 h-3.5" />
-                        Ulangi
-                      </button>
-                    ) : order.autoRun ? (
-                      <button
-                        type="button"
-                        onClick={() => handleTogglePause(order.id)}
-                        className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0284c7] via-[#7c3aed] to-[#ec4899] hover:opacity-95 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-xs"
-                      >
-                        <Pause className="w-3.5 h-3.5" />
-                        Otomatis
-                      </button>
-                    ) : (
-                      <button
-                        type="button"
-                        onClick={() => handleStartAuto(order.id)}
-                        className="px-3.5 py-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#ec4899] hover:opacity-95 text-white text-xs font-semibold flex items-center gap-1.5 transition shadow-xs"
-                      >
-                        <Play className="w-3.5 h-3.5" />
-                        Cari Driver
-                      </button>
-                    )}
+                      <ExternalLink className="h-4 w-4" />
+                    </a>
+                    <span className="rounded-xl border border-sky-200 bg-sky-50 px-4 py-2 text-xs font-bold text-[#0b234a]">
+                      Live Auto
+                    </span>
                   </div>
                 </div>
               </article>
             );
           })}
         </section>
-      )}
-
-      {/* EDIT MODAL */}
-      {editingOrder && (
-        <div className="fixed inset-0 z-50 flex items-center justify-center bg-slate-900/35 backdrop-blur-[2px] p-4">
-          <div className="bg-white rounded-2xl border border-[#e9d5ff] w-full max-w-md shadow-xl overflow-hidden">
-            <div className="px-5 py-4 border-b border-[#f1f5f9] flex items-center justify-between bg-gradient-to-r from-[#eff8ff] to-[#fdf2f8]">
-              <div>
-                <h3 className="text-base font-bold text-[#0f172a]">
-                  Ubah Detail Pengiriman
-                </h3>
-                <p className="text-xs font-semibold text-[#db2777]">
-                  {editingOrder.id}
-                </p>
-              </div>
-              <button
-                type="button"
-                onClick={() => setEditingOrder(null)}
-                className="p-1.5 rounded-lg text-[#64748b] hover:bg-white/80"
-              >
-                <X className="w-4 h-4" />
-              </button>
-            </div>
-
-            <form onSubmit={handleSaveEdit} className="p-5 space-y-4">
-              <div>
-                <label className="block text-xs font-semibold text-[#334155] mb-1">
-                  Nama Produk / Buket
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={editingOrder.product}
-                  onChange={(e) =>
-                    setEditingOrder({ ...editingOrder, product: e.target.value })
-                  }
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#cbd5e1] text-sm focus:outline-none focus:border-[#ec4899]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#334155] mb-1">
-                  Kurir
-                </label>
-                <select
-                  value={editingOrder.courier}
-                  onChange={(e) =>
-                    setEditingOrder({ ...editingOrder, courier: e.target.value })
-                  }
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#cbd5e1] text-sm bg-white focus:outline-none focus:border-[#ec4899]"
-                >
-                  <option value="GoSend Instant">GoSend Instant</option>
-                  <option value="GoSend Same-Day">GoSend Same-Day</option>
-                  <option value="GoCar / GoSend Car">GoCar / GoSend Car</option>
-                  <option value="Ambil di Studio">Ambil di Studio</option>
-                </select>
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#334155] mb-1">
-                  Nama Penerima
-                </label>
-                <input
-                  type="text"
-                  required
-                  value={editingOrder.receiver}
-                  onChange={(e) =>
-                    setEditingOrder({
-                      ...editingOrder,
-                      receiver: e.target.value,
-                    })
-                  }
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#cbd5e1] text-sm focus:outline-none focus:border-[#ec4899]"
-                />
-              </div>
-
-              <div>
-                <label className="block text-xs font-semibold text-[#334155] mb-1">
-                  Alamat Tujuan
-                </label>
-                <textarea
-                  rows={2}
-                  required
-                  value={editingOrder.address}
-                  onChange={(e) =>
-                    setEditingOrder({ ...editingOrder, address: e.target.value })
-                  }
-                  className="w-full px-3.5 py-2 rounded-xl border border-[#cbd5e1] text-sm focus:outline-none focus:border-[#ec4899]"
-                />
-              </div>
-
-              <div className="pt-2 flex items-center justify-end gap-2">
-                <button
-                  type="button"
-                  onClick={() => setEditingOrder(null)}
-                  className="px-4 py-2 rounded-xl border border-[#cbd5e1] text-sm font-medium text-[#334155] hover:bg-[#f8fafc]"
-                >
-                  Batal
-                </button>
-                <button
-                  type="submit"
-                  className="px-4 py-2 rounded-xl bg-gradient-to-r from-[#0284c7] to-[#ec4899] text-white text-sm font-semibold hover:opacity-95 transition"
-                >
-                  Simpan Perubahan
-                </button>
-              </div>
-            </form>
-          </div>
-        </div>
-      )}
-
-      {/* TOAST */}
-      {toastMsg && (
-        <div className="fixed bottom-5 right-5 z-50 bg-gradient-to-r from-[#0284c7] via-[#7c3aed] to-[#ec4899] text-white text-sm font-medium px-4 py-3 rounded-xl shadow-lg flex items-center gap-2.5">
-          <Check className="w-4 h-4 text-pink-100 shrink-0" />
-          <span>{toastMsg}</span>
-        </div>
-      )}
+      </main>
     </div>
   );
 }
