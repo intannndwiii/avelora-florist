@@ -2,6 +2,7 @@
 
 import React, { useState, useMemo } from "react";
 import ExportDropdown from "../components/ExportDropdown";
+import { useAdminData } from "../context/useAdminData";
 import {
   Plus,
   Download,
@@ -148,7 +149,21 @@ function todayStr() {
 }
 
 export default function AdminInventoryPage() {
-  const [products, setProducts] = useState(INITIAL_PRODUCTS);
+  const { products: storeProducts = [], derived } = useAdminData();
+  const [localProducts, setLocalProducts] = useState(null);
+  const products = useMemo(() => {
+    if (localProducts) return localProducts;
+    return storeProducts.map((p) => ({
+      ...p,
+      desc: p.desc || p.description || "",
+    }));
+  }, [localProducts, storeProducts]);
+  const setProducts = (updater) => {
+    setLocalProducts((prev) => {
+      const base = prev || storeProducts.map((p) => ({ ...p, desc: p.desc || p.description || "" }));
+      return typeof updater === "function" ? updater(base) : updater;
+    });
+  };
   const [logs, setLogs] = useState([
     {
       id: 1,
@@ -195,7 +210,7 @@ export default function AdminInventoryPage() {
         p.category.toLowerCase().includes(q);
       const matchCat = category === "all" || p.category === category;
       const matchType = type === "all" || p.type === type;
-      const isLow = p.stock < p.minStock;
+      const isLow = p.stock <= p.minStock;
       const matchStatus =
         status === "all" || (status === "Menipis" ? isLow : !isLow);
       return matchQ && matchCat && matchType && matchStatus;
@@ -209,7 +224,7 @@ export default function AdminInventoryPage() {
     return list;
   }, [products, search, category, type, status, sort]);
 
-  const lowStockItems = products.filter((p) => p.stock > 0 && p.stock < p.minStock);
+  const lowStockItems = products.filter((p) => p.stock > 0 && p.stock <= p.minStock);
   const outOfStockItems = products.filter((p) => p.stock <= 0);
 
   const openAddModal = () => {
@@ -617,7 +632,7 @@ export default function AdminInventoryPage() {
                   </tr>
                 ) : (
                   filteredProducts.map((p) => {
-                    const isLow = p.stock < p.minStock;
+                    const isLow = p.stock <= p.minStock;
                     return (
                       <tr key={p.sku} className="hover:bg-slate-50/80 transition">
                         <td className="py-2.5 pl-4 pr-2">

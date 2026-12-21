@@ -8,6 +8,7 @@ import AdminCustomersPage from './AdminCustomersPage';
 import AdminDashboardPage from './AdminDashboardPage';
 import AdminInventoryPage from './AdminInventoryPage';
 import AdminOrdersPage from './AdminOrdersPage';
+import ChatThreadView from '../../chat/ChatThreadView';
 import AdminPaymentsPage from './AdminPaymentsPage';
 import AdminProductsPage from './AdminProductsPage';
 import AdminPromotionsPage from './AdminPromotionsPage';
@@ -149,6 +150,16 @@ export default function AdminApp({ adminPath }) {
         return <AdminInventoryPage />;
       case '/admin/orders':
         return <AdminOrdersPage />;
+      case '/admin/chat':
+        return (
+          <div className="space-y-4">
+            <div>
+              <h1 className="font-display text-2xl font-bold text-slate-900">Inbox Pelanggan</h1>
+              <p className="text-xs text-slate-500">Balas konsultasi buket &amp; pesanan pelanggan AVELORA</p>
+            </div>
+            <ChatThreadView mode="staff" currentUser={adminUser} />
+          </div>
+        );
       case '/admin/payments':
         return <AdminPaymentsPage />;
       case '/admin/shipping':

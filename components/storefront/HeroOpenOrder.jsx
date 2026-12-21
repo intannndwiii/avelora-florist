@@ -22,7 +22,7 @@ export default function HeroOpenOrder({ onExploreCatalog, onOpenStudio }) {
                     AVELORA
                   </span>
                   <span className="mt-1 text-[7px] font-semibold uppercase tracking-[0.16em] text-[#DBEAFE] sm:text-[8px]">
-                    FLORIST &amp; GIFT STUDIO • JAKARTA
+                    FLORIST &amp; GIFT STUDIO • SEMARANG
                   </span>
                 </div>
               </div>

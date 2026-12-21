@@ -8,6 +8,28 @@ function formatRp(n) {
   return 'Rp ' + Number(n || 0).toLocaleString('id-ID');
 }
 
+function formatWIBDateTime(value) {
+  if (!value) return '-';
+  const raw = String(value).trim();
+  const isoCandidate = raw.includes('T')
+    ? raw
+    : raw.replace(' ', 'T') + (raw.endsWith('Z') ? '' : 'Z');
+  const parsed = new Date(isoCandidate);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  return (
+    new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(parsed) + ' WIB'
+  );
+}
+
 export default function RiwayatTransaksiPage() {
   const [sales, setSales] = useState([]);
   const [pagination, setPagination] = useState({ page: 1, totalPages: 1, total: 0 });
@@ -104,7 +126,9 @@ export default function RiwayatTransaksiPage() {
                 sales.map((s) => (
                   <tr key={s.id} className="hover:bg-stone-50/60">
                     <td className="px-5 py-3 font-medium text-stone-800">{s.invoiceNo}</td>
-                    <td className="px-5 py-3 text-stone-500 text-xs">{s.createdAt}</td>
+                    <td className="px-5 py-3 text-stone-500 text-xs whitespace-nowrap">
+                      {formatWIBDateTime(s.createdAt)}
+                    </td>
                     <td className="px-5 py-3 text-stone-600">{s.paymentMethod}</td>
                     <td className="px-5 py-3 font-semibold text-stone-800">{formatRp(s.total)}</td>
                     <td className="px-5 py-3">

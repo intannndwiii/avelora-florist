@@ -478,7 +478,19 @@ export default function CartDrawer({
         {/* FOOTER TOTAL BAYAR & CHECKOUT */}
         {items.length > 0 && (
           <div className="border-t border-slate-200 bg-white px-5 py-4 shadow-[0_-6px_20px_rgba(15,23,42,0.05)]">
-            <div className="flex items-center justify-between">
+            <div className="mb-2 space-y-1 text-xs">
+              <div className="flex items-center justify-between text-slate-500">
+                <span>Subtotal</span>
+                <span className="font-semibold text-slate-700">{formatIDR(subtotal)}</span>
+              </div>
+              {discountAmount > 0 && (
+                <div className="flex items-center justify-between text-emerald-600">
+                  <span>Diskon / Voucher</span>
+                  <span className="font-semibold">-{formatIDR(discountAmount)}</span>
+                </div>
+              )}
+            </div>
+            <div className="flex items-center justify-between border-t border-slate-100 pt-2">
               <span className="text-xs font-bold text-[#15284B]">Total Bayar</span>
               <span className="font-display text-xl font-extrabold text-[#15284B]">
                 {formatIDR(finalTotal)}

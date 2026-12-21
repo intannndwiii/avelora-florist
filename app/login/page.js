@@ -256,6 +256,7 @@ export default function LoginPage() {
               <div className="relative">
                 <User className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
+                  suppressHydrationWarning
                   type="text"
                   required
                   value={identifier}
@@ -273,6 +274,7 @@ export default function LoginPage() {
               <div className="relative">
                 <Lock className="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2" />
                 <input
+                  suppressHydrationWarning
                   type={showPass ? 'text' : 'password'}
                   required
                   value={password}
@@ -281,6 +283,7 @@ export default function LoginPage() {
                   className="w-full pl-10 pr-10 py-2.5 rounded-xl border border-slate-200 bg-slate-50/70 focus:bg-white focus:outline-none focus:ring-2 focus:ring-[#1E3A8A]/20 focus:border-[#1E3A8A] text-sm font-medium text-slate-800 transition"
                 />
                 <button
+                suppressHydrationWarning
                   type="button"
                   onClick={() => setShowPass(!showPass)}
                   className="absolute right-3.5 top-1/2 -translate-y-1/2 text-slate-400 hover:text-slate-600"
@@ -291,6 +294,7 @@ export default function LoginPage() {
             </div>
 
             <button
+                suppressHydrationWarning
               type="submit"
               disabled={loading}
               className="w-full flex items-center justify-center gap-2 py-3 px-4 rounded-xl bg-[#1E3A8A] hover:bg-[#172554] text-white font-bold text-sm shadow-md shadow-blue-900/15 transition disabled:opacity-60"
@@ -308,6 +312,7 @@ export default function LoginPage() {
 
             <div className="grid grid-cols-1 sm:grid-cols-2 gap-2">
               <button
+                suppressHydrationWarning
                 type="button"
                 onClick={() => fillDemo('admin@avelora.id', 'aveloraAdmin2026')}
                 className="flex items-start justify-between rounded-2xl border border-blue-200 bg-[#F8FAFC] hover:bg-blue-50/70 p-3 text-left transition"
@@ -323,6 +328,7 @@ export default function LoginPage() {
               </button>
 
               <button
+                suppressHydrationWarning
                 type="button"
                 onClick={() => fillDemo('florist@avelora.id', 'florist2026')}
                 className="flex items-start justify-between rounded-2xl border border-slate-200 bg-[#F8FAFC] hover:bg-rose-50/50 p-3 text-left transition"
@@ -339,6 +345,7 @@ export default function LoginPage() {
             </div>
 
             <button
+                suppressHydrationWarning
               type="button"
               onClick={() => fillDemo('kasir1', 'kasir123')}
               className="w-full flex items-center justify-between rounded-2xl border border-emerald-200 bg-emerald-50/40 hover:bg-emerald-50 px-3.5 py-2.5 text-left transition"

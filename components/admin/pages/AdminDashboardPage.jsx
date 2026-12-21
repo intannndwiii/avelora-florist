@@ -336,6 +336,7 @@ export default function AdminDashboardPage({ adminUser }) {
       note: 'Lunas terverifikasi',
       icon: Wallet,
       iconBg: 'bg-[#EFF6FF] text-[#1E3A8A]',
+      topBorder: 'border-t-[#1E3A8A]',
       accent: 'text-[#1E3A8A]',
       onClick: () => navigateAdmin('/admin/reports'),
     },
@@ -345,6 +346,7 @@ export default function AdminDashboardPage({ adminUser }) {
       note: `Dari ${derived.totalOrders} transaksi`,
       icon: ShoppingBag,
       iconBg: 'bg-[#FFF1F2] text-[#F43F5E]',
+      topBorder: 'border-t-[#F43F5E]',
       accent: 'text-[#F43F5E]',
       onClick: () => navigateAdmin('/admin/orders'),
     },
@@ -353,7 +355,8 @@ export default function AdminDashboardPage({ adminUser }) {
       value: derived.totalProducts,
       note: `${derived.lowStockCount} stok menipis`,
       icon: Flower2,
-      iconBg: 'bg-[#EFF6FF] text-[#1E3A8A]',
+      iconBg: 'bg-[#E0F2FE] text-[#0284C7]',
+      topBorder: 'border-t-[#38BDF8]',
       accent: 'text-[#0F172A]',
       onClick: () => navigateAdmin('/admin/products'),
     },
@@ -362,7 +365,8 @@ export default function AdminDashboardPage({ adminUser }) {
       value: derived.registeredCustomers,
       note: `${returns?.length || 0} pengajuan retur`,
       icon: Users,
-      iconBg: 'bg-[#F8FAFC] text-[#475569]',
+      iconBg: 'bg-[#F3E8FF] text-[#7C3AED]',
+      topBorder: 'border-t-[#8B5CF6]',
       accent: 'text-[#0F172A]',
       onClick: () => navigateAdmin('/admin/customers'),
     },
@@ -410,12 +414,12 @@ export default function AdminDashboardPage({ adminUser }) {
               key={card.label}
               type="button"
               onClick={card.onClick}
-              className="group flex items-start justify-between gap-3 rounded-2xl border border-[#E2E8F0] bg-white p-5 text-left shadow-2xs transition hover:border-[#1E3A8A]/40 hover:shadow-sm"
+              className={`group flex items-start justify-between gap-3 rounded-2xl border border-[#E2E8F0] border-t-4 ${card.topBorder} bg-white p-5 text-left shadow-xs transition-all duration-200 hover:-translate-y-0.5 hover:border-[#BAE6FD] hover:shadow-md`}
             >
               <div className="min-w-0 flex-1">
                 <p className="text-xs font-semibold text-[#64748B]">{card.label}</p>
                 <p
-                  className={`mt-1.5 truncate text-lg font-extrabold tracking-tight xl:text-xl ${card.accent}`}
+                  className={`mt-1.5 whitespace-nowrap text-base font-extrabold tracking-tight sm:text-lg ${card.accent}`}
                 >
                   <AnimatedCount value={card.value} isCurrency={card.isCurrency} />
                 </p>
@@ -471,7 +475,9 @@ export default function AdminDashboardPage({ adminUser }) {
                     className="h-10 w-10 shrink-0 rounded-lg object-cover"
                   />
                   <div className="min-w-0">
-                    <p className="truncate text-xs font-bold text-[#0F172A]">{item.name}</p>
+                    <p className="line-clamp-2 text-xs font-bold leading-snug text-[#0F172A]" title={item.name}>
+                      {item.name}
+                    </p>
                     <p className="text-[11px] text-[#64748B]">Min {item.minStock} stok</p>
                   </div>
                 </div>
@@ -539,19 +545,25 @@ export default function AdminDashboardPage({ adminUser }) {
                     </div>
                   </td>
                   <td className="py-3.5 pr-4">
-                    <p className="font-bold text-[#0F172A]">{ord.customerName}</p>
+                    <p className="font-bold capitalize text-[#0F172A]">{ord.customerName}</p>
                     <p className="text-[11px] text-[#64748B]">{ord.courier}</p>
                   </td>
                   <td className="py-3.5 pr-4">
-                    <div className="flex items-center gap-2">
+                    <div className="flex items-center gap-2 whitespace-nowrap">
                       <span className="font-extrabold text-[#0F172A]">
                         {formatIDR(ord.totalAmount)}
                       </span>
                       <PaymentStatusBadge status={ord.paymentStatus} />
                     </div>
                   </td>
-                  <td className="py-3.5 pr-4">
-                    <OrderStatusBadge status={ord.status} />
+                  <td className="py-3.5 pr-4 whitespace-nowrap">
+                    <OrderStatusBadge
+                      status={
+                        ord.paymentStatus === 'Menunggu Verifikasi' && ord.status === 'Telah Sampai'
+                          ? 'Menunggu Konfirmasi'
+                          : ord.status
+                      }
+                    />
                   </td>
                   <td className="py-3.5 text-right">
                     <button

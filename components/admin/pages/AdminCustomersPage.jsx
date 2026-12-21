@@ -96,7 +96,9 @@ export default function AdminCustomersPage() {
                     <h3 className="font-display text-xl font-bold text-[#0F172A] leading-tight">
                       {cust.name}
                     </h3>
-                    <p className="text-[11px] text-[#64748B]">Bergabung {cust.joinedAt}</p>
+                    {cust.joinedAt && (
+                      <p className="text-[11px] text-[#64748B]">Bergabung {cust.joinedAt}</p>
+                    )}
                   </div>
                 </div>
                 <span className="rounded-full bg-[#EDF3EA] px-2.5 py-0.5 text-[10px] font-bold text-[#0F172A]">
