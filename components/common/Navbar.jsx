@@ -94,7 +94,24 @@ export default function Navbar({
 
   const handleSelectPage = (page) => {
     setMobileMenuOpen(false);
-    onNavigatePage(page);
+    if (onNavigatePage) {
+      onNavigatePage(page);
+      return;
+    }
+    const hashMap = {
+      studio: '#/studio',
+      catalog: '#/katalog',
+      builder: '#/custom',
+      location: '#/lokasi',
+      kasir: '#/kasir',
+      checkout: '#/kasir',
+      akun: '#/akun',
+      orders: '#/orders',
+      help: '#/help',
+    };
+    if (typeof window !== 'undefined' && hashMap[page]) {
+      window.location.hash = hashMap[page];
+    }
   };
 
   const scrollToMatchingSection = (keywords = []) => {
@@ -116,34 +133,23 @@ export default function Navbar({
       onSelectSubmenu(subId);
     }
 
-    // Dispatch event global agar komponen Katalog / Builder ikut merespons filter/step
     window.dispatchEvent(
       new CustomEvent('avelora-submenu-change', {
         detail: { page: currentPage, subId },
       })
     );
 
-    // 1. Submenu di Halaman Studio
+    // 1. Submenu di Halaman Studio -> pindah halaman sesuai tujuan
     if (subId === 'koleksi') {
       handleSelectPage('catalog');
       return;
     }
     if (subId === 'custom-info') {
-      if (currentPage !== 'studio') {
-        handleSelectPage('studio');
-        setTimeout(() => scrollToMatchingSection(['cara pesan', 'proses', 'rangkai']), 250);
-      } else {
-        scrollToMatchingSection(['cara pesan', 'proses', 'rangkai']);
-      }
+      handleSelectPage('builder');
       return;
     }
     if (subId === 'lokasi') {
-      if (currentPage !== 'studio') {
-        handleSelectPage('studio');
-        setTimeout(() => scrollToMatchingSection(['lokasi', 'sultan agung', 'semarang', 'jam buka', 'maps']), 250);
-      } else {
-        scrollToMatchingSection(['lokasi', 'sultan agung', 'semarang', 'jam buka', 'maps']);
-      }
+      handleSelectPage('location');
       return;
     }
 
