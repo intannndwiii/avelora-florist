@@ -1,4 +1,4 @@
-import { useMemo, useState } from 'react';
+﻿import { useEffect, useMemo, useState } from 'react';
 import {
   ArrowLeft,
   Check,
@@ -463,6 +463,33 @@ export default function BouquetBuilder({
     setTimeout(() => setJustAdded(false), 1800);
   };
 
+  const [activeStep, setActiveStep] = useState(1);
+
+  useEffect(() => {
+    const handleScroll = () => {
+      const s2 = document.getElementById('builder-step-2')?.getBoundingClientRect().top ?? Infinity;
+      const s3 = document.getElementById('builder-step-3')?.getBoundingClientRect().top ?? Infinity;
+      if (s3 <= 180) setActiveStep(3);
+      else if (s2 <= 180) setActiveStep(2);
+      else setActiveStep(1);
+    };
+    window.addEventListener('scroll', handleScroll, { passive: true });
+    return () => window.removeEventListener('scroll', handleScroll);
+  }, []);
+
+  const scrollToStep = (step) => {
+    setActiveStep(step);
+    const el = document.getElementById(`builder-step-${step}`);
+    if (!el) return;
+    const top = el.getBoundingClientRect().top + window.scrollY - 136;
+    window.scrollTo({ top: Math.max(0, top), behavior: 'smooth' });
+  };
+
+  const mainStemsCount = selectedStems
+    .filter((s) => s.category !== 'filler' && s.category !== 'greenery' && s.category !== 'addon')
+    .reduce((acc, s) => acc + s.qty, 0);
+  const fillerStemsCount = totalStemsCount - mainStemsCount;
+
   return (
     <section id="builder" className="mx-auto max-w-7xl px-4 pb-14 pt-16 sm:px-6 lg:px-8">
       <div className="-mt-2 flex flex-col justify-between gap-4 rounded-b-2xl rounded-t-xl border border-t-0 border-slate-200/80 bg-white/95 px-5 py-5 shadow-xs lg:flex-row lg:items-center">
@@ -520,11 +547,33 @@ export default function BouquetBuilder({
         </div>
       </div>
 
+      {/* Sticky Stepper Bar */}
+      <div className="sticky top-16 z-20 mt-6 flex flex-wrap items-center gap-2 rounded-2xl border border-slate-200/80 bg-white/95 p-2 shadow-sm backdrop-blur">
+        {[
+          { step: 1, label: '1. Pilih Jenis Buket' },
+          { step: 2, label: '2. Warna Kertas Wrap' },
+          { step: 3, label: '3. Kartu Ucapan' },
+        ].map((item) => (
+          <button
+            key={item.step}
+            type="button"
+            onClick={() => scrollToStep(item.step)}
+            className={`flex-1 rounded-xl px-3 py-2 text-xs font-bold transition ${
+              activeStep === item.step
+                ? 'bg-[#1E3A8A] text-white shadow-xs'
+                : 'text-slate-600 hover:bg-slate-100 hover:text-[#0F172A]'
+            }`}
+          >
+            {item.label}
+          </button>
+        ))}
+      </div>
+
       <div className="mt-8 grid gap-8 lg:grid-cols-12">
         {/* Left column: Step 1 Flowers, Step 2 Paper Color, Step 3 Greeting Card */}
         <div className="space-y-8 lg:col-span-8">
           {/* Step 1: Flower selection & price per stem */}
-          <div className="rounded-3xl border border-avelora-charcoal/10 bg-white p-5 shadow-sm sm:p-6">
+          <div id="builder-step-1" className="scroll-mt-32 rounded-3xl border border-avelora-charcoal/10 bg-white p-5 shadow-sm sm:p-6">
             <div className="flex flex-col gap-3">
               <div className="flex items-center gap-2.5 text-left">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-avelora-sage text-xs font-bold text-white">
@@ -625,7 +674,7 @@ export default function BouquetBuilder({
           </div>
 
           {/* Step 2: Wrapping paper color */}
-          <div className="rounded-3xl border border-avelora-charcoal/10 bg-white p-5 shadow-sm sm:p-6">
+          <div id="builder-step-2" className="scroll-mt-32 rounded-3xl border border-avelora-charcoal/10 bg-white p-5 shadow-sm sm:p-6">
             <div className="flex items-center gap-2.5 text-left">
               <span className="flex h-7 w-7 items-center justify-center rounded-full bg-avelora-sage text-xs font-bold text-white">
                 2
@@ -686,7 +735,7 @@ export default function BouquetBuilder({
           </div>
 
           {/* Step 3: Greeting card */}
-          <div className="rounded-3xl border border-avelora-charcoal/10 bg-white p-5 shadow-sm sm:p-6">
+          <div id="builder-step-3" className="scroll-mt-32 rounded-3xl border border-avelora-charcoal/10 bg-white p-5 shadow-sm sm:p-6">
             <div className="flex flex-wrap items-center justify-between gap-3">
               <div className="flex items-center gap-2.5 text-left">
                 <span className="flex h-7 w-7 items-center justify-center rounded-full bg-avelora-sage text-xs font-bold text-white">
@@ -897,6 +946,11 @@ export default function BouquetBuilder({
                   ))}
                 </div>
               )}
+
+              <div className="flex items-center justify-between border-t border-dashed border-avelora-charcoal/15 pt-2.5 text-[11px] text-avelora-charcoal/75">
+                <span>Bunga Utama ({mainStemsCount} tangkai)</span>
+                <span>Filler / Daun / Isian ({fillerStemsCount} item)</span>
+              </div>
 
               <div className="flex items-center justify-between border-t border-dashed border-avelora-charcoal/15 pt-2.5">
                 <span className="text-avelora-charcoal/75">

@@ -3,6 +3,41 @@
 import { useEffect, useState } from 'react';
 import { User, KeyRound, Activity } from 'lucide-react';
 
+const ACTIVITY_LABELS = {
+  CREATE_SALE: 'Transaksi',
+  LOGIN: 'Login',
+  LOGOUT: 'Logout',
+  CREATE_RETURN: 'Retur',
+  UPDATE_PROFILE: 'Update Profil',
+  CHANGE_PASSWORD: 'Ganti Password',
+};
+
+function formatActivityLabel(action) {
+  return ACTIVITY_LABELS[action] || String(action || '').replace(/_/g, ' ');
+}
+
+function formatWIBDateTime(value) {
+  if (!value) return '-';
+  const raw = String(value).trim();
+  const isoCandidate = raw.includes('T')
+    ? raw
+    : raw.replace(' ', 'T') + (raw.endsWith('Z') ? '' : 'Z');
+  const parsed = new Date(isoCandidate);
+  if (Number.isNaN(parsed.getTime())) return raw;
+  return (
+    new Intl.DateTimeFormat('id-ID', {
+      timeZone: 'Asia/Jakarta',
+      day: '2-digit',
+      month: '2-digit',
+      year: 'numeric',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(parsed) + ' WIB'
+  );
+}
+
 export default function ProfilKasirPage() {
   const [user, setUser] = useState(null);
   const [activities, setActivities] = useState([]);
@@ -192,10 +227,14 @@ export default function ProfilKasirPage() {
             activities.map((a) => (
               <div key={a.id} className="px-5 py-3 flex items-center justify-between text-sm">
                 <div>
-                  <span className="font-medium text-stone-800">{a.action}</span>
+                  <span className="inline-block rounded-full bg-blue-50 px-2.5 py-0.5 text-xs font-semibold text-[#1E3A8A]">
+                    {formatActivityLabel(a.action)}
+                  </span>
                   {a.details && <span className="text-stone-500 ml-2">— {a.details}</span>}
                 </div>
-                <span className="text-xs text-stone-400">{a.createdAt}</span>
+                <span className="text-xs whitespace-nowrap text-stone-400">
+                  {formatWIBDateTime(a.createdAt)}
+                </span>
               </div>
             ))
           )}

@@ -19,11 +19,7 @@ const NAV_PAGES = [
   {
     page: 'studio',
     label: 'Halaman Studio',
-    submenus: [
-      { id: 'koleksi', label: 'Koleksi Signature' },
-      { id: 'custom-info', label: 'Cara Pesan Custom' },
-      { id: 'lokasi', label: 'Lokasi & Jam Buka' },
-    ],
+    submenus: [],
   },
   {
     page: 'catalog',
@@ -39,11 +35,7 @@ const NAV_PAGES = [
   {
     page: 'builder',
     label: 'Rangkai Custom',
-    submenus: [
-      { id: 'step-1', label: '1. Pilih Jenis Buket' },
-      { id: 'step-2', label: '2. Warna Kertas Wrap' },
-      { id: 'step-3', label: '3. Kartu Ucapan' },
-    ],
+    submenus: [],
   },
   {
     page: 'kasir',

@@ -8,7 +8,7 @@ export default function MinimarketReceiptModal({ isOpen, onClose, order, storeSe
   if (!isOpen || !order) return null;
 
   const storeName = storeSettings?.storeName || 'AVELORA FLORIST & GIFT STUDIO';
-  const address = storeSettings?.address || 'Jl. Kemang Raya No. 48, Jakarta Selatan 12730';
+  const address = storeSettings?.address || 'Jl. Sultan Agung No. 48, Semarang 50232';
   const phone = storeSettings?.phone || '021-7194820';
 
   const receiptNo =

@@ -15,6 +15,7 @@ import {
 import { useAdminData } from '../context/useAdminData';
 import { CATEGORY_IMAGE_MAP, onBouquetImageError, resolveBouquetImage } from '../../../lib/bouquetImages';
 import { formatIDR } from '../../../lib/formatters';
+import AdminCategoriesPage from './AdminCategoriesPage';
 
 const EMPTY_FORM = {
   sku: '',
@@ -137,8 +138,40 @@ export default function AdminProductsPage() {
     setFormModalOpen(false);
   };
 
+  const [activeTab, setActiveTab] = useState('products');
+
   return (
     <div className="space-y-6">
+      {/* Tab Switcher */}
+      <div className="inline-flex rounded-2xl border border-[#E2E8F0] bg-white p-1 shadow-xs">
+        <button
+          type="button"
+          onClick={() => setActiveTab('products')}
+          className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+            activeTab === 'products'
+              ? 'bg-[#1E3A8A] text-white shadow-xs'
+              : 'text-[#64748B] hover:text-[#0F172A]'
+          }`}
+        >
+          Katalog &amp; Komponen
+        </button>
+        <button
+          type="button"
+          onClick={() => setActiveTab('categories')}
+          className={`rounded-xl px-4 py-2 text-xs font-bold transition ${
+            activeTab === 'categories'
+              ? 'bg-[#1E3A8A] text-white shadow-xs'
+              : 'text-[#64748B] hover:text-[#0F172A]'
+          }`}
+        >
+          Kategori Buket
+        </button>
+      </div>
+
+      {activeTab === 'categories' ? (
+        <AdminCategoriesPage />
+      ) : (
+        <>
       {/* Header Toolbar */}
       <div className="flex flex-col gap-4 rounded-3xl border border-[#BAE6FD] bg-gradient-to-r from-[#FFFFFF] via-[#F0F9FF] to-[#FFF1F2] p-5 shadow-xs sm:flex-row sm:items-center sm:justify-between">
         <div>
@@ -694,6 +727,8 @@ export default function AdminProductsPage() {
             </div>
           </div>
         </div>
+      )}
+        </>
       )}
     </div>
   );

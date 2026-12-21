@@ -31,7 +31,7 @@ export function OrderStatusBadge({ status }) {
     ORDER_STYLE_MAP[status] || 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]';
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none ${cls}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none ${cls}`}
     >
       {status}
     </span>
@@ -43,7 +43,7 @@ export function PaymentStatusBadge({ status }) {
     PAYMENT_STYLE_MAP[status] || 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]';
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none ${cls}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none ${cls}`}
     >
       {status}
     </span>
@@ -55,7 +55,7 @@ export function ReturnStatusBadge({ status }) {
     RETURN_STYLE_MAP[status] || 'border-[#E2E8F0] bg-[#F8FAFC] text-[#475569]';
   return (
     <span
-      className={`inline-flex items-center gap-1 rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none ${cls}`}
+      className={`inline-flex items-center gap-1 whitespace-nowrap rounded-full border px-2.5 py-1 text-[11px] font-bold leading-none ${cls}`}
     >
       {status}
     </span>

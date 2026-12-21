@@ -100,9 +100,15 @@ export default function AdminOrdersPage() {
           customerPhone: o.customerPhone || "-",
           bouquetType: o.bouquetType || "Buket AVELORA",
           qty: o.qty || 1,
-          totalPrice: o.totalPrice ?? o.price ?? 200000,
+          totalPrice: o.totalAmount ?? o.totalPrice ?? o.price ?? 0,
           deliveryDate: o.deliveryDate || o.date || "2026-12-18 10:00",
-          status: ORDER_STATUSES.includes(o.status) ? o.status : "Diproses/Dirangkai",
+          status: ORDER_STATUSES.includes(o.status)
+            ? o.status
+            : o.status === "Pesanan Selesai"
+              ? "Selesai"
+              : o.status === "Dibatalkan"
+                ? "Dibatalkan"
+                : "Diproses/Dirangkai",
           note: o.note || o.notes || "",
         }))
       : FALLBACK_ORDERS;
@@ -136,6 +142,7 @@ export default function AdminOrdersPage() {
   const handleSaveStatus = (e) => {
     e.preventDefault();
     if (!editingOrder) return;
+    adminData?.updateOrderStatus?.(editingOrder.id, nextStatus, statusNote);
     setOrders((prev) =>
       prev.map((o) =>
         o.id === editingOrder.id
@@ -283,7 +290,7 @@ export default function AdminOrdersPage() {
                       {ord.orderCode}
                     </td>
                     <td className="py-2.5 px-2 whitespace-nowrap">
-                      <p className="font-semibold text-slate-900">{ord.customerName}</p>
+                      <p className="font-semibold capitalize text-slate-900">{ord.customerName}</p>
                       {ord.customerPhone && ord.customerPhone !== "-" && (
                         <p className="text-[10px] text-slate-400">{ord.customerPhone}</p>
                       )}

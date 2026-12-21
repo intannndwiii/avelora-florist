@@ -730,19 +730,15 @@ export function AdminDataProvider({ adminUser, children }) {
   const derived = useMemo(() => {
     const lowStockProducts = store.products.filter((p) => p.stock <= p.minStock);
     const pendingOrders = store.orders.filter(
-      (o) => !['Pesanan Selesai', 'Dibatalkan'].includes(o.status)
+      (o) => !['Selesai', 'Pesanan Selesai', 'Dibatalkan'].includes(o.status)
     );
-    const pendingReturns = (store.returns || []).filter(
-      (r) => !['Refund Selesai', 'Ditolak'].includes(r.status)
-    );
-    const totalRevenue =
-      23620000 +
-      store.orders
-        .filter((o) => o.paymentStatus === 'Lunas' && o.status !== 'Dibatalkan')
-        .reduce((sum, o) => sum + (o.totalAmount || 0), 0);
+    const pendingReturns = (store.returns || []).filter((r) => r.status === 'Menunggu Review');
+    const totalRevenue = store.orders
+      .filter((o) => o.paymentStatus === 'Lunas' && o.status !== 'Dibatalkan')
+      .reduce((sum, o) => sum + (o.totalAmount || 0), 0);
 
     const notifications = [
-      ...pendingReturns.slice(0, 2).map((ret) => ({
+      ...pendingReturns.map((ret) => ({
         id: `notif-ret-${ret.id}`,
         type: 'return',
         title: `Komplain ${ret.returnCode} • ${ret.status}`,
@@ -750,16 +746,24 @@ export function AdminDataProvider({ adminUser, children }) {
         time: ret.createdAt,
         targetPath: '/admin/returns',
       })),
-      ...pendingOrders.slice(0, 4).map((ord) => ({
-        id: `notif-ord-${ord.id}`,
-        type: 'order',
-        title: `${ord.orderCode} • ${ord.status}`,
-        detail: `${ord.customerName} — ${ord.bouquetType}`,
-        time: ord.createdAt,
-        targetPath:
-          ord.paymentStatus === 'Menunggu Verifikasi' ? '/admin/payments' : '/admin/orders',
-      })),
-      ...lowStockProducts.slice(0, 4).map((prd) => ({
+      ...pendingOrders.map((ord) => {
+        const displayStatus =
+          ord.paymentStatus === 'Menunggu Verifikasi'
+            ? 'Menunggu Verifikasi'
+            : ord.status === 'Telah Sampai'
+              ? 'Diproses/Dirangkai'
+              : ord.status;
+        return {
+          id: `notif-ord-${ord.id}`,
+          type: 'order',
+          title: `${ord.orderCode} • ${displayStatus}`,
+          detail: `${ord.customerName} — ${ord.bouquetType}`,
+          time: ord.createdAt,
+          targetPath:
+            ord.paymentStatus === 'Menunggu Verifikasi' ? '/admin/payments' : '/admin/orders',
+        };
+      }),
+      ...lowStockProducts.map((prd) => ({
         id: `notif-stk-${prd.id}`,
         type: 'stock',
         title: `Stok ${prd.name} Menipis`,
@@ -774,8 +778,8 @@ export function AdminDataProvider({ adminUser, children }) {
       pendingOrders,
       pendingReturns,
       totalProducts: store.products.length,
-      totalOrders: 142 + store.orders.length,
-      registeredCustomers: 88 + store.customers.length,
+      totalOrders: store.orders.length,
+      registeredCustomers: store.customers.length,
       totalRevenue,
       newOrdersCount: pendingOrders.length,
       lowStockCount: lowStockProducts.length,

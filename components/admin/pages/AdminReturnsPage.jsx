@@ -72,10 +72,10 @@ export default function AdminReturnsPage() {
         </div>
 
         <div className="flex items-center gap-2 text-xs font-extrabold">
-          <span className="rounded-full bg-[#FEF9C3] px-3 py-1.5 text-[#854D0E]">
+          <span className="whitespace-nowrap rounded-full bg-[#FEF9C3] px-3 py-1.5 text-[#854D0E]">
             {returns.filter((r) => r.status === 'Menunggu Review').length} Menunggu Review
           </span>
-          <span className="rounded-full bg-[#EFF6FF] px-3 py-1.5 text-[#1E3A8A]">
+          <span className="whitespace-nowrap rounded-full bg-[#EFF6FF] px-3 py-1.5 text-[#1E3A8A]">
             Total {returns.length} Tiket
           </span>
         </div>
@@ -175,7 +175,7 @@ export default function AdminReturnsPage() {
                       <button
                         type="button"
                         onClick={() => openInspectModal(ret)}
-                        className="inline-flex items-center gap-1.5 rounded-2xl bg-gradient-to-r from-[#1E3A8A] to-[#172554] px-3.5 py-2 text-[11px] font-bold text-white shadow-xs transition hover:brightness-105"
+                        className="inline-flex items-center gap-1.5 whitespace-nowrap rounded-2xl bg-gradient-to-r from-[#1E3A8A] to-[#172554] px-3.5 py-2 text-[11px] font-bold text-white shadow-xs transition hover:brightness-105"
                       >
                         <Eye className="h-3.5 w-3.5" />
                         Periksa &amp; Proses

@@ -53,20 +53,22 @@ export default function AdminReportsPage() {
     ];
     const rows = filteredTransactions.map((o) => [
       o.orderCode,
-      o.createdAt,
+      String(o.createdAt || '').replace(/•/g, '-'),
       o.customerName,
       o.bouquetType,
       o.koreanWrap,
       o.paymentMethod,
       o.paymentStatus,
-      o.status,
+      o.paymentStatus === 'Menunggu Verifikasi' && o.status === 'Telah Sampai'
+        ? 'Menunggu Konfirmasi'
+        : o.status,
       o.totalAmount,
     ]);
     const csvContent = [header, ...rows]
-      .map((row) => row.map((cell) => `"${String(cell).replace(/"/g, '""')}"`).join(','))
+      .map((row) => row.map((cell) => `"${String(cell ?? '').replace(/"/g, '""')}"`).join(','))
       .join('\n');
 
-    const blob = new Blob([csvContent], { type: 'text/csv;charset=utf-8;' });
+    const blob = new Blob(['\uFEFF' + csvContent], { type: 'text/csv;charset=utf-8;' });
     const url = URL.createObjectURL(blob);
     const link = document.createElement('a');
     link.href = url;
@@ -77,8 +79,23 @@ export default function AdminReportsPage() {
 
   return (
     <div className="space-y-6">
+      {/* Print-only Official Header */}
+      <div className="hidden border-b-2 border-[#0F172A] pb-3 print:block">
+        <h1 className="font-display text-xl font-extrabold text-[#0F172A]">
+          AVELORA Florist &amp; Gift Studio
+        </h1>
+        <p className="text-xs font-semibold text-[#475569]">
+          Laporan Penjualan, Pendapatan, Stok &amp; Transaksi • Dicetak:{' '}
+          {new Date().toLocaleDateString('id-ID', {
+            day: '2-digit',
+            month: 'long',
+            year: 'numeric',
+          })}
+        </p>
+      </div>
+
       {/* Header + Export Actions */}
-      <section className="flex flex-col gap-4 rounded-xl border border-[#E6DDD0] bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between">
+      <section className="flex flex-col gap-4 rounded-xl border border-[#E6DDD0] bg-white p-5 shadow-sm lg:flex-row lg:items-center lg:justify-between print:hidden">
         <div className="text-left">
           <h2 className="font-display text-2xl font-bold text-[#0F172A]">
             Laporan Penjualan, Pendapatan, Stok &amp; Transaksi
@@ -147,7 +164,7 @@ export default function AdminReportsPage() {
             </h3>
           </div>
           <div className="mt-3 space-y-2.5">
-            {topProducts.map((item, idx) => (
+            {topProducts.slice(0, 6).map((item, idx) => (
               <div
                 key={item.id}
                 className="flex items-center justify-between rounded-xl border border-[#F1F5F9] bg-[#F8FAFC]/70 px-3.5 py-2.5 text-xs"
@@ -179,7 +196,7 @@ export default function AdminReportsPage() {
                 Semua stok komponen berada di atas batas minimum.
               </p>
             ) : (
-              derived.lowStockProducts.map((item) => (
+              derived.lowStockProducts.slice(0, 6).map((item) => (
                 <div
                   key={item.id}
                   className="flex items-center justify-between rounded-xl border border-[#FBCFE8] bg-[#FFF8F8] px-3.5 py-2.5 text-xs"
@@ -206,7 +223,7 @@ export default function AdminReportsPage() {
           <h3 className="font-display text-left text-xl font-bold text-[#0F172A]">
             Riwayat Transaksi Studio
           </h3>
-          <div className="flex flex-wrap gap-2">
+          <div className="flex flex-wrap gap-2 print:hidden">
             <select
               value={methodFilter}
               onChange={(e) => setMethodFilter(e.target.value)}
@@ -246,15 +263,25 @@ export default function AdminReportsPage() {
             <tbody className="divide-y divide-[#F3ECE2]">
               {filteredTransactions.map((trx) => (
                 <tr key={trx.id} className="hover:bg-[#F8FAFC]/60">
-                  <td className="px-3.5 py-3 font-bold text-[#0F172A]">{trx.orderCode}</td>
-                  <td className="px-3.5 py-3 text-[#64748B]">{trx.createdAt}</td>
-                  <td className="px-3.5 py-3 font-semibold text-[#0F172A]">{trx.customerName}</td>
+                  <td className="px-3.5 py-3 whitespace-nowrap font-bold text-[#0F172A]">
+                    {trx.orderCode}
+                  </td>
+                  <td className="px-3.5 py-3 whitespace-nowrap text-[#64748B]">{trx.createdAt}</td>
+                  <td className="px-3.5 py-3 font-semibold capitalize text-[#0F172A]">
+                    {trx.customerName}
+                  </td>
                   <td className="px-3.5 py-3 text-[#495345]">{trx.paymentMethod}</td>
                   <td className="px-3.5 py-3">
                     <PaymentStatusBadge status={trx.paymentStatus} />
                   </td>
                   <td className="px-3.5 py-3">
-                    <OrderStatusBadge status={trx.status} />
+                    <OrderStatusBadge
+                      status={
+                        trx.paymentStatus === 'Menunggu Verifikasi' && trx.status === 'Telah Sampai'
+                          ? 'Menunggu Konfirmasi'
+                          : trx.status
+                      }
+                    />
                   </td>
                   <td className="px-3.5 py-3 text-right font-bold text-[#0F172A]">
                     {formatIDR(trx.totalAmount)}

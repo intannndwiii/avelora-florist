@@ -1,9 +1,8 @@
-﻿'use client';
+'use client';
 
 import { useEffect, useRef, useState } from 'react';
 import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
 import {
-  Bell,
   Clock,
   Copy,
   Check,
@@ -12,17 +11,21 @@ import {
   Eye,
   Flower2,
   MapPin,
+  MessageCircle,
   ShoppingBag,
   Sparkles,
+  Truck,
   Wand2,
   X,
 } from 'lucide-react';
-
-const CANDIDATE_BG_IMAGES = [
-  '/images/studio-blue.jpg',
-  '/images/studio-blue.png',
-  '/images/studio-bg.jpg',
-];
+import { SIGNATURE_BOUQUETS, STUDIO_INFO } from '@/lib/data/floristData';
+import { formatIDR } from '@/lib/formatters';
+import StudioBackground from './StudioBackground';
+import MenuBoard from './MenuBoard';
+import CashierDesk from './CashierDesk';
+import DisplayCase from './DisplayCase';
+import CustomStudioDoor from './CustomStudioDoor';
+import MainCharacter from './MainCharacter';
 
 const STUDIO_ADDRESS = 'Jl. Kemang Raya No. 48, Jakarta Selatan, 12730';
 const STUDIO_MAPS_URL =
@@ -35,42 +38,36 @@ const ETALASE_CATEGORIES = [
     id: 'flower',
     name: 'Flower',
     price: 'Mulai 135K',
-    img: '/images/bouquets/flower-bouquet.jpg',
     desc: 'Rangkaian bunga segar pilihan dengan Korean wrap premium dan kartu ucapan.',
   },
   {
     id: 'money',
     name: 'Money',
     price: 'Mulai 150K',
-    img: '/images/bouquets/money-bouquet.jpg',
     desc: 'Susunan uang rapi dengan aksen bunga kering dan pita satin mewah.',
   },
   {
     id: 'snack',
     name: 'Snack',
     price: 'Mulai 135K',
-    img: '/images/bouquets/snack-bouquet.jpg',
     desc: 'Kombinasi camilan favorit yang dirangkai manis untuk segala momen.',
   },
   {
     id: 'chocolate',
     name: 'Chocolate',
     price: 'Mulai 165K',
-    img: '/images/bouquets/chocolate-bouquet.jpg',
     desc: 'Buket cokelat premium dengan sentuhan floral yang romantis.',
   },
   {
     id: 'doll',
     name: 'Doll',
     price: 'Mulai 198K',
-    img: '/images/bouquets/flower-bouquet.jpg',
     desc: 'Boneka beruang lembut dipadukan dengan bunga pastel yang manis.',
   },
   {
     id: 'beauty',
     name: 'Beauty',
     price: 'Mulai 210K',
-    img: '/images/bouquets/beauty-bouquet.jpg',
     desc: 'Hadiah kecantikan dan parfum pilihan dalam balutan buket eksklusif.',
   },
 ];
@@ -83,18 +80,13 @@ const CUSTOM_STEPS = [
   },
   {
     step: '02',
-    title: 'Pilih Warna Wrap & Pita',
-    desc: 'Sesuaikan nuansa biru segar, pastel, atau warna favoritmu agar buket makin berkarakter.',
+    title: 'Atur Warna Kertas & Pita',
+    desc: 'Padukan warna Korean wrap, pita satin, dan kartu ucapan personal di studio interaktif.',
   },
   {
     step: '03',
-    title: 'Tulis Kartu Ucapan',
-    desc: 'Tambahkan pesan personal untuk wisuda, ulang tahun, anniversary, atau hadiah spesial.',
-  },
-  {
-    step: '04',
-    title: 'Checkout & Pengiriman',
-    desc: 'Lanjutkan ke keranjang/kasir untuk bayar QRIS dan pilih ambil di studio atau GoSend.',
+    title: 'Checkout & Jadwal Kirim',
+    desc: 'Pilih slot pengiriman atau ambil di studio, lalu selesaikan pembayaran via QRIS, Transfer, atau COD.',
   },
 ];
 
@@ -104,20 +96,19 @@ function playBellChime() {
     const AudioCtx = window.AudioContext || window.webkitAudioContext;
     if (!AudioCtx) return;
     const ctx = new AudioCtx();
-    const now = ctx.currentTime;
     const osc = ctx.createOscillator();
     const gain = ctx.createGain();
     osc.type = 'sine';
-    osc.frequency.setValueAtTime(1046.5, now);
-    osc.frequency.exponentialRampToValueAtTime(1318.5, now + 0.08);
-    gain.gain.setValueAtTime(0.18, now);
-    gain.gain.exponentialRampToValueAtTime(0.001, now + 0.8);
+    osc.frequency.setValueAtTime(1046.5, ctx.currentTime);
+    osc.frequency.exponentialRampToValueAtTime(1567.98, ctx.currentTime + 0.08);
+    gain.gain.setValueAtTime(0.18, ctx.currentTime);
+    gain.gain.exponentialRampToValueAtTime(0.001, ctx.currentTime + 0.6);
     osc.connect(gain);
     gain.connect(ctx.destination);
-    osc.start(now);
-    osc.stop(now + 0.85);
+    osc.start();
+    osc.stop(ctx.currentTime + 0.6);
   } catch {
-    // Abaikan jika audio diblokir browser
+    // Ignore audio errors
   }
 }
 
@@ -189,8 +180,8 @@ export default function AveloraStudio3D({ onNavigateZone }) {
 
   const handleRingBell = () => {
     playBellChime();
-    setKasirTapCount((c) => c + 1);
-    showBubble('kasir', 'Ting! Kak Rani siap di meja kasir. Mau pesan buket apa?');
+    setBellToast('Ting! Kasir Avelora siap membantu pesananmu 🌸');
+    setTimeout(() => setBellToast(''), 2500);
   };
 
   const handleTapKasir = () => {
@@ -268,147 +259,84 @@ export default function AveloraStudio3D({ onNavigateZone }) {
   const currentBgSrc = CANDIDATE_BG_IMAGES[bgIndex];
 
   return (
-    <section className="relative flex min-h-screen w-full flex-col items-center justify-center overflow-hidden bg-[#13264A] pt-14">
-      {/* SCENE UTAMA */}
+    <section className="relative min-h-screen w-full overflow-x-hidden bg-[#DCEAF7]">
+      {/* Kanvas Game 2.5D */}
       <motion.div
-        ref={sceneRef}
-        onPointerMove={handlePointerMove}
-        onPointerLeave={handlePointerLeave}
         animate={
-          isEnteringBouquetWorld
-            ? { scale: 1.18, x: '-4%', y: '-2%' }
-            : { scale: 1, x: '0%', y: '0%' }
+          isEnteringStudio
+            ? { scale: 1.12, opacity: 0 }
+            : { scale: 1, opacity: 1 }
         }
-        transition={{ duration: 0.85, ease: [0.22, 1, 0.36, 1] }}
-        style={{ transformOrigin: '83% 62%' }}
-        className="relative aspect-video w-full max-w-[1440px] overflow-hidden rounded-2xl border border-[#7FB3FF]/40 bg-[#1B3664] shadow-2xl"
+        transition={{ duration: 0.42, ease: 'easeInOut' }}
+        className="relative mx-auto h-[calc(100vh-56px)] min-h-[600px] w-full max-w-[1280px] overflow-hidden pt-4 shadow-2xl"
       >
-        {/* 1. FOTO ASLI TOKO BIRU */}
-        <img
-          src={currentBgSrc}
-          alt="AVELORA Florist & Gift Studio"
-          onError={() =>
-            setBgIndex((prev) => (prev + 1 < CANDIDATE_BG_IMAGES.length ? prev + 1 : prev))
-          }
-          className="h-full w-full select-none object-cover"
-        />
-
-        {/* 2. ORANG KASIR YANG SUDAH ADA DI FOTO */}
-        <motion.div
-          style={{
-            x: kasirPointerX,
-            y: kasirPointerY,
-            WebkitMaskImage:
-              'radial-gradient(ellipse 9% 12% at 15.8% 65%, #000 58%, transparent 98%)',
-            maskImage:
-              'radial-gradient(ellipse 9% 12% at 15.8% 65%, #000 58%, transparent 98%)',
-            transformOrigin: '15.8% 74%',
-          }}
-          animate={{
-            y: [0, -2.5, 0],
-            rotate: [-0.8, 0.9, -0.8],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 3.1,
-            ease: 'easeInOut',
-          }}
-          className="pointer-events-none absolute inset-0 will-change-transform"
-        >
-          <motion.img
-            key={`kasir-img-${kasirTapCount}`}
-            src={currentBgSrc}
-            alt=""
-            animate={
-              kasirTapCount > 0
-                ? { y: [0, -4, 0, -1.5, 0], scale: [1, 1.018, 1] }
-                : { y: 0, scale: 1 }
-            }
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            style={{ transformOrigin: '15.8% 74%' }}
-            className="h-full w-full select-none object-cover"
+        {/* Layer 1: Background Dinding, Lantai, Lampu Gantung & Papan Nama (Terkunci Kokoh) */}
+        <div className="absolute inset-0 z-0">
+          <StudioBackground
+            onOpenAbout={() => setIsAboutOpen(true)}
+            isLightsOn={isLightsOn}
+            onToggleLights={() => setIsLightsOn((prev) => !prev)}
           />
-        </motion.div>
+        </div>
 
-        {/* 3. ORANG FLORIST YANG SUDAH ADA DI FOTO */}
-        <motion.div
-          style={{
-            x: floristPointerX,
-            y: floristPointerY,
-            WebkitMaskImage:
-              'radial-gradient(ellipse 9% 15.5% at 79.2% 79%, #000 58%, transparent 98%)',
-            maskImage:
-              'radial-gradient(ellipse 9% 15.5% at 79.2% 79%, #000 58%, transparent 98%)',
-            transformOrigin: '79.2% 91%',
-          }}
-          animate={{
-            y: [0, -3, 0],
-            rotate: [0.8, -0.9, 0.8],
-          }}
-          transition={{
-            repeat: Infinity,
-            duration: 2.8,
-            ease: 'easeInOut',
-          }}
-          className="pointer-events-none absolute inset-0 will-change-transform"
-        >
-          <motion.img
-            key={`florist-img-${floristTapCount}`}
-            src={currentBgSrc}
-            alt=""
-            animate={
-              floristTapCount > 0
-                ? { y: [0, -4.5, 0, -2, 0], scale: [1, 1.02, 1] }
-                : { y: 0, scale: 1 }
-            }
-            transition={{ duration: 0.45, ease: 'easeOut' }}
-            style={{ transformOrigin: '79.2% 91%' }}
-            className="h-full w-full select-none object-cover"
+        {/* Overlay Redup Hangat + Spotlight Hangat di Area Pajangan saat Sakelar Lampu Dimatikan */}
+        {!isLightsOn && (
+          <div
+            className="pointer-events-none absolute inset-0 z-[15] transition-opacity duration-300"
+            style={{
+              background:
+                'radial-gradient(circle at 50% 58%, rgba(253, 224, 71, 0.16) 0%, rgba(30, 27, 75, 0.42) 68%)',
+            }}
           />
-        </motion.div>
+        )}
 
-        {/* TRANSISI BUKA PINTU MASUK KE DUNIA BUKET */}
-        <AnimatePresence>
-          {isEnteringBouquetWorld && (
-            <motion.div
-              initial={{ opacity: 0, scale: 0.92 }}
-              animate={{ opacity: 1, scale: 1.05 }}
-              exit={{ opacity: 0 }}
-              transition={{ duration: 0.65, ease: 'easeOut' }}
-              className="pointer-events-none absolute inset-0 z-20 flex flex-col items-center justify-center bg-gradient-to-br from-[#2563EB]/75 via-[#1E3A8A]/85 to-[#0F172A]/95 text-center backdrop-blur-[2px]"
-            >
-              <motion.div
-                animate={{ rotate: [0, 8, -8, 0], scale: [1, 1.12, 1] }}
-                transition={{ repeat: Infinity, duration: 1.2 }}
-                className="flex h-16 w-16 items-center justify-center rounded-full border-2 border-sky-200 bg-white/15 text-sky-100 shadow-xl"
-              >
-                <Flower2 className="h-8 w-8" />
-              </motion.div>
-              <p className="mt-3 font-serif text-xl font-bold tracking-wide text-white drop-shadow">
-                Masuk ke Dunia Buket Avelora...
-              </p>
-              <p className="mt-1 text-xs font-medium text-sky-200">
-                Menyiapkan meja rangkai &amp; pilihan buket spesialmu
-              </p>
-            </motion.div>
-          )}
-        </AnimatePresence>
+        {/* Layer 2: Midground (Pintu Studio Kiri, Rak Bunga Tengah, Papan Menu Kanan) */}
+        <div className="pointer-events-none absolute inset-0 z-10 mx-auto max-w-[1200px]">
+          {/* Pintu Custom Bouquet Studio Kiri Bawah (sejajar di garis lantai, jarak aman dari tepi) */}
+          <div className="pointer-events-auto absolute bottom-[5%] left-2 hidden shrink-0 sm:left-12 sm:block">
+            <CustomStudioDoor onEnterStudio={handleEnterCustomStudio} />
+          </div>
 
-        {/* BALON DIALOG KARAKTER */}
+          {/* Rak Bunga Terbuka Tengah Bawah (sejajar di garis lantai) */}
+          <div className="pointer-events-auto absolute bottom-[5%] left-1/2 w-[92%] max-w-[340px] -translate-x-1/2 sm:w-[440px] sm:max-w-none md:w-[500px]">
+            <DisplayCase
+              categories={ETALASE_CATEGORIES}
+              onSelectProduct={(item) => setSelectedProduct(item)}
+            />
+          </div>
+
+          {/* Papan Menu Kanan Atas */}
+          <div className="pointer-events-auto absolute right-4 top-[12%] hidden w-[195px] sm:right-8 sm:block sm:w-[225px]">
+            <MenuBoard onOpenCatalog={() => onNavigateZone?.('catalog')} />
+          </div>
+        </div>
+
+        {/* Layer 3: Foreground (Meja Kasir Kanan Bawah & Karakter Utama) */}
+        <div className="pointer-events-none absolute inset-0 z-20 mx-auto max-w-[1200px]">
+          {/* Meja Kasir & Karakter Kasir Kanan Bawah (menempel sejajar di garis lantai) */}
+          <div className="pointer-events-auto absolute bottom-[5%] right-4 hidden w-[185px] sm:right-8 sm:block sm:w-[215px]">
+            <CashierDesk
+              onCheckout={() => onNavigateZone?.('checkout')}
+              onRingBell={handleRingBell}
+            />
+          </div>
+
+          {/* Karakter Utama di Depan Toko (berjalan di lantai antara meja kasir & pintu studio) */}
+          <div className="hidden sm:block">
+            <MainCharacter />
+          </div>
+        </div>
+
+        {/* Toast Notifikasi Bel Kasir */}
         <AnimatePresence>
-          {bubble && (
+          {bellToast && (
             <motion.div
-              key={bubble.text}
-              initial={{ opacity: 0, y: 12, scale: 0.9 }}
-              animate={{ opacity: 1, y: 0, scale: 1 }}
-              exit={{ opacity: 0, y: 8, scale: 0.92 }}
-              className={`pointer-events-none absolute z-30 max-w-xs rounded-2xl border-2 border-[#E2C275] bg-[#15284B]/95 px-4 py-2.5 text-xs font-semibold text-[#FCE6A6] shadow-2xl ${
-                bubble.who === 'kasir'
-                  ? 'bottom-[34%] left-[12%]'
-                  : 'bottom-[38%] right-[12%]'
-              }`}
+              initial={{ opacity: 0, y: -12 }}
+              animate={{ opacity: 1, y: 0 }}
+              exit={{ opacity: 0, y: -12 }}
+              className="absolute left-1/2 top-4 z-30 -translate-x-1/2 rounded-full border border-amber-300 bg-white/95 px-4 py-1.5 text-xs font-bold text-[#1e3a8a] shadow-lg backdrop-blur"
             >
-              {bubble.text}
+              {bellToast}
             </motion.div>
           )}
         </AnimatePresence>
@@ -512,44 +440,21 @@ export default function AveloraStudio3D({ onNavigateZone }) {
           onClick={goBuilder}
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]"
         >
-          <Wand2 className="h-3.5 w-3.5" />
-          <span>Cara Pesan Custom</span>
+          Katalog
         </button>
-
         <button
           type="button"
           onClick={goLocation}
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]"
         >
-          <MapPin className="h-3.5 w-3.5" />
-          <span>Lokasi &amp; Jam Buka</span>
+          Custom Studio
         </button>
-
         <button
           type="button"
           onClick={goKasir}
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]"
         >
-          <ShoppingBag className="h-3.5 w-3.5" />
-          <span>Kasir &amp; Checkout</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={handleRingBell}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]"
-        >
-          <Bell className="h-3.5 w-3.5" />
-          <span>Bunyikan Bel</span>
-        </button>
-
-        <button
-          type="button"
-          onClick={handleOpenDoorAndEnter}
-          className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#E2C275] bg-[#E5C17B] px-4 py-1.5 text-xs font-bold text-[#15284B] shadow transition hover:bg-[#D8B467]"
-        >
-          <DoorOpen className="h-3.5 w-3.5" />
-          <span>Buka Pintu &amp; Masuk Studio</span>
+          {isLightsOn ? '💡 Redup' : '💡 Terang'}
         </button>
       </div>
 

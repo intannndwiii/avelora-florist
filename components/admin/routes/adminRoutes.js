@@ -27,17 +27,9 @@ export const ADMIN_MENU_GROUPS = [
       {
         id: 'products',
         path: '/admin/products',
-        label: 'Katalog & Komponen',
-        subtitle: 'Bunga, uang, sayuran, kopi & Korean wrap',
+        label: 'Katalog Produk',
+        subtitle: 'Bunga, uang, sayuran, kopi, Korean wrap & kategori',
         icon: 'Flower2',
-        allowedRoles: ['admin', 'petugas'],
-      },
-      {
-        id: 'categories',
-        path: '/admin/categories',
-        label: 'Kategori Buket',
-        subtitle: 'Kelompok produk & komponen custom',
-        icon: 'Tags',
         allowedRoles: ['admin', 'petugas'],
       },
       {
@@ -64,9 +56,17 @@ export const ADMIN_MENU_GROUPS = [
         badgeKey: 'newOrders',
       },
       {
+        id: 'chat',
+        path: '/admin/chat',
+        label: 'Inbox Pelanggan',
+        subtitle: 'Konsultasi buket & chat',
+        icon: 'MessageCircle',
+        allowedRoles: ['admin', 'petugas'],
+      },
+      {
         id: 'payments',
         path: '/admin/payments',
-        label: 'Pembayaran (QRIS / TF)',
+        label: 'Pembayaran',
         subtitle: 'Verifikasi bukti bayar pelanggan',
         icon: 'CreditCard',
         allowedRoles: ['admin'],
@@ -74,7 +74,7 @@ export const ADMIN_MENU_GROUPS = [
       {
         id: 'shipping',
         path: '/admin/shipping',
-        label: 'Pengiriman (GoSend)',
+        label: 'Pengiriman',
         subtitle: 'Kurir GoSend, resi & tracking tujuan',
         icon: 'Truck',
         allowedRoles: ['admin', 'petugas'],
@@ -104,7 +104,7 @@ export const ADMIN_MENU_GROUPS = [
       {
         id: 'promotions',
         path: '/admin/promotions',
-        label: 'Promosi, Ulasan & Banner',
+        label: 'Promosi & Ulasan',
         subtitle: 'Voucher diskon, rating, favorit & galeri',
         icon: 'Sparkles',
         allowedRoles: ['admin'],
@@ -125,7 +125,7 @@ export const ADMIN_MENU_GROUPS = [
       {
         id: 'settings',
         path: '/admin/settings',
-        label: 'Admin & Pengaturan Toko',
+        label: 'Pengaturan',
         subtitle: 'Akun admin, hak akses, log & profil toko',
         icon: 'Settings',
         allowedRoles: ['admin'],

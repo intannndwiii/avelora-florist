@@ -480,7 +480,7 @@ export default function CheckoutModal({
                   <div>
                     <p className="text-sm font-bold text-avelora-charcoal">Ambil di Studio</p>
                     <p className="text-[11px] text-avelora-charcoal/65">
-                      Gratis ongkir • Kemang Raya
+                      Gratis ongkir • Jl. Sultan Agung No. 48, Semarang
                     </p>
                   </div>
                 </button>

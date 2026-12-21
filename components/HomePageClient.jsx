@@ -13,6 +13,7 @@ import CheckoutModal from './checkout/CheckoutModal';
 import CustomerKasirPage from './pages/CustomerKasirPage';
 import AccountPage from './pages/AccountPage';
 import CustomerOrdersHelpPage from './pages/CustomerOrdersHelpPage';
+import CustomerChatPage from './pages/CustomerChatPage';
 import Navbar from './common/Navbar';
 import SignatureCatalog from './storefront/SignatureCatalog';
 import SpecialOccasionModal from './checkout/SpecialOccasionModal';
@@ -31,16 +32,24 @@ const SESSION_STORAGE_KEY = 'avelora_session_v1';
 
 function resolveCustomerRoute() {
   if (typeof window === 'undefined') return { page: 'storefront', authMode: 'login' };
-  const hash = window.location.hash;
-  if (hash === '#/login') return { page: 'auth', authMode: 'login' };
-  if (hash === '#/register') return { page: 'auth', authMode: 'register' };
-  if (hash === '#/studio') return { page: 'studio', authMode: 'login' };
-  if (hash === '#/katalog' || hash === '#koleksi') return { page: 'catalog', authMode: 'login' };
-  if (hash === '#/rangkai' || hash === '#builder') return { page: 'builder', authMode: 'login' };
-  if (hash === '#/checkout' || hash === '#/kasir') return { page: 'checkout', authMode: 'login' };
-  if (hash === '#/akun') return { page: 'akun', authMode: 'login' };
-  if (hash === '#/pesanan') return { page: 'orders', authMode: 'login' };
-  if (hash === '#/bantuan') return { page: 'help', authMode: 'login' };
+
+  // Normalisasi URL lama ber-hash (#/...) ke clean path
+  if (window.location.hash && window.location.hash.startsWith('#/')) {
+    const cleanPath = window.location.hash.slice(1);
+    window.history.replaceState({}, '', cleanPath);
+  }
+
+  const pathname = window.location.pathname.replace(/\/+$/, '') || '/';
+  if (pathname === '/login') return { page: 'auth', authMode: 'login' };
+  if (pathname === '/register') return { page: 'auth', authMode: 'register' };
+  if (pathname === '/studio') return { page: 'studio', authMode: 'login' };
+  if (pathname === '/katalog' || pathname === '/koleksi') return { page: 'catalog', authMode: 'login' };
+  if (pathname === '/rangkai' || pathname === '/builder') return { page: 'builder', authMode: 'login' };
+  if (pathname === '/checkout' || pathname === '/kasir') return { page: 'checkout', authMode: 'login' };
+  if (pathname === '/akun') return { page: 'akun', authMode: 'login' };
+  if (pathname === '/pesanan') return { page: 'orders', authMode: 'login' };
+  if (pathname === '/bantuan') return { page: 'help', authMode: 'login' };
+  if (pathname === '/chat') return { page: 'chat', authMode: 'login' };
   return { page: 'storefront', authMode: 'login' };
 }
 
@@ -128,37 +137,44 @@ export default function App() {
   }, []);
 
   const navigateToPage = (page, nextAuthMode = 'login') => {
+    let targetPath = '/';
     if (page === 'auth') {
       setAuthMode(nextAuthMode);
       setCurrentPage('auth');
-      window.location.hash = nextAuthMode === 'register' ? '#/register' : '#/login';
+      targetPath = nextAuthMode === 'register' ? '/register' : '/login';
     } else if (page === 'storefront') {
       setCurrentPage('storefront');
-      window.location.hash = '#/depan';
+      targetPath = '/';
     } else if (page === 'catalog') {
       setCurrentPage('catalog');
-      window.location.hash = '#/katalog';
+      targetPath = '/katalog';
     } else if (page === 'builder') {
       setCurrentPage('builder');
-      window.location.hash = '#/rangkai';
+      targetPath = '/rangkai';
     } else if (page === 'checkout' || page === 'kasir-checkout') {
       setCurrentPage('checkout');
-      window.location.hash = '#/checkout';
+      targetPath = '/checkout';
     } else if (page === 'kasir') {
       window.location.href = '/kasir';
       return;
     } else if (page === 'akun') {
       setCurrentPage('akun');
-      window.location.hash = '#/akun';
+      targetPath = '/akun';
     } else if (page === 'orders') {
       setCurrentPage('orders');
-      window.location.hash = '#/pesanan';
+      targetPath = '/pesanan';
     } else if (page === 'help') {
       setCurrentPage('help');
-      window.location.hash = '#/bantuan';
+      targetPath = '/bantuan';
+    } else if (page === 'chat') {
+      setCurrentPage('chat');
+      targetPath = '/chat';
     } else {
       setCurrentPage('studio');
-      window.location.hash = '#/studio';
+      targetPath = '/studio';
+    }
+    if (typeof window !== 'undefined' && window.location.pathname !== targetPath) {
+      window.history.pushState({}, '', targetPath);
     }
     window.scrollTo(0, 0);
   };
@@ -270,6 +286,8 @@ export default function App() {
       navigateToPage('builder');
     } else if (zone === 'studio') {
       navigateToPage('studio');
+    } else if (zone === 'chat') {
+      navigateToPage('chat');
     }
   };
 
@@ -346,6 +364,8 @@ export default function App() {
               selectedSlotId={selectedSlotId}
               onSelectSlot={setSelectedSlotId}
               onNavigateZone={handleNavigateZone}
+              cartCount={cartCount}
+              onOpenCart={() => setIsCartOpen(true)}
             />
             <AveloraStoryVideo
               onGoToCatalog={() => navigateToPage('catalog')}
@@ -396,6 +416,15 @@ export default function App() {
               onShowToast={showToast}
             />
           </>
+        )}
+
+        {currentPage === 'chat' && (
+          <CustomerChatPage
+            currentUser={currentUser}
+            cartItems={cartItems}
+            onOpenAuth={(mode) => handleOpenAuth(mode, false)}
+            onBackStudio={() => navigateToPage('studio')}
+          />
         )}
 
         {currentPage === 'akun' && (
@@ -511,18 +540,20 @@ export default function App() {
             </p>
             <p className="mt-3 text-xs leading-relaxed text-sky-100/80">
               Menerima pembayaran instan <strong>QRIS</strong>, pengiriman{' '}
-              <strong>GoSend / GoCar (Jabodetabek)</strong>, serta ekspedisi{' '}
+              <strong>GoSend / GoCar (Semarang &amp; sekitarnya)</strong>, serta ekspedisi{' '}
               <strong>Paxel / JNE</strong> ke seluruh Indonesia.
             </p>
-            <a
-              href={`https://wa.me/${STUDIO_INFO.whatsappNumber}`}
-              target="_blank"
-              rel="noopener noreferrer"
+            <button
+              type="button"
+              onClick={() => {
+                window.scrollTo({ top: 0, behavior: 'instant' });
+                navigateToPage('chat');
+              }}
               className="mt-3 inline-flex items-center gap-1.5 rounded-full bg-[#2563EB] px-4 py-2 text-xs font-semibold text-white transition hover:bg-[#93C5FD] hover:text-[#15284B]"
             >
               <MessageCircle className="h-3.5 w-3.5 text-sky-200" />
-              Chat WhatsApp Studio
-            </a>
+              Chat Studio
+            </button>
           </div>
         </div>
 
