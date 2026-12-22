@@ -1,9 +1,17 @@
 'use client';
 
-import { useEffect, useState } from 'react';
+import { Component, useEffect, useState } from 'react';
 import { Clock, Flower2, MapPin, MessageCircle, ShoppingBag } from 'lucide-react';
 import AuthPage from './pages/AuthPage';
-import AveloraStudio3D from './studio3d/AveloraStudio3D';
+import dynamic from 'next/dynamic';
+const AveloraStudio3D = dynamic(() => import('./studio3d/AveloraStudio3D'), {
+  ssr: false,
+  loading: () => (
+    <div className="flex h-[520px] items-center justify-center bg-[#0F172A] text-sm font-medium text-white/70">
+      Memuat Studio 3D AVELORA...
+    </div>
+  ),
+});
 import AveloraStoryVideo from './studio3d/AveloraStoryVideo';
 import StorefrontPage from './storefront/StorefrontPage';
 import BackToStudioBar from './common/BackToStudioBar';
@@ -17,9 +25,43 @@ import CustomerChatPage from './pages/CustomerChatPage';
 import Navbar from './common/Navbar';
 import SignatureCatalog from './storefront/SignatureCatalog';
 import SpecialOccasionModal from './checkout/SpecialOccasionModal';
-import dynamic from 'next/dynamic';
 import StoryAndProcessSections from './storefront/StoryAndProcessSections';
 const StudioLocationSection = dynamic(() => import('./storefront/StudioLocationSection'), { ssr: false });
+
+class StudioErrorBoundary extends Component {
+  constructor(props) {
+    super(props);
+    this.state = { hasError: false };
+  }
+  static getDerivedStateFromError() {
+    return { hasError: true };
+  }
+  render() {
+    if (this.state.hasError) {
+      return (
+        <div className="flex min-h-[420px] flex-col items-center justify-center bg-[#0F172A] px-6 py-16 text-center text-white">
+          <p className="text-xs font-bold uppercase tracking-[0.2em] text-amber-300">
+            AVELORA 3D Studio
+          </p>
+          <h2 className="mt-2 font-display text-2xl font-bold">
+            Tampilan 3D tidak tersedia di perangkat ini
+          </h2>
+          <p className="mt-2 max-w-md text-xs text-slate-300">
+            Anda tetap dapat menjelajahi koleksi buket kami melalui Katalog atau Rangkai Custom.
+          </p>
+          <button
+            type="button"
+            onClick={this.props.onFallbackCatalog}
+            className="mt-5 rounded-full bg-white px-5 py-2.5 text-xs font-bold text-[#0F172A] transition hover:bg-amber-100"
+          >
+            Buka Katalog Buket
+          </button>
+        </div>
+      );
+    }
+    return this.props.children;
+  }
+}
 import TestimonialsAndGallery from './storefront/TestimonialsAndGallery';
 import AdminApp from './admin/pages/AdminApp';
 import KasirApp from './kasir/pages/KasirApp';
@@ -269,8 +311,11 @@ export default function App() {
 
   const handleLogout = () => {
     setCurrentUser(null);
+    setCartItems([]);
+    setIsCartOpen(false);
     try {
       localStorage.removeItem(SESSION_STORAGE_KEY);
+      localStorage.removeItem(CART_STORAGE_KEY);
     } catch {
       // Ignore storage errors
     }
@@ -360,13 +405,15 @@ export default function App() {
       <main key={currentPage} className="animate-page-enter flex-1">
         {currentPage === 'studio' && (
           <>
-            <AveloraStudio3D
-              selectedSlotId={selectedSlotId}
-              onSelectSlot={setSelectedSlotId}
-              onNavigateZone={handleNavigateZone}
-              cartCount={cartCount}
-              onOpenCart={() => setIsCartOpen(true)}
-            />
+            <StudioErrorBoundary onFallbackCatalog={() => navigateToPage('catalog')}>
+              <AveloraStudio3D
+                selectedSlotId={selectedSlotId}
+                onSelectSlot={setSelectedSlotId}
+                onNavigateZone={handleNavigateZone}
+                cartCount={cartCount}
+                onOpenCart={() => setIsCartOpen(true)}
+              />
+            </StudioErrorBoundary>
             <AveloraStoryVideo
               onGoToCatalog={() => navigateToPage('catalog')}
               onGoToBuilder={() => navigateToPage('builder')}
@@ -432,6 +479,7 @@ export default function App() {
             currentUser={currentUser}
             onUpdateUser={handleUpdateUser}
             onLogout={handleLogout}
+            onNavigateCatalog={() => navigateToPage('catalog')}
             onBackStudio={() => navigateToPage('studio')}
           />
         )}

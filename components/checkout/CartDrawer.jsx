@@ -118,7 +118,7 @@ export default function CartDrawer({
   const [buddyTilt, setBuddyTilt] = useState({ x: 0, y: 0 });
   const [noteOpen, setNoteOpen] = useState(false);
   const [noteText, setNoteText] = useState('');
-  const [promoApplied, setPromoApplied] = useState(true);
+  const [promoApplied, setPromoApplied] = useState(false);
 
   if (!isOpen) return null;
 

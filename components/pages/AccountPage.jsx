@@ -1,6 +1,6 @@
 'use client';
 
-import { useMemo, useState } from 'react';
+import { useEffect, useMemo, useState } from 'react';
 import {
   CheckCircle2,
   Edit3,
@@ -29,16 +29,21 @@ export default function AccountPage({
   const [savedToast, setSavedToast] = useState(false);
   const [selectedOrder, setSelectedOrder] = useState(null);
 
+  useEffect(() => {
+    setName(currentUser?.name || '');
+    setEmail(currentUser?.email || '');
+    setWhatsapp(currentUser?.whatsapp || currentUser?.phone || '');
+  }, [currentUser]);
+
   const orders = useMemo(() => {
+    if (!currentUser?.email) return [];
     const store = loadAveloraStore();
     const allOrders = store.orders || [];
-    if (!currentUser?.email) return allOrders.slice(0, 5);
-    const matched = allOrders.filter(
+    return allOrders.filter(
       (o) =>
-        (o.customerEmail && o.customerEmail.toLowerCase() === currentUser.email.toLowerCase()) ||
-        (o.customerName && o.customerName.toLowerCase() === currentUser.name?.toLowerCase())
+        o.customerEmail &&
+        o.customerEmail.toLowerCase() === currentUser.email.toLowerCase()
     );
-    return matched.length > 0 ? matched : allOrders.slice(0, 5);
   }, [currentUser]);
 
   const handleSaveProfile = (e) => {
@@ -58,7 +63,7 @@ export default function AccountPage({
   };
 
   return (
-    <section className="mx-auto mb-16 max-w-6xl px-4 pb-12 pt-24 sm:px-6 lg:px-8">
+    <section className="mx-auto mb-16 max-w-6xl px-4 pb-12 pt-28 sm:px-6 sm:pt-32 lg:px-8">
       <div className="mb-8 flex flex-wrap items-center justify-between gap-4 border-b border-slate-200 pb-5">
         <div>
           <p className="text-xs font-bold uppercase tracking-[0.2em] text-[#1E3A8A]">
