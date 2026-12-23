@@ -8,12 +8,15 @@ import {
   Edit3,
   Eye,
   Plus,
+  RefreshCw,
   Search,
   Trash2,
   X,
 } from 'lucide-react';
 import { useAdminData } from '../context/useAdminData';
 import { CATEGORY_IMAGE_MAP, onBouquetImageError, resolveBouquetImage } from '../../../lib/bouquetImages';
+import { upsertBulkProducts } from '../../../lib/aveloraStore';
+import { ADMIN_PRODUCTS } from '../data/adminMockData';
 import { formatIDR } from '../../../lib/formatters';
 import AdminCategoriesPage from './AdminCategoriesPage';
 
@@ -184,14 +187,25 @@ export default function AdminProductsPage() {
           </p>
         </div>
 
-        <button
-          type="button"
-          onClick={openCreateModal}
-          className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1E3A8A] via-[#172554] to-[#F43F5E] px-5 py-3 text-xs font-extrabold text-white shadow-sm transition hover:brightness-105"
-        >
-          <Plus className="h-4 w-4" />
-          Tambah Produk Baru
-        </button>
+        <div className="flex flex-wrap items-center gap-2">
+          <button
+            type="button"
+            onClick={() => upsertBulkProducts(ADMIN_PRODUCTS)}
+            className="inline-flex items-center justify-center gap-2 rounded-2xl border border-[#E2E8F0] bg-white px-4 py-3 text-xs font-extrabold text-[#1E3A8A] shadow-xs transition hover:bg-[#F8FAFC]"
+          >
+            <RefreshCw className="h-4 w-4" />
+            Sync Katalog
+          </button>
+
+          <button
+            type="button"
+            onClick={openCreateModal}
+            className="inline-flex items-center justify-center gap-2 rounded-2xl bg-gradient-to-r from-[#1E3A8A] via-[#172554] to-[#F43F5E] px-5 py-3 text-xs font-extrabold text-white shadow-sm transition hover:brightness-105"
+          >
+            <Plus className="h-4 w-4" />
+            Tambah Produk Baru
+          </button>
+        </div>
       </div>
 
       {/* Multi-Filters & Sort Bar */}

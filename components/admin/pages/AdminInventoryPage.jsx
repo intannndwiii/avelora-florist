@@ -3,6 +3,7 @@
 import React, { useState, useMemo } from "react";
 import ExportDropdown from "../components/ExportDropdown";
 import { useAdminData } from "../context/useAdminData";
+import { onBouquetImageError, resolveBouquetImage } from "../../../lib/bouquetImages";
 import {
   Plus,
   Download,
@@ -638,8 +639,14 @@ export default function AdminInventoryPage() {
                         <td className="py-2.5 pl-4 pr-2">
                           <div className="flex items-center gap-2.5 max-w-[230px]">
                             <img
-                              src={p.img}
+                              src={resolveBouquetImage({
+                                image: p.image || p.img || p.thumbnail || p.photo,
+                                categoryId: p.categoryId,
+                                category: p.category,
+                                name: p.name,
+                              })}
                               alt={p.name}
+                              onError={onBouquetImageError}
                               className="w-9 h-9 rounded-lg object-cover border border-slate-200/80 shrink-0"
                             />
                             <div className="min-w-0">

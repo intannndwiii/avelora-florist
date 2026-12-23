@@ -1,25 +1,19 @@
-'use client';
+﻿'use client';
 
 import { useEffect, useRef, useState } from 'react';
-import { motion, AnimatePresence, useMotionValue, useSpring, useTransform } from 'framer-motion';
+import { motion, AnimatePresence } from 'framer-motion';
 import {
   Clock,
   Copy,
   Check,
-  DoorOpen,
   ExternalLink,
   Eye,
   Flower2,
   MapPin,
-  MessageCircle,
-  ShoppingBag,
   Sparkles,
-  Truck,
   Wand2,
   X,
 } from 'lucide-react';
-import { SIGNATURE_BOUQUETS, STUDIO_INFO } from '@/lib/data/floristData';
-import { formatIDR } from '@/lib/formatters';
 import StudioBackground from './StudioBackground';
 import MenuBoard from './MenuBoard';
 import CashierDesk from './CashierDesk';
@@ -27,47 +21,59 @@ import DisplayCase from './DisplayCase';
 import CustomStudioDoor from './CustomStudioDoor';
 import MainCharacter from './MainCharacter';
 
-const STUDIO_ADDRESS = 'Jl. Kemang Raya No. 48, Jakarta Selatan, 12730';
+const STUDIO_ADDRESS = 'Jl. Sultan Agung, Semarang, Jawa Tengah';
 const STUDIO_MAPS_URL =
-  'https://www.google.com/maps/search/?api=1&query=Jl.+Kemang+Raya+No.+48,+Jakarta+Selatan+12730';
+  'https://www.google.com/maps/search/?api=1&query=Jl.+Sultan+Agung,+Semarang,+Jawa+Tengah';
 const STUDIO_MAPS_EMBED_URL =
-  'https://www.google.com/maps?q=Jl.+Kemang+Raya+No.+48,+Jakarta+Selatan&output=embed';
+  'https://www.google.com/maps?q=Jl.+Sultan+Agung,+Semarang,+Jawa+Tengah&output=embed';
+
+// Sesuaikan dengan path gambar asli di folder public/ bila diperlukan
+const CANDIDATE_BG_IMAGES = [
+  '/images/studio-bg-1.jpg',
+  '/images/studio-bg-2.jpg',
+];
 
 const ETALASE_CATEGORIES = [
   {
     id: 'flower',
     name: 'Flower',
     price: 'Mulai 135K',
+    img: '/images/bouquets/flower-bouquet.jpg',
     desc: 'Rangkaian bunga segar pilihan dengan Korean wrap premium dan kartu ucapan.',
   },
   {
     id: 'money',
     name: 'Money',
     price: 'Mulai 150K',
+    img: '/images/bouquets/money-bouquet.jpg',
     desc: 'Susunan uang rapi dengan aksen bunga kering dan pita satin mewah.',
   },
   {
     id: 'snack',
     name: 'Snack',
     price: 'Mulai 135K',
+    img: '/images/bouquets/snack-bouquet.jpg',
     desc: 'Kombinasi camilan favorit yang dirangkai manis untuk segala momen.',
   },
   {
     id: 'chocolate',
     name: 'Chocolate',
     price: 'Mulai 165K',
+    img: '/images/bouquets/chocolate-bouquet.jpg',
     desc: 'Buket cokelat premium dengan sentuhan floral yang romantis.',
   },
   {
     id: 'doll',
     name: 'Doll',
     price: 'Mulai 198K',
+    img: '/images/bouquets/doll-bouquet.svg',
     desc: 'Boneka beruang lembut dipadukan dengan bunga pastel yang manis.',
   },
   {
     id: 'beauty',
     name: 'Beauty',
     price: 'Mulai 210K',
+    img: '/images/bouquets/beauty-bouquet.jpg',
     desc: 'Hadiah kecantikan dan parfum pilihan dalam balutan buket eksklusif.',
   },
 ];
@@ -108,39 +114,33 @@ function playBellChime() {
     osc.start();
     osc.stop(ctx.currentTime + 0.6);
   } catch {
-    // Ignore audio errors
+    // Abaikan error audio browser
   }
 }
 
 export default function AveloraStudio3D({ onNavigateZone }) {
-  const sceneRef = useRef(null);
   const bubbleTimerRef = useRef(null);
   const enterTimerRef = useRef(null);
+  const bellTimerRef = useRef(null);
 
-  const [bgIndex, setBgIndex] = useState(0);
-  const [bubble, setBubble] = useState(null);
+  const [bgIndex] = useState(0);
+  const [, setBubble] = useState(null);
   // 'etalase' | 'custom' | 'lokasi' | null
   const [activePanel, setActivePanel] = useState(null);
   const [isAboutOpen, setIsAboutOpen] = useState(false);
   const [isEnteringBouquetWorld, setIsEnteringBouquetWorld] = useState(false);
+  const [isLightsOn, setIsLightsOn] = useState(true);
+  const [bellToast, setBellToast] = useState('');
+  const [, setSelectedProduct] = useState(null);
   const [kasirTapCount, setKasirTapCount] = useState(0);
   const [floristTapCount, setFloristTapCount] = useState(0);
   const [copiedAddress, setCopiedAddress] = useState(false);
-
-  const rawX = useMotionValue(0);
-  const rawY = useMotionValue(0);
-  const smoothX = useSpring(rawX, { stiffness: 70, damping: 20, mass: 0.6 });
-  const smoothY = useSpring(rawY, { stiffness: 70, damping: 20, mass: 0.6 });
-
-  const kasirPointerX = useTransform(smoothX, [-1, 1], [-2, 2]);
-  const kasirPointerY = useTransform(smoothY, [-1, 1], [-1.5, 1.5]);
-  const floristPointerX = useTransform(smoothX, [-1, 1], [-2.5, 2.5]);
-  const floristPointerY = useTransform(smoothY, [-1, 1], [-1.5, 1.5]);
 
   useEffect(() => {
     return () => {
       if (bubbleTimerRef.current) clearTimeout(bubbleTimerRef.current);
       if (enterTimerRef.current) clearTimeout(enterTimerRef.current);
+      if (bellTimerRef.current) clearTimeout(bellTimerRef.current);
     };
   }, []);
 
@@ -164,24 +164,11 @@ export default function AveloraStudio3D({ onNavigateZone }) {
     }, 3500);
   };
 
-  const handlePointerMove = (e) => {
-    const rect = sceneRef.current?.getBoundingClientRect();
-    if (!rect || rect.width === 0 || rect.height === 0) return;
-    const relX = Math.min(Math.max((e.clientX - rect.left) / rect.width, 0), 1);
-    const relY = Math.min(Math.max((e.clientY - rect.top) / rect.height, 0), 1);
-    rawX.set((relX - 0.5) * 2);
-    rawY.set((relY - 0.5) * 2);
-  };
-
-  const handlePointerLeave = () => {
-    rawX.set(0);
-    rawY.set(0);
-  };
-
   const handleRingBell = () => {
     playBellChime();
     setBellToast('Ting! Kasir Avelora siap membantu pesananmu 🌸');
-    setTimeout(() => setBellToast(''), 2500);
+    if (bellTimerRef.current) clearTimeout(bellTimerRef.current);
+    bellTimerRef.current = setTimeout(() => setBellToast(''), 2500);
   };
 
   const handleTapKasir = () => {
@@ -256,21 +243,23 @@ export default function AveloraStudio3D({ onNavigateZone }) {
     }
   };
 
-  const currentBgSrc = CANDIDATE_BG_IMAGES[bgIndex];
+  const currentBgSrc =
+    CANDIDATE_BG_IMAGES[bgIndex % CANDIDATE_BG_IMAGES.length] ?? '';
 
   return (
-    <section className="relative min-h-screen w-full overflow-x-hidden bg-[#DCEAF7]">
-      {/* Kanvas Game 2.5D */}
+    <section
+      data-bg={currentBgSrc}
+      className="relative min-h-screen w-full overflow-x-hidden bg-[#DCEAF7]"
+    >
       <motion.div
         animate={
-          isEnteringStudio
+          isEnteringBouquetWorld
             ? { scale: 1.12, opacity: 0 }
             : { scale: 1, opacity: 1 }
         }
         transition={{ duration: 0.42, ease: 'easeInOut' }}
         className="relative mx-auto h-[calc(100vh-56px)] min-h-[600px] w-full max-w-[1280px] overflow-hidden pt-4 shadow-2xl"
       >
-        {/* Layer 1: Background Dinding, Lantai, Lampu Gantung & Papan Nama (Terkunci Kokoh) */}
         <div className="absolute inset-0 z-0">
           <StudioBackground
             onOpenAbout={() => setIsAboutOpen(true)}
@@ -279,7 +268,6 @@ export default function AveloraStudio3D({ onNavigateZone }) {
           />
         </div>
 
-        {/* Overlay Redup Hangat + Spotlight Hangat di Area Pajangan saat Sakelar Lampu Dimatikan */}
         {!isLightsOn && (
           <div
             className="pointer-events-none absolute inset-0 z-[15] transition-opacity duration-300"
@@ -290,30 +278,27 @@ export default function AveloraStudio3D({ onNavigateZone }) {
           />
         )}
 
-        {/* Layer 2: Midground (Pintu Studio Kiri, Rak Bunga Tengah, Papan Menu Kanan) */}
         <div className="pointer-events-none absolute inset-0 z-10 mx-auto max-w-[1200px]">
-          {/* Pintu Custom Bouquet Studio Kiri Bawah (sejajar di garis lantai, jarak aman dari tepi) */}
           <div className="pointer-events-auto absolute bottom-[5%] left-2 hidden shrink-0 sm:left-12 sm:block">
-            <CustomStudioDoor onEnterStudio={handleEnterCustomStudio} />
+            <CustomStudioDoor onEnterStudio={handleOpenDoorAndEnter} />
           </div>
 
-          {/* Rak Bunga Terbuka Tengah Bawah (sejajar di garis lantai) */}
           <div className="pointer-events-auto absolute bottom-[5%] left-1/2 w-[92%] max-w-[340px] -translate-x-1/2 sm:w-[440px] sm:max-w-none md:w-[500px]">
             <DisplayCase
               categories={ETALASE_CATEGORIES}
-              onSelectProduct={(item) => setSelectedProduct(item)}
+              onSelectProduct={(item) => {
+                setSelectedProduct(item);
+                setActivePanel('etalase');
+              }}
             />
           </div>
 
-          {/* Papan Menu Kanan Atas */}
           <div className="pointer-events-auto absolute right-4 top-[12%] hidden w-[195px] sm:right-8 sm:block sm:w-[225px]">
             <MenuBoard onOpenCatalog={() => onNavigateZone?.('catalog')} />
           </div>
         </div>
 
-        {/* Layer 3: Foreground (Meja Kasir Kanan Bawah & Karakter Utama) */}
         <div className="pointer-events-none absolute inset-0 z-20 mx-auto max-w-[1200px]">
-          {/* Meja Kasir & Karakter Kasir Kanan Bawah (menempel sejajar di garis lantai) */}
           <div className="pointer-events-auto absolute bottom-[5%] right-4 hidden w-[185px] sm:right-8 sm:block sm:w-[215px]">
             <CashierDesk
               onCheckout={() => onNavigateZone?.('checkout')}
@@ -321,13 +306,11 @@ export default function AveloraStudio3D({ onNavigateZone }) {
             />
           </div>
 
-          {/* Karakter Utama di Depan Toko (berjalan di lantai antara meja kasir & pintu studio) */}
           <div className="hidden sm:block">
             <MainCharacter />
           </div>
         </div>
 
-        {/* Toast Notifikasi Bel Kasir */}
         <AnimatePresence>
           {bellToast && (
             <motion.div
@@ -341,7 +324,6 @@ export default function AveloraStudio3D({ onNavigateZone }) {
           )}
         </AnimatePresence>
 
-        {/* ================= AREA KLIK / PENCET INTERAKTIF ================= */}
         <button
           type="button"
           onClick={handleTapKasir}
@@ -411,7 +393,7 @@ export default function AveloraStudio3D({ onNavigateZone }) {
         </button>
       </motion.div>
 
-      {/* BAR TOMBOL CEPAT TERPISAH */}
+      {/* BAR TOMBOL CEPAT */}
       <div className="z-20 mt-3 flex flex-wrap items-center justify-center gap-2 px-4 pb-4">
         <button
           type="button"
@@ -451,7 +433,7 @@ export default function AveloraStudio3D({ onNavigateZone }) {
         </button>
         <button
           type="button"
-          onClick={goKasir}
+          onClick={() => setIsLightsOn((prev) => !prev)}
           className="inline-flex cursor-pointer items-center gap-1.5 rounded-full border border-[#7FB3FF]/40 bg-[#1E3A6E] px-4 py-1.5 text-xs font-semibold text-sky-100 shadow transition hover:bg-[#284B8C]"
         >
           {isLightsOn ? '💡 Redup' : '💡 Terang'}
@@ -787,13 +769,6 @@ export default function AveloraStudio3D({ onNavigateZone }) {
                   className="cursor-pointer rounded-xl bg-[#2563EB] px-4 py-2 text-xs font-bold text-white hover:bg-[#1D4ED8]"
                 >
                   Jelajahi Katalog
-                </button>
-                <button
-                  type="button"
-                  onClick={() => setIsAboutOpen(false)}
-                  className="cursor-pointer rounded-xl border border-sky-300 bg-white px-4 py-2 text-xs font-semibold text-[#15284B] hover:bg-sky-100"
-                >
-                  Tutup
                 </button>
               </div>
             </motion.div>

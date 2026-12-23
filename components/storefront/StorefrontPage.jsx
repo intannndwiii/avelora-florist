@@ -92,7 +92,7 @@ function DisplayWindow({ title, items, onTriggerEnter, isWarm }) {
             key={item.id}
             type="button"
             onClick={onTriggerEnter}
-            className="group flex flex-col items-center focus:outline-none"
+            className="group flex min-w-0 flex-col items-center focus:outline-none"
           >
             <div className="h-14 w-full overflow-hidden rounded-lg border border-[#C8A96A]/70 bg-white p-0.5 shadow-xs transition duration-300 group-hover:-translate-y-1 group-hover:border-[#1E3A5F] group-hover:shadow-md sm:h-16">
               <img
@@ -101,8 +101,8 @@ function DisplayWindow({ title, items, onTriggerEnter, isWarm }) {
                 className="h-full w-full rounded-md object-cover transition duration-300 group-hover:scale-105"
               />
             </div>
-            <span className="mt-1 w-full truncate rounded-full border border-[#C8A96A]/60 bg-white px-1.5 py-0.5 text-center text-[9px] font-bold tracking-tight text-[#1E3A5F] shadow-2xs transition group-hover:bg-[#1E3A5F] group-hover:text-[#FDE68A]">
-              {item.label}
+            <span className="mt-1 flex min-h-[24px] w-full items-center justify-center rounded-xl border border-[#C8A96A]/60 bg-white px-1.5 py-0.5 text-center text-[9px] font-bold leading-[1.15] tracking-tight text-[#1E3A5F] shadow-2xs transition group-hover:bg-[#1E3A5F] group-hover:text-[#FDE68A] sm:text-[10px]">
+              <span className="line-clamp-2">{item.label}</span>
             </span>
           </button>
         ))}
@@ -115,7 +115,7 @@ function DisplayWindow({ title, items, onTriggerEnter, isWarm }) {
   return (
     <div className="relative flex flex-1 flex-col items-center self-stretch pb-3 pt-5">
       <div
-        className={`relative flex w-full flex-1 flex-col justify-between overflow-hidden rounded-t-[130px] border-[3.5px] border-[#C8A96A] px-3.5 pb-3 pt-6 shadow-inner transition-colors duration-500 ${
+        className={`relative flex w-full flex-1 flex-col justify-between overflow-hidden rounded-t-[130px] border-[3.5px] border-[#C8A96A] px-3.5 pb-3 pt-9 shadow-inner transition-colors duration-500 sm:pt-10 ${
           isWarm
             ? 'bg-gradient-to-b from-[#FEF3C7] via-[#FDE68A]/70 to-[#F9E8C9]'
             : 'bg-gradient-to-b from-[#FFFDF7] via-[#FEF7E6] to-[#F7E8CC]'
@@ -130,8 +130,8 @@ function DisplayWindow({ title, items, onTriggerEnter, isWarm }) {
         />
 
         {/* Window Title */}
-        <div className="relative z-10 flex flex-col items-center">
-          <span className="rounded-full border border-[#C8A96A]/40 bg-white/85 px-3 py-0.5 font-serif text-[11px] font-semibold italic tracking-wide text-[#7A5C38] shadow-2xs">
+        <div className="relative z-10 flex flex-col items-center px-5">
+          <span className="max-w-full rounded-full border border-[#C8A96A]/40 bg-white/85 px-3 py-1 text-center font-serif text-[11px] font-semibold italic leading-snug tracking-wide text-[#7A5C38] shadow-2xs">
             {title}
           </span>
         </div>
@@ -359,11 +359,14 @@ export default function StorefrontPage({
                 {/* LEFT DOOR LEAF (Swings inward left) */}
                 <div
                   style={{
-                    transformOrigin: 'left center',
+                    transformStyle: 'preserve-3d',
+                    backfaceVisibility: 'hidden',
                     transform: isDoorOpen ? 'rotateY(-115deg)' : undefined,
                   }}
-                  className={`relative z-10 flex flex-col justify-between rounded-tl-sm border border-[#C8A96A]/70 bg-[#1E3A5F] p-1.5 shadow-md transition-transform duration-700 ease-in-out ${
-                    !isDoorOpen ? 'group-hover:[transform:rotateY(-18deg)]' : ''
+                  className={`relative z-10 flex origin-left flex-col justify-between rounded-tl-sm border border-[#C8A96A]/70 bg-[#1E3A5F] p-1.5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isDoorOpen
+                      ? 'shadow-[6px_0_18px_rgba(15,23,42,0.35)]'
+                      : 'shadow-md group-hover:[transform:rotateY(-18deg)]'
                   }`}
                 >
                   <div
@@ -382,11 +385,14 @@ export default function StorefrontPage({
                 {/* RIGHT DOOR LEAF (Swings inward right) */}
                 <div
                   style={{
-                    transformOrigin: 'right center',
+                    transformStyle: 'preserve-3d',
+                    backfaceVisibility: 'hidden',
                     transform: isDoorOpen ? 'rotateY(115deg)' : undefined,
                   }}
-                  className={`relative z-10 flex flex-col justify-between rounded-tr-sm border border-[#C8A96A]/70 bg-[#1E3A5F] p-1.5 shadow-md transition-transform duration-700 ease-in-out ${
-                    !isDoorOpen ? 'group-hover:[transform:rotateY(18deg)]' : ''
+                  className={`relative z-10 flex origin-right flex-col justify-between rounded-tr-sm border border-[#C8A96A]/70 bg-[#1E3A5F] p-1.5 transition-all duration-700 ease-[cubic-bezier(0.22,1,0.36,1)] ${
+                    isDoorOpen
+                      ? 'shadow-[-6px_0_18px_rgba(15,23,42,0.35)]'
+                      : 'shadow-md group-hover:[transform:rotateY(18deg)]'
                   }`}
                 >
                   <div

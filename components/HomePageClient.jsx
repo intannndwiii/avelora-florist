@@ -33,8 +33,11 @@ class StudioErrorBoundary extends Component {
     super(props);
     this.state = { hasError: false };
   }
-  static getDerivedStateFromError() {
-    return { hasError: true };
+  static getDerivedStateFromError(error) {
+    return { hasError: true, errorMessage: error?.message || '' };
+  }
+  componentDidCatch(error, info) {
+    console.error('StudioErrorBoundary caught an error:', error, info);
   }
   render() {
     if (this.state.hasError) {

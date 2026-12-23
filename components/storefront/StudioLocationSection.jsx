@@ -15,13 +15,13 @@ import {
 
 const STUDIO_INFO = {
   name: 'AVELORA Florist & Gift Studio',
-  address: 'Jl. Kemang Raya No. 48, Jakarta Selatan, 12730',
+  address: 'Jl. Sultan Agung, Semarang, Jawa Tengah',
   hours: 'Setiap Hari · 08.00 – 20.00 WIB',
   phone: '+62 812-3456-7890',
   mapsUrl:
-    'https://www.google.com/maps/search/?api=1&query=Jl.+Kemang+Raya+No.+48,+Jakarta+Selatan+12730',
+    'https://www.google.com/maps/search/?api=1&query=Jl.+Sultan+Agung,+Semarang,+Jawa+Tengah',
   embedUrl:
-    'https://www.google.com/maps?q=Jl.+Kemang+Raya+No.+48,+Jakarta+Selatan&output=embed',
+    'https://www.google.com/maps?q=Jl.+Sultan+Agung,+Semarang,+Jawa+Tengah&output=embed',
 };
 
 export default function StudioLocationSection({ onNavigatePage, onOpenCatalog, onOpenBuilder }) {

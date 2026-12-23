@@ -172,14 +172,25 @@ function FlowerArtwork({ flower }) {
 }
 
 function FlowerBloomIcon({ flower }) {
+  const [imgError, setImgError] = useState(false);
+
   return (
     <div
-      className="flex h-12 w-12 shrink-0 items-center justify-center rounded-2xl border border-avelora-charcoal/10 shadow-inner"
+      className="flex h-12 w-12 shrink-0 items-center justify-center overflow-hidden rounded-2xl border border-avelora-charcoal/10 shadow-inner"
       style={{ backgroundColor: flower.accentHex }}
     >
-      <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
-        <FlowerArtwork flower={flower} />
-      </svg>
+      {flower.image && !imgError ? (
+        <img
+          src={flower.image}
+          alt={flower.name}
+          onError={() => setImgError(true)}
+          className="h-full w-full object-cover"
+        />
+      ) : (
+        <svg viewBox="0 0 64 64" className="h-8 w-8" aria-hidden="true">
+          <FlowerArtwork flower={flower} />
+        </svg>
+      )}
     </div>
   );
 }
