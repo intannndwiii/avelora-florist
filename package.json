@@ -19,7 +19,6 @@
     "jspdf-autotable": "^5.0.9",
     "leaflet": "^1.9.4",
     "next": "^16.5.0",
-    "prisma": "^8.0.0-rc.40",
     "react": "^19.3.1",
     "react-dom": "^19.3.1",
     "three": "^0.187.0",
@@ -36,6 +35,7 @@
     "lucide-react": "^1.93.0",
     "oxlint": "^1.94.0",
     "postcss": "^8.5.34",
+    "prisma": "^7.10.1",
     "tailwindcss": "^3.4.19",
     "vite": "^8.4.0"
   }
